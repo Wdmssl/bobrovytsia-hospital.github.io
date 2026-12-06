@@ -315,7 +315,7 @@
           <h3 id="paid" style="font-size:1.2rem;margin:26px 0 8px">Платні послуги</h3>
           <p style="color:var(--muted);font-size:.93rem;margin-bottom:12px">${esc(V.paid_text)}</p>
           ${docLinks("polyclinic")}
-          <a href="#documents" style="font-weight:700;font-size:.9rem">Усі документи лікарні →</a>
+          <a href="#documents/polyclinic" style="font-weight:700;font-size:.9rem">Усі документи поліклініки →</a>
         </div>
       </div>
       ${V.poly_details ? `<div class="panel poly-order" id="polyclinic-order">
@@ -344,10 +344,15 @@
     </div></section>`;
   }
 
-  function documents() {
-    const list = listOf(D.documents).filter((d) => d.title);
+  const DOC_GROUPS = { polyclinic: "Поліклініка", ct: "Комп'ютерна томографія" };
+  function documents(group) {
+    const all = listOf(D.documents).filter((d) => d.title);
+    const list = group ? all.filter((d) => arr(d.show_in).includes(group)) : all;
+    const title = group ? `Документи: ${DOC_GROUPS[group] || ""}` : "Документи та звітність";
+    const chips = `<div class="news-tools">${[["", "Усі"], ...Object.entries(DOC_GROUPS)].map(([k, t]) =>
+      `<a class="chip${(group || "") === k ? " on" : ""}" href="#documents${k ? "/" + k : ""}">${esc(t)}</a>`).join("")}</div>`;
     return `<section id="documents" class="alt"><div class="wrap">
-      <div class="sec-head"><div><span class="eyebrow">Прозорість</span><h2>Документи та звітність</h2></div></div>
+      <div class="sec-head"><div><span class="eyebrow">Прозорість</span><h2>${esc(title)}</h2></div>${chips}</div>
       ${list.length ? `<div class="docs">${list.map((d) => {
         const href = d.file ? assetUrl(d.file) : d.url;
         const ext = (String(href || "").split(".").pop() || "").slice(0, 4).toUpperCase();
@@ -356,6 +361,7 @@
       }).join("")}</div>` : '<div class="empty">Документів поки немає.</div>'}
     </div></section>`;
   }
+
 
   function contacts() {
     const S = D.settings;
@@ -428,6 +434,9 @@
     if (h.startsWith("news/")) {
       const n = sortedNews().find((x) => x._slug === h.slice(5));
       key = h; html = n ? crumbs("Новини") + article(n) : notFound();
+    } else if (h.startsWith("documents/")) {
+      const g = h.slice(10);
+      key = h; html = crumbs("Документи") + documents(DOC_GROUPS[g] ? g : "");
     } else if (h.startsWith("page/")) {
       const p = listOf(D.pages).find((x) => pageSlug(x) === h.slice(5));
       key = h; html = p ? crumbs(p.title) + customPage(p) : notFound();
@@ -447,7 +456,7 @@
     }
     document.querySelectorAll("#menuList a").forEach((a) => {
       const t = a.getAttribute("href").slice(1);
-      a.classList.toggle("active", !!(t === key || (SUB_ANCHORS[t] && SUB_ANCHORS[t] === key)));
+      a.classList.toggle("active", !!(t === key || (SUB_ANCHORS[t] && SUB_ANCHORS[t] === key) || (t === "documents" && key.startsWith("documents/"))));
     });
     if (scrollTo) {
       const el = document.getElementById(scrollTo);

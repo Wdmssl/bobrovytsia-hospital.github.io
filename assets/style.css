@@ -289,3 +289,5 @@ body.contrast{--brand:#003d3d;--brand-dark:#001f1f;--muted:#222;--line:#777;--ac
 .ct-docs .doc-mini small{color:#cfe9e7}
 .ct-docs .doc-mini .pdf{background:#fff;color:var(--brand)}
 .panel ul.doc-mini{margin:0 0 12px;padding:0}
+a.chip{display:inline-block;text-decoration:none}
+a.chip:hover{text-decoration:none;border-color:var(--brand)}
