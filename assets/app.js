@@ -300,11 +300,23 @@
           ${V.poly_note ? `<div class="notice">ℹ️ ${rich(V.poly_note).replace(/^<p>|<\/p>$/g, "")}</div>` : ""}
           <a class="btn btn-accent" href="${h24()}" target="_blank" rel="noopener" style="margin-top:16px">Записатися онлайн через Health24</a>
           <p style="color:var(--muted);font-size:.85rem;margin-top:8px">Також через застосунок «Health24 для пацієнтів» (App Store, Google Play).</p>
+          ${V.poly_details ? `<a class="btn btn-line" href="#polyclinic-order" style="margin-top:6px">Порядок прийому ↓</a>` : ""}
           <h3 id="paid" style="font-size:1.2rem;margin:26px 0 8px">Платні послуги</h3>
           <p style="color:var(--muted);font-size:.93rem;margin-bottom:14px">${esc(V.paid_text)}</p>
           <a class="btn btn-line" href="#documents">Накази та тарифи</a>
         </div>
-      </div></div></section>`;
+      </div>
+      ${V.poly_details ? `<div class="panel poly-order" id="polyclinic-order">
+        <span class="eyebrow">Поліклінічне відділення</span>
+        <h3>Порядок надання амбулаторної спеціалізованої медичної допомоги</h3>
+        <div class="po-grid">${splitSections(rich(V.poly_details))}</div></div>` : ""}
+      </div></section>`;
+  }
+
+  /* Розбиває текст на картки за заголовками (h2/h3) */
+  function splitSections(html) {
+    const parts = String(html).split(/(?=<h[23][\s>])/i).map((x) => x.trim()).filter(Boolean);
+    return parts.map((x) => `<div class="po-sec prose">${x}</div>`).join("");
   }
 
   function vacancies() {
@@ -393,7 +405,7 @@
     documents: ["Документи та звітність", documents],
     contacts: ["Контакти", contacts],
   };
-  const SUB_ANCHORS = { paid: "services", polyclinic: "services" };
+  const SUB_ANCHORS = { paid: "services", polyclinic: "services", "polyclinic-order": "services" };
   const HOME_ANCHORS = ["about", "news", "feedback"];
   let currentKey = null;
 

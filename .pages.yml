@@ -256,6 +256,7 @@ content:
           - { name: label, label: Назва, type: string }
           - { name: value, label: Значення, type: string }
       - { name: poly_note, label: "Поліклініка: важлива примітка", type: rich-text }
+      - { name: poly_details, label: "Поліклініка: порядок прийому (повний текст)", type: rich-text }
       - { name: paid_text, label: "Платні послуги: текст", type: text }
 
   # ---------------------------------------------------------------- КОНТАКТИ
