@@ -54,6 +54,11 @@ content:
             label: Сховати з сайту
             type: boolean
             default: false
+          - name: fb_skip
+            label: Не публікувати у Facebook
+            description: "Нові новини автоматично з'являються на сторінці лікарні у Facebook. Увімкніть, якщо цю новину публікувати там не треба."
+            type: boolean
+            default: false
 
   # ---------------------------------------------------------------- СТОРІНКИ
   - name: pages
@@ -279,3 +284,8 @@ content:
           - { name: hours, label: Години роботи, type: string }
           - { name: emergency, label: "Екстрений номер (виділити червоним)", type: boolean }
       - { name: health24_url, label: "Посилання на сторінку лікарні в Health24", type: string }
+      - { name: site_url, label: "Адреса сайту (змінити після підключення власного домену)", type: string }
+      - name: share_image
+        label: "Картинка для поширення в соцмережах (1200×630)"
+        description: "Показується у Facebook, якщо в новини немає власного фото. Якщо порожньо — стандартна картинка лікарні."
+        type: image

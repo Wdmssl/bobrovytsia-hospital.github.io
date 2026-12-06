@@ -1,0 +1,75 @@
+# Запускається автоматично після кожної зміни в адмін-панелі.
+#  1) стискає нові фото та великі PDF (uploads/)
+#  2) створює сторінки новин для поширення (n/) і RSS-стрічку (feed.xml)
+#  3) публікує нові новини на сторінці лікарні у Facebook (якщо налаштовано)
+name: Оновлення сайту
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "uploads/**"
+      - "content/**"
+      - ".github/scripts/**"
+      - ".github/workflows/update-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Встановити інструменти
+        run: |
+          pip install --quiet pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ghostscript >/dev/null
+
+      - name: Стиснути фото і документи
+        run: python .github/scripts/optimize.py uploads
+
+      - name: Сторінки новин і RSS
+        run: python .github/scripts/build_news.py .
+
+      - name: Зберегти й опублікувати на сайті
+        run: |
+          git config user.name "Автооновлення сайту"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A uploads n feed.xml
+          if git diff --cached --quiet; then
+            echo "Змін немає."
+          else
+            git commit -q -m "Автооновлення: фото, сторінки новин, RSS"
+            for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
+          fi
+
+      - name: Опублікувати нові новини у Facebook
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: python .github/scripts/post_facebook.py
+
+      - name: Запам'ятати опубліковані у Facebook
+        if: always()
+        run: |
+          git add -A .github/facebook-posted.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Facebook: список опублікованих новин"
+            for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+          fi

@@ -350,7 +350,18 @@
       ${n.image ? `<img class="cover" src="${esc(assetUrl(n.image))}" alt="">` : ""}
       <div class="prose">${rich(n.body) || `<p>${esc(n.summary)}</p>`}</div>
       ${n.link ? `<p style="margin-top:20px"><a href="${esc(n.link)}" target="_blank" rel="noopener">Джерело / детальніше →</a></p>` : ""}
+      ${shareLinks(n)}
     </div></div></section>`;
+  }
+
+  function shareLinks(n) {
+    const base = String(D.settings.site_url || "").replace(/\/?$/, "/");
+    if (!/^https?:/.test(base)) return "";
+    const u = encodeURIComponent(base + "n/" + newsSlug(n) + ".html");
+    return `<div class="share"><span>Поділитися:</span>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://t.me/share/url?url=${u}&text=${encodeURIComponent(n.title || "")}" target="_blank" rel="noopener">Telegram</a>
+      <a href="viber://forward?text=${encodeURIComponent((n.title || "") + " ")}${u}">Viber</a></div>`;
   }
 
   function customPage(p) {
