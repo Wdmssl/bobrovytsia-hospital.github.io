@@ -194,6 +194,24 @@ content:
                 - { value: "#documents", label: Документи }
                 - { value: "#vacancies", label: Вакансії }
                 - { value: "#contacts", label: Контакти }
+      - name: history_intro
+        label: "Історична довідка: вступ"
+        type: text
+      - name: history
+        label: "Історична довідка: віхи"
+        description: "Кожна віха — рік і подія. Показуються на сайті як часова шкала в тому порядку, як у списку."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{year} — {text}'
+        fields:
+          - { name: year, label: "Рік (або «Сьогодні»)", type: string }
+          - { name: text, label: Подія, type: text }
+      - name: history_text
+        label: "Історична довідка: розгорнутий текст (необов'язково)"
+        description: "Спогади, імена головних лікарів, фото будівель тощо. Показується під часовою шкалою."
+        type: rich-text
       - name: leadership
         label: Керівництво
         type: object

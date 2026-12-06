@@ -140,7 +140,7 @@
         <span class="eyebrow">Про лікарню</span>
         <h2>${esc(A.title)}</h2>
         <div class="prose" style="color:var(--muted)">${rich(A.text)}</div>
-        <a class="btn btn-line" href="#management" style="margin-top:8px">Керівництво та структура →</a>
+        <a class="btn btn-line" href="#management" style="margin-top:8px">Історія, керівництво, структура →</a>
       </div>
       <div class="hl-grid">${arr(A.highlights).map((h) =>
         `<a class="hl" href="${esc(h.link || "#")}"><b>${esc(h.title)}</b><span>${esc(h.text)}</span></a>`).join("")}
@@ -149,7 +149,14 @@
 
   function management() {
     const A = D.about;
-    return `<section id="management"><div class="wrap about-grid">
+    const H = arr(A.history).filter((h) => h.year || h.text);
+    const history = H.length || A.history_text ? `<section id="history" class="alt"><div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Про лікарню</span><h2>Історична довідка</h2></div>
+      ${A.history_intro ? `<p>${esc(A.history_intro)}</p>` : ""}</div>
+      ${H.length ? `<ol class="timeline" style="--n:${Math.min(H.length, 6)}">${H.map((h) => `<li><span class="tl-year">${esc(h.year)}</span><p>${esc(h.text)}</p></li>`).join("")}</ol>` : ""}
+      ${A.history_text ? `<div class="prose history-text">${rich(A.history_text)}</div>` : ""}
+    </div></section>` : "";
+    return history + `<section id="management"><div class="wrap about-grid">
       <div>
         <span class="eyebrow">Про лікарню</span><h2>Керівництво</h2>
         <div class="mgmt">${arr(A.leadership).map((p) => `<div>
@@ -424,14 +431,14 @@
 
   /* ---------- маршрутизація ---------- */
   const PAGES = {
-    management: ["Керівництво та структура", management],
+    management: ["Про лікарню", management],
     departments: ["Відділення", departments],
     services: ["Послуги та запис", services],
     vacancies: ["Вакансії", vacancies],
     documents: ["Документи та звітність", documents],
     contacts: ["Контакти", contacts],
   };
-  const SUB_ANCHORS = { paid: "services", polyclinic: "services", "polyclinic-order": "services" };
+  const SUB_ANCHORS = { paid: "services", polyclinic: "services", "polyclinic-order": "services", history: "management" };
   const HOME_ANCHORS = ["about", "news", "feedback"];
   let currentKey = null;
 
