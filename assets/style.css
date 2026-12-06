@@ -348,3 +348,6 @@ a.chip:hover{text-decoration:none;border-color:var(--brand)}
 .hol-close{position:absolute;right:16px;top:12px;border:0;background:transparent;font-size:1.6rem;line-height:1;color:var(--muted);cursor:pointer;padding:4px 8px}
 .hol-close:hover{color:var(--ink)}
 @media (max-width:640px){.holiday .wrap{align-items:flex-start;padding-right:44px}.hol-ic{width:48px;height:48px;font-size:1.8rem}.hol-when{font-size:1rem}}
+/* одна картка в останньому ряду — на всю ширину */
+@media (min-width:1181px){.dept-grid>.dept:last-child:nth-child(4n+1){grid-column:1/-1}}
+@media (min-width:641px) and (max-width:1180px){.dept-grid>.dept:last-child:nth-child(2n+1){grid-column:1/-1}}
