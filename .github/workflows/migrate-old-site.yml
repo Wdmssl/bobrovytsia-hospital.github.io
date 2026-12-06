@@ -1,0 +1,51 @@
+# Одноразове перенесення записів і файлів зі старого сайту (medbobrovitsa.wordpress.com).
+# Запускається, коли змінюється файл .github/migrate-old-site.run, або вручну.
+name: Перенесення зі старого сайту
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/migrate-old-site.run"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Встановити інструменти
+        run: |
+          pip install --quiet pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ghostscript >/dev/null
+      - name: Перенести записи й файли
+        run: python .github/scripts/migrate_old_site.py
+      - name: Стиснути фото
+        run: python .github/scripts/optimize.py uploads
+      - name: Сторінки новин і RSS
+        run: python .github/scripts/build_news.py .
+      - name: Зберегти
+        if: always()
+        run: |
+          git config user.name "Перенесення зі старого сайту"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A uploads content n feed.xml .github/migrate-report.md
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Перенесення записів і файлів зі старого сайту"
+            for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
+          fi
