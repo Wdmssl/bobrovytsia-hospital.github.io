@@ -339,6 +339,7 @@ a.chip:hover{text-decoration:none;border-color:var(--brand)}
 
 /* привітання зі святом */
 .holiday{padding:0;background:linear-gradient(100deg,#fff4e6,#fde8ef 55%,#e8f4ff);border-bottom:1px solid #f3d9c4}
+.hol-item+.hol-item{border-top:1px dashed #efc9b5}
 .holiday .wrap{display:flex;gap:18px;align-items:center;padding-top:18px;padding-bottom:18px;position:relative}
 .hol-ic{font-size:2.4rem;flex:none;width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px #e8573f22}
 .hol-when{display:block;font-weight:800;font-size:1.12rem;color:#8a2c1d}

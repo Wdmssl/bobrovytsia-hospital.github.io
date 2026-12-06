@@ -264,32 +264,45 @@
     d.setHours(0, 0, 0, 0);
     return d;
   }
-  function currentHoliday() {
+  /* Усі свята, які треба показати сьогодні (спершу ті, що саме сьогодні) */
+  function currentHolidays() {
     const H = D.holidays || {};
     const span = Math.max(1, parseInt(H.show_days, 10) || 2);
-    const t = today();
+    const t = today(), out = [];
     for (const h of listOf(H)) {
       if (h.enabled === false || !h.title) continue;
       for (const y of [t.getFullYear(), t.getFullYear() - 1]) {
         const d = holidayDate(h.date, y);
         if (!d) continue;
         const diff = Math.round((t - d) / 864e5);
-        if (diff >= 0 && diff < span) return { ...h, day: d, isToday: diff === 0 };
+        if (diff >= 0 && diff < span) { out.push({ ...h, day: d, diff }); break; }
       }
     }
-    return null;
+    return out.sort((a, b) => a.diff - b.diff).slice(0, 3);
   }
+  function holidayClosed(title) {
+    try { return JSON.parse(sessionStorage.getItem("hol-closed") || "[]").includes(title); } catch (e) { return false; }
+  }
+  window.__closeHoliday = (btn, title) => {
+    try {
+      const a = JSON.parse(sessionStorage.getItem("hol-closed") || "[]"); a.push(title);
+      sessionStorage.setItem("hol-closed", JSON.stringify(a));
+    } catch (e) {}
+    const box = btn.closest(".hol-item"), wrap = btn.closest(".holiday");
+    box.remove(); if (!wrap.querySelector(".hol-item")) wrap.remove();
+  };
   function holidayBanner() {
-    const h = currentHoliday();
-    if (!h) return "";
-    try { if (sessionStorage.getItem("hol-closed") === h.title) return ""; } catch (e) {}
-    const when = h.isToday ? "Сьогодні" : `${h.day.getDate()} ${MONTHS[h.day.getMonth()]}`;
-    return `<section class="holiday" id="holiday"><div class="wrap">
-      <div class="hol-ic" aria-hidden="true">${esc(h.icon || "🎉")}</div>
-      <div class="hol-body"><span class="hol-when">${esc(when)} — ${esc(h.title)}</span>
-        ${h.text ? `<p>${esc(h.text)}</p>` : ""}<span class="hol-sign">Адміністрація КНП «Бобровицька опорна лікарня»</span></div>
-      <button class="hol-close" aria-label="Закрити привітання" onclick="try{sessionStorage.setItem('hol-closed',${esc(JSON.stringify(h.title))})}catch(e){};this.closest('.holiday').remove()">×</button>
-    </div></section>`;
+    const list = currentHolidays().filter((h) => !holidayClosed(h.title));
+    if (!list.length) return "";
+    return `<section class="holiday" id="holiday">${list.map((h) => {
+      const when = h.diff === 0 ? "Сьогодні" : `${h.day.getDate()} ${MONTHS[h.day.getMonth()]}`;
+      return `<div class="hol-item"><div class="wrap">
+        <div class="hol-ic" aria-hidden="true">${esc(h.icon || "🎉")}</div>
+        <div class="hol-body"><span class="hol-when">${esc(when)} — ${esc(h.title)}</span>
+          ${h.text ? `<p>${esc(h.text)}</p>` : ""}<span class="hol-sign">Адміністрація КНП «Бобровицька опорна лікарня»</span></div>
+        <button class="hol-close" aria-label="Закрити привітання" onclick="__closeHoliday(this, ${esc(JSON.stringify(h.title))})">×</button>
+      </div></div>`;
+    }).join("")}</section>`;
   }
 
   /* ---------- архів новин ---------- */
