@@ -332,17 +332,25 @@
   }
 
   function vacancies() {
-    const list = listOf(D.vacancies).filter((v) => v.title);
+    const V = D.vacancies || {};
+    const list = listOf(V).filter((v) => v.title);
+    const card = (v) => `<div class="vac${v.text ? " vac-wide" : ""}"><h3>${esc(v.title)}</h3>
+      ${v.count ? `<span class="tag">${esc(v.count)}</span>` : ""}${v.text ? `<p>${esc(v.text)}</p>` : ""}</div>`;
     return `<section id="vacancies"><div class="wrap">
       <div class="sec-head"><div><span class="eyebrow">Кар'єра</span><h2>Вакансії</h2></div>
-      <p>Шукаємо лікарів, які хочуть працювати в згуртованій команді. Телефонуйте або пишіть — розповімо про умови.</p></div>
-      ${list.length ? `<div class="vac-grid">${list.map((v) => {
-        const c = String(v.contact || "");
-        const href = c.includes("@") ? "mailto:" + c : tel(c);
-        return `<div class="vac"><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p>${c ? `<a href="${esc(href)}"><b>${esc(c)}</b></a>` : ""}</div>`;
-      }).join("")}</div>` : '<div class="empty">Зараз відкритих вакансій немає.</div>'}
+      ${V.intro ? `<p>${esc(V.intro)}</p>` : ""}</div>
+      ${list.length ? `<div class="vac-grid">${list.map(card).join("")}</div>` : '<div class="empty">Зараз відкритих вакансій немає.</div>'}
+      ${list.length ? `<div class="vac-info">
+        ${V.requirements ? `<div class="panel"><h3>Вимоги</h3><div class="prose">${rich(V.requirements)}</div></div>` : ""}
+        ${V.offer ? `<div class="panel"><h3>Ми пропонуємо</h3><div class="prose">${rich(V.offer)}</div></div>` : ""}
+        <div class="panel vac-contact"><h3>Як подати заявку</h3>
+          ${V.outro ? `<p>${esc(V.outro)}</p>` : ""}
+          ${V.phone ? `<a class="btn btn-accent" href="${tel(V.phone)}">📞 ${esc(V.phone)}</a>` : ""}
+          ${V.email ? `<a class="btn btn-line" href="mailto:${esc(V.email)}?subject=${encodeURIComponent("Резюме на вакансію")}">✉️ ${esc(V.email)}</a>` : ""}
+        </div></div>` : ""}
     </div></section>`;
   }
+
 
   const DOC_GROUPS = { polyclinic: "Поліклініка", ct: "Комп'ютерна томографія" };
   function documents(group) {

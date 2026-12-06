@@ -139,25 +139,26 @@ content:
     type: file
     path: content/vacancies.json
     fields:
+      - name: intro
+        label: Вступний текст
+        type: text
       - name: items
-        label: "Вакансії"
-        description: "Натисніть «Add item» внизу списку, щоб додати вакансію."
+        label: Посади
+        description: "Натисніть «Add item» внизу списку, щоб додати посаду. Закриту вакансію видаліть значком кошика."
         type: object
         list:
           collapsible:
             collapsed: true
-            summary: '{title}'
+            summary: '{title} {count}'
         fields:
-          - name: title
-            label: Посада
-            type: string
-            required: true
-          - name: text
-            label: Опис
-            type: text
-          - name: contact
-            label: Телефон або e-mail для зв'язку
-            type: string
+          - { name: title, label: Посада, type: string, required: true }
+          - { name: count, label: "Кількість (напр. 2 особи)", type: string }
+          - { name: text, label: "Опис (необов'язково)", type: text }
+      - { name: requirements, label: Вимоги, type: rich-text }
+      - { name: offer, label: Ми пропонуємо, type: rich-text }
+      - { name: outro, label: Заключний текст, type: text }
+      - { name: phone, label: Телефон для кандидатів, type: string }
+      - { name: email, label: E-mail для резюме, type: string }
 
   # ---------------------------------------------------------------- ПРО ЛІКАРНЮ
   - name: about
