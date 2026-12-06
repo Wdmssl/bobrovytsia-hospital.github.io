@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>КНП «Бобровицька опорна лікарня»</title>
+<meta name="description" content="Комунальне некомерційне підприємство «Бобровицька опорна лікарня» — стаціонар, поліклініка, комп'ютерна томографія, діагностика. Бобровиця, Чернігівська область.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#0b6e6e; --brand-dark:#07504f; --brand-soft:#e6f3f2;
+  --accent:#e8573f; --ink:#1b2a2f; --muted:#5b6b70; --line:#dce6e7;
+  --bg:#ffffff; --bg-alt:#f5f8f8; --radius:14px;
+  --fs:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:var(--fs)}
+body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;scroll-margin-top:80px}
+.alt{background:var(--bg-alt)}
+h1,h2,h3{line-height:1.2;font-weight:800}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:36px;flex-wrap:wrap}
+.sec-head h2{font-size:2rem}
+.sec-head p{color:var(--muted);max-width:560px}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;border:2px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit;transition:.15s}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:#d24631}
+.btn-ghost{border-color:#ffffffaa;color:#fff}
+.btn-ghost:hover{background:#ffffff1f}
+.btn-line{border-color:var(--brand);color:var(--brand);background:#fff}
+.btn-line:hover{background:var(--brand-soft)}
+
+/* top bar */
+.topbar{background:var(--brand-dark);color:#d9eeed;font-size:.875rem}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:42px;flex-wrap:wrap}
+.topbar a{color:#fff}
+.topbar .items{display:flex;gap:22px;flex-wrap:wrap}
+.topbar .items span{display:inline-flex;align-items:center;gap:6px}
+.a11y-btn{background:transparent;border:1px solid #ffffff66;color:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.a11y-btn:hover{background:#ffffff1f}
+
+/* header */
+header.main{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+header.main .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.logo:hover{text-decoration:none}
+.logo svg{flex:none}
+.logo b{display:block;font-size:1.05rem;line-height:1.15}
+.logo small{display:block;color:var(--muted);font-size:.75rem}
+nav.menu ul{display:flex;gap:4px;list-style:none}
+nav.menu ul{gap:0!important}
+nav.menu a{display:block;padding:9px 10px;border-radius:10px;color:var(--ink);font-weight:600;font-size:.9rem;white-space:nowrap}
+.logo b{white-space:nowrap}
+@media (max-width:1320px){.logo small{display:none}}
+nav.menu a.active{background:var(--brand-soft);color:var(--brand)}
+nav.menu a:hover{background:var(--brand-soft);text-decoration:none;color:var(--brand)}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0}
+
+/* hero */
+.hero{padding-bottom:84px!important;background:linear-gradient(120deg,var(--brand-dark) 0%,var(--brand) 60%,#139090 100%);color:#fff;padding:84px 0 110px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#ffffff22,transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1fr;max-width:1180px;gap:48px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:2.9rem;margin:10px 0 18px}
+.hero p.lead{font-size:1.15rem;color:#e2f3f2;max-width:680px;margin-bottom:28px}
+.hero .eyebrow{color:#9fe1dc}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-card{background:#ffffff14;border:1px solid #ffffff33;border-radius:20px;padding:28px;backdrop-filter:blur(4px)}
+.hero-card h3{font-size:1.1rem;margin-bottom:16px}
+.hero-card ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+@media (max-width:420px){.hero-card ul{grid-template-columns:1fr}}
+.hero-card li{display:flex;gap:12px;align-items:flex-start}
+.hero-card li .ic{flex:none;width:36px;height:36px;border-radius:10px;background:#ffffff22;display:grid;place-items:center}
+.hero-card li b{display:block}
+.hero-card li a{color:#fff;font-weight:700;font-size:1.05rem;white-space:nowrap}
+.hero-card li small{color:#cfe9e7}
+
+/* quick cards */
+.quick{margin-top:-64px;position:relative;z-index:2;padding:0}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.qcard{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:0 10px 30px #0b6e6e1a;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;color:var(--ink);transition:.15s}
+.qcard:hover{text-decoration:none;transform:translateY(-3px);box-shadow:0 14px 34px #0b6e6e2a}
+.qcard .ic{width:48px;height:48px;border-radius:12px;background:var(--brand-soft);display:grid;place-items:center;color:var(--brand)}
+.qcard.red .ic{background:#fdece9;color:var(--accent)}
+.qcard h3{font-size:1.1rem}
+.qcard p{color:var(--muted);font-size:.92rem}
+.qcard .more{margin-top:auto;color:var(--brand);font-weight:700;font-size:.9rem}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.about-grid h2{font-size:2rem;margin-bottom:16px}
+.about-grid p{color:var(--muted);margin-bottom:14px}
+.mgmt{display:grid;gap:12px}
+.mgmt div{display:flex;gap:14px;align-items:center;background:var(--bg-alt);border-radius:12px;padding:14px 18px;border:1px solid var(--line)}
+.mgmt .dot{width:10px;height:10px;border-radius:50%;background:var(--brand);flex:none}
+.struct{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:8px}
+.struct details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.struct summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.struct summary::after{content:"+";color:var(--brand);font-size:1.2rem;line-height:1}
+.struct details[open] summary::after{content:"–"}
+.struct ul{margin:10px 0 0 18px;color:var(--muted);font-size:.93rem}
+
+/* departments */
+.dept-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dept{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:10px}
+.dept .ic{width:52px;height:52px;border-radius:50%;background:var(--brand-soft);display:grid;place-items:center;color:var(--brand)}
+.dept h3{font-size:1.02rem}
+.dept p{color:var(--muted);font-size:.9rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tag{background:var(--brand-soft);color:var(--brand-dark);font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px}
+.sub-h{font-size:1.3rem;margin:44px 0 18px}
+.diag-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.diag{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font-weight:600;display:flex;gap:10px;align-items:center;font-size:.95rem}
+.diag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+
+/* services: CT + polyclinic */
+.svc-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.panel{border-radius:20px;padding:34px;border:1px solid var(--line);background:#fff}
+.panel.feature{background:linear-gradient(140deg,#0b6e6e,#0f8a86);color:#fff;border:0}
+.panel.feature p,.panel.feature li{color:#e2f3f2}
+.panel h3{font-size:1.5rem;margin-bottom:12px}
+.panel ul{margin:14px 0 22px 20px;display:grid;gap:6px}
+.panel .phone-big{font-size:1.7rem;font-weight:800;color:#fff;display:block;margin:6px 0 2px}
+.panel .hours{font-size:.9rem;opacity:.9}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.step{background:#ffffff1a;border-radius:12px;padding:14px;font-size:.88rem}
+.step b{display:block;font-size:1.4rem;color:#fff}
+.info-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.info-row:last-of-type{border:0}
+.info-row span{color:var(--muted)}
+.notice{background:#fff7e8;border:1px solid #f5d9a6;border-radius:12px;padding:14px 16px;font-size:.92rem;margin-top:14px}
+
+/* news */
+.news-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ncard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.ncard .band{height:8px;background:var(--brand)}
+.ncard.cat-vac .band{background:var(--accent)}
+.ncard.cat-doc .band{background:#7a8b90}
+.ncard .body{padding:20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ncard time{font-size:.82rem;color:var(--muted);font-weight:600}
+.ncard h3{font-size:1.05rem}
+.ncard p{color:var(--muted);font-size:.92rem}
+.ncard a.more{margin-top:auto;font-weight:700;font-size:.9rem}
+.news-more{text-align:center;margin-top:28px}
+
+/* vacancies */
+.vac-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.vac{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:22px}
+.vac h3{font-size:1.1rem;margin-bottom:6px}
+.vac p{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+
+/* documents */
+.docs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.doc{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;color:var(--ink)}
+.doc:hover{border-color:var(--brand);text-decoration:none}
+.doc .ic{width:42px;height:42px;border-radius:10px;background:#fdece9;color:var(--accent);display:grid;place-items:center;flex:none;font-weight:800;font-size:.72rem}
+.doc small{display:block;color:var(--muted)}
+
+/* contacts */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:28px}
+.cbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px}
+.cbox h3{margin-bottom:18px;font-size:1.3rem}
+.cline{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cline:last-child{border:0}
+.cline .ic{width:40px;height:40px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
+.cline small{display:block;color:var(--muted);font-size:.82rem}
+.cline b,.cline a{font-weight:700}
+.map{border-radius:20px;overflow:hidden;border:1px solid var(--line);min-height:420px;background:var(--bg-alt)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0}
+
+.hl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.hl{background:var(--brand-soft);border-radius:var(--radius);padding:24px;color:var(--ink);display:flex;flex-direction:column;gap:6px;transition:.15s}
+.hl:hover{text-decoration:none;transform:translateY(-2px);background:#d7ecea}
+.hl b{font-size:1.5rem;color:var(--brand)}
+.hl span{color:var(--muted);font-size:.92rem}
+.hl:nth-child(2){background:#fdece9}.hl:nth-child(2) b{color:var(--accent)}
+/* feedback */
+.qc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.qc{display:flex;gap:12px;align-items:flex-start;background:var(--bg-alt);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink)}
+.qc:hover{text-decoration:none;border-color:var(--brand)}
+.qc .ic{width:38px;height:38px;border-radius:10px;background:var(--brand-soft);display:grid;place-items:center;flex:none}
+.qc small{display:block;color:var(--muted);font-size:.78rem;line-height:1.35}
+.qc b{display:block;color:var(--brand);white-space:nowrap;font-size:1rem}
+.qc-red{background:#fdece9;border-color:#f6c7bf}.qc-red b{color:var(--accent);font-size:1.3rem}
+.qc-wide{grid-column:1/-1}
+@media (max-width:420px){.qc-grid{grid-template-columns:1fr}}
+.fb-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+.fb-grid h2{font-size:2rem;margin-bottom:14px}
+.fb-lead{color:var(--muted);margin-bottom:18px}
+.fb-form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;display:grid;gap:16px;box-shadow:0 10px 30px #0b6e6e14}
+.fb-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fb-form label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
+.fb-form input,.fb-form select,.fb-form textarea{font:inherit;font-weight:400;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg-alt);color:var(--ink);width:100%}
+.fb-form input:focus,.fb-form select:focus,.fb-form textarea:focus{outline:2px solid var(--brand);background:#fff}
+.fb-form .bad{border-color:var(--accent);background:#fdece9}
+.fb-check{display:flex!important;grid-template-columns:none;gap:10px!important;align-items:flex-start;font-weight:400!important;color:var(--muted)}
+.fb-check input{width:auto;margin-top:4px}
+.fb-form .btn{justify-self:start}
+.fb-status{font-size:.92rem;color:var(--brand);font-weight:600}
+.menu-cta{background:var(--accent);color:#fff!important}
+.menu-cta:hover{background:#d24631!important}
+.crumbs{background:var(--brand-soft);font-size:.9rem;padding:14px 0;color:var(--muted)}
+.crumbs span{margin:0 6px}
+[data-page][hidden]{display:none}
+
+/* footer */
+footer{background:#0d2426;color:#b9cccd;padding:52px 0 24px;font-size:.92rem}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:34px}
+footer h4{color:#fff;margin-bottom:14px;font-size:1rem}
+footer a{color:#d8ebeb}
+footer ul{list-style:none;display:grid;gap:8px}
+footer .copy{border-top:1px solid #ffffff1f;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem}
+.emerg{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;padding:10px 16px;border-radius:12px;font-weight:800;margin-top:14px}
+
+/* large-text mode */
+body.big{--fs:19px}
+body.big .hero h1{font-size:2.4rem}
+body.contrast{--brand:#003d3d;--brand-dark:#001f1f;--muted:#222;--line:#777;--accent:#b3260f}
+
+/* responsive */
+@media (max-width:1180px){
+  nav.menu{position:fixed;inset:118px 0 auto 0;background:#fff;border-bottom:1px solid var(--line);display:none;padding:10px 20px 20px;box-shadow:0 12px 30px #0002}
+  nav.menu.open{display:block}
+  nav.menu ul{flex-direction:column}
+  .burger{display:block}
+  .hero .wrap,.about-grid,.svc-grid,.contact-grid,.fb-grid{grid-template-columns:1fr}
+  .quick-grid,.dept-grid{grid-template-columns:repeat(2,1fr)}
+  .news-grid,.vac-grid{grid-template-columns:repeat(2,1fr)}
+  .diag-grid{grid-template-columns:repeat(3,1fr)}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  section{padding:52px 0}
+  .hero{padding:52px 0 96px}
+  .hero h1{font-size:2rem}
+  .sec-head h2,.about-grid h2{font-size:1.6rem}
+  .quick-grid,.dept-grid,.news-grid,.vac-grid,.docs,.struct{grid-template-columns:1fr}
+  .diag-grid{grid-template-columns:repeat(2,1fr)}
+  .steps,.fb-row{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr}
+  .topbar .hide-sm{display:none}
+  nav.menu{inset:76px 0 auto 0}
+  .logo small{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ ВЕРХНЯ ПАНЕЛЬ ============ -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="items">
+      <span>📞 Приймальня: <a href="tel:+380463223189">(04632) 2-31-89</a></span>
+      <span class="hide-sm">✉️ <a href="mailto:bobr_lik@ukr.net">bobr_lik@ukr.net</a></span>
+      <span class="hide-sm">🕑 Стаціонар — цілодобово</span>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="a11y-btn" id="btnBig" aria-pressed="false">A+ Великий шрифт</button>
+      <button class="a11y-btn" id="btnContrast" aria-pressed="false">◐ Контраст</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ШАПКА ============ -->
+<header class="main">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="На головну">
+      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="14" fill="#0b6e6e"/>
+        <path d="M20 10h8v10h10v8H28v10h-8V28H10v-8h10z" fill="#fff"/>
+        <circle cx="38" cy="10" r="5" fill="#e8573f"/>
+      </svg>
+      <span><b>Бобровицька опорна лікарня</b><small>Комунальне некомерційне підприємство</small></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Головне меню">
+      <ul>
+        <li><a href="#management">Про лікарню</a></li>
+        <li><a href="#departments">Відділення</a></li>
+        <li><a href="#services">Послуги</a></li>
+        <li><a href="#news">Новини</a></li>
+        <li><a href="#vacancies">Вакансії</a></li>
+        <li><a href="#documents">Документи</a></li>
+        <li><a href="#contacts">Контакти</a></li>
+        <li><a href="#feedback" class="menu-cta">Зв'язатися</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ ГОЛОВНИЙ БАНЕР ============ -->
+<section class="hero" data-page="home">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Бобровиця · Чернігівська область</span>
+      <h1>КНП «Бобровицька опорна лікарня»</h1>
+      <p class="lead">Стаціонар, пологове відділення, поліклініка та сучасна діагностика, зокрема комп'ютерна томографія, для мешканців громади. Цілодобова допомога поруч із домом.</p>
+      <div class="cta">
+        <a class="btn btn-accent" href="#services">Записатися на КТ</a>
+        <a class="btn btn-ghost" class="h24-link" href="https://health24.ua/" target="_blank" rel="noopener">Записатися онлайн (Health24)</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ ПРО ЛІКАРНЮ ============ -->
+<section id="about" data-page="home">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">Про лікарню</span>
+      <h2>Опорний заклад охорони здоров'я громади</h2>
+      <p>КНП «Бобровицька опорна лікарня» надає стаціонарну, амбулаторну, діагностичну та паліативну медичну допомогу мешканцям Бобровицької громади та навколишніх сіл.</p>
+      <p>До складу лікарні входять сім стаціонарних відділень, зокрема пологове, поліклінічне відділення з жіночою консультацією та мобільною паліативною допомогою, а також лабораторія та діагностичні кабінети.</p>
+      <a class="btn btn-line" href="#management" style="margin-top:8px">Керівництво та структура →</a>
+    </div>
+    <div class="hl-grid">
+      <a class="hl" href="#departments"><b>Цілодобово</b><span>стаціонар і приймальне відділення</span></a>
+      <a class="hl" href="#departments"><b>Пологове</b><span>відділення приймає пологи</span></a>
+      <a class="hl" href="#services"><b>КТ</b><span>безоплатно за е-направленням</span></a>
+      <a class="hl" href="#polyclinic"><b>Поліклініка</b><span>вузькі спеціалісти, жіноча консультація</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="crumbs" id="crumbs" hidden><div class="wrap"><a href="#">Головна</a> <span>/</span> <b id="crumbTitle"></b></div></div>
+
+<!-- ============ КЕРІВНИЦТВО ТА СТРУКТУРА (окрема сторінка) ============ -->
+<section id="management" data-page="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">Про лікарню</span>
+      <h2>Керівництво</h2>
+      <div class="mgmt">
+        <div><span class="dot"></span><span><b>Луценко Володимир Михайлович</b><br><small style="color:var(--muted)">В.о. генерального директора</small></span></div>
+        <div><span class="dot"></span><span><b>Дідик Микола Михайлович</b><br><small style="color:var(--muted)">Медичний директор</small></span></div>
+        <div><span class="dot"></span><span><b>Сорока Роман Федорович</b><br><small style="color:var(--muted)">Завідувач поліклінічного відділення</small></span></div>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow">Структура лікарні</span>
+      <h2>Підрозділи</h2>
+      <div class="struct">
+        <details open>
+          <summary>Адміністративна частина</summary>
+          <ul><li>Бухгалтерія</li><li>Відділ кадрів</li><li>Відділ правової роботи</li><li>Інженерний відділ</li><li>Секретар</li></ul>
+        </details>
+        <details open>
+          <summary>Господарча частина</summary>
+          <ul><li>Господарсько-обслуговуючий персонал</li><li>Харчоблок</li><li>Гараж</li><li>Пральня</li><li>Котельня</li><li>Дезінфекційна камера</li><li>Централізоване стерилізаційне відділення</li></ul>
+        </details>
+        <details>
+          <summary>Поліклінічне відділення</summary>
+          <ul><li>Реєстратура</li><li>Кабінети лікарів-спеціалістів</li><li>Жіноча консультація</li><li>Кабінет «Довіра»</li><li>Стоматологічний кабінет</li><li>Відділ мобільної паліативної допомоги</li><li>Відділ інфекційного контролю</li><li>Лікарі-інтерни</li></ul>
+        </details>
+        <details>
+          <summary>Стаціонар</summary>
+          <ul><li>Приймально-діагностичне відділення та відділення невідкладної допомоги</li><li>Терапевтичне</li><li>Хірургічне</li><li>Акушерсько-гінекологічне</li><li>Неврологічне</li><li>Педіатричне</li><li>Анестезіології та інтенсивної терапії</li></ul>
+        </details>
+        <details>
+          <summary>Параклінічні підрозділи</summary>
+          <ul><li>Клініко-діагностична лабораторія</li><li>Рентген, КТ, флюорографія</li><li>Функціональна та УЗ-діагностика</li><li>Фізіотерапія</li><li>Ендоскопія, колоноскопія</li></ul>
+        </details>
+        <details>
+          <summary>Інформаційно-аналітичний відділ</summary>
+          <ul><li>Інформаційно-аналітичний відділ з архівом</li></ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ ВІДДІЛЕННЯ ============ -->
+<section id="departments" class="alt" data-page="departments">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Стаціонар</span><h2>Відділення лікарні</h2></div>
+      <p>Стаціонарні відділення працюють цілодобово. Госпіталізація — за направленням лікаря або в невідкладних випадках.</p>
+    </div>
+    <div class="dept-grid">
+      <div class="dept"><span class="ic">🚑</span><h3>Приймально-діагностичне відділення та невідкладна допомога</h3><p>Цілодобовий прийом пацієнтів, первинне обстеження та стабілізація стану.</p></div>
+      <div class="dept"><span class="ic">❤️</span><h3>Терапевтичне відділення</h3><p>Лікування захворювань внутрішніх органів.</p><div class="tags"><span class="tag">терапевтичні ліжка</span><span class="tag">інфекційні ліжка</span><span class="tag">паліативні ліжка</span></div></div>
+      <div class="dept"><span class="ic">🔪</span><h3>Хірургічне відділення</h3><p>Планові та ургентні оперативні втручання.</p><div class="tags"><span class="tag">хірургічні ліжка</span><span class="tag">травматологічні ліжка</span><span class="tag">урологія</span></div></div>
+      <div class="dept" style="border-color:var(--accent);border-width:2px"><span class="ic" style="background:#fdece9">🤰</span><span class="tag" style="align-self:flex-start;background:var(--accent);color:#fff">Пологи — цілодобово</span><h3>Пологове (акушерсько-гінекологічне) відділення</h3><p>Прийом пологів та гінекологічна допомога. Спостерігатися під час вагітності можна в жіночій консультації поліклініки.</p><div class="tags"><span class="tag">пологові ліжка</span><span class="tag">гінекологічні ліжка</span></div></div>
+      <div class="dept"><span class="ic">🧠</span><h3>Неврологічне відділення</h3><p>Діагностика та лікування захворювань нервової системи.</p></div>
+      <div class="dept"><span class="ic">🧸</span><h3>Педіатричне відділення</h3><p>Стаціонарна допомога дітям.</p></div>
+      <div class="dept"><span class="ic">💉</span><h3>Анестезіології та інтенсивної терапії</h3><p>Інтенсивна терапія та анестезіологічне забезпечення операцій.</p></div>
+      <div class="dept" id="polyclinic" style="border-color:var(--brand)"><span class="ic">🩺</span><h3>Поліклінічне відділення</h3><p>Вузькі спеціалісти, жіноча консультація, кабінет «Довіра», стоматологія, паліативна допомога.</p><a href="#services" style="font-weight:700;font-size:.9rem">Графік і запис →</a></div>
+    </div>
+
+    <h3 class="sub-h">Діагностика</h3>
+    <div class="diag-grid">
+      <div class="diag">Комп'ютерна томографія</div>
+      <div class="diag">Рентгенографія</div>
+      <div class="diag">Флюорографія</div>
+      <div class="diag">УЗ-діагностика</div>
+      <div class="diag">Функціональна діагностика</div>
+      <div class="diag">Ендоскопія</div>
+      <div class="diag">Колоноскопія</div>
+      <div class="diag">Лабораторія</div>
+      <div class="diag">Фізіотерапія</div>
+      <div class="diag">Стоматологія</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПОСЛУГИ ============ -->
+<section id="services" data-page="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Пацієнтам</span><h2>Послуги та запис</h2></div>
+    </div>
+    <div class="svc-grid">
+      <div class="panel feature">
+        <h3>Комп'ютерна томографія (КТ)</h3>
+        <p>Безконтрастна КТ та КТ з внутрішньовенним контрастуванням. <b style="color:#fff">Безоплатно</b> за електронним направленням від лікаря-спеціаліста (кардіолога, невролога, онколога тощо — не сімейного лікаря).</p>
+        <div class="steps">
+          <div class="step"><b>1</b>Отримайте е-направлення у лікаря-спеціаліста</div>
+          <div class="step"><b>2</b>Зателефонуйте для планового запису</div>
+          <div class="step"><b>3</b>Візьміть е-направлення та документ, що посвідчує особу</div>
+        </div>
+        <span class="hours">Плановий запис:</span>
+        <a class="phone-big" href="tel:+380637313340">+38 (063) 731-33-40</a>
+        <span class="hours">з 09:00 до 17:00</span>
+        <p style="margin-top:16px;font-size:.92rem">Без направлення КТ можна пройти платно — див. <a href="#paid" style="color:#fff;text-decoration:underline">перелік тарифів</a>.</p>
+      </div>
+      <div class="panel">
+        <h3>Поліклінічне відділення</h3>
+        <div class="info-row"><span>Завідувач</span><b>Сорока Роман Федорович</b></div>
+        <div class="info-row"><span>Телефон</span><a href="tel:+380969544681"><b>+38 (096) 954-46-81</b></a></div>
+        <div class="info-row"><span>Режим роботи</span><b>Пн–Пт, 09:00–17:12</b></div>
+        <div class="info-row"><span>Адміністратор</span><b>Пн–Пт, 09:00–13:00</b></div>
+        <div class="info-row"><span>Субота, неділя</span><b>Вихідні</b></div>
+        <div class="notice">ℹ️ Для прийому у вузьких спеціалістів потрібне <b>електронне направлення</b> від сімейного лікаря.</div>
+        <a class="btn btn-accent" class="h24-link" href="https://health24.ua/" target="_blank" rel="noopener" style="margin-top:16px">Записатися онлайн через Health24</a>
+        <p style="color:var(--muted);font-size:.85rem;margin-top:8px">Також через застосунок «Health24 для пацієнтів» (App Store, Google Play).</p>
+        <h3 id="paid" style="font-size:1.2rem;margin:26px 0 8px;scroll-margin-top:90px">Платні послуги</h3>
+        <p style="color:var(--muted);font-size:.93rem;margin-bottom:14px">Порядок надання послуг з медичного обслуговування населення за плату від юридичних і фізичних осіб затверджено наказами лікарні.</p>
+        <a class="btn btn-line" href="#documents">Накази та тарифи</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ НОВИНИ ============ -->
+<section id="news" class="alt" data-page="home">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Події</span><h2>Новини лікарні</h2></div>
+      <div class="news-tools" role="tablist" aria-label="Фільтр новин">
+        <button class="chip on" data-f="all">Усі</button>
+        <button class="chip" data-f="news">Новини</button>
+        <button class="chip" data-f="vac">Вакансії</button>
+        <button class="chip" data-f="doc">Документи</button>
+      </div>
+    </div>
+    <div class="news-grid" id="newsGrid"></div>
+    <div class="news-more"><button class="btn btn-line" id="moreBtn">Показати ще</button></div>
+  </div>
+</section>
+
+
+<!-- ============ ЗВОРОТНИЙ ЗВ'ЯЗОК ============ -->
+<section id="feedback" data-page="home">
+  <div class="wrap fb-grid">
+    <div>
+      <span class="eyebrow">Зв'язок із лікарнею</span>
+      <h2>Зателефонуйте або напишіть нам</h2>
+      <p class="fb-lead">Поставте запитання, залиште подяку, пропозицію чи скаргу. Адміністрація лікарні розгляне кожне звернення.</p>
+      <div class="qc-grid">
+        <a class="qc qc-red" href="tel:103"><span class="ic">🚑</span><span><small>Екстрена допомога</small><b>103</b></span></a>
+        <a class="qc" href="tel:+380463223189"><span class="ic">🏥</span><span><small>Приймальня генерального директора · 09:00–17:00</small><b>(04632) 2-31-89</b></span></a>
+        <a class="qc" href="tel:+380969544681"><span class="ic">🩺</span><span><small>Поліклініка · Пн–Пт, 09:00–17:12</small><b>+38 (096) 954-46-81</b></span></a>
+        <a class="qc" href="tel:+380637313340"><span class="ic">🧠</span><span><small>Запис на КТ · 09:00–17:00</small><b>+38 (063) 731-33-40</b></span></a>
+        <a class="qc qc-wide" href="mailto:bobr_lik@ukr.net"><span class="ic">✉️</span><span><small>Електронна пошта</small><b>bobr_lik@ukr.net</b></span></a>
+      </div>
+      <div class="notice">⚠️ У невідкладних випадках не пишіть — телефонуйте <a href="tel:103"><b>103</b></a>.</div>
+    </div>
+    <form class="fb-form" id="fbForm" novalidate>
+      <div class="fb-row">
+        <label>Ваше ім'я*<input name="name" required autocomplete="name"></label>
+        <label>Телефон або e-mail*<input name="contact" required autocomplete="tel"></label>
+      </div>
+      <label>Тема звернення
+        <select name="topic">
+          <option>Запитання</option><option>Подяка</option><option>Пропозиція</option><option>Скарга</option><option>Інше</option>
+        </select>
+      </label>
+      <label>Повідомлення*<textarea name="msg" rows="6" required></textarea></label>
+      <label class="fb-check"><input type="checkbox" name="agree" required> Погоджуюся на обробку персональних даних для розгляду звернення</label>
+      <button class="btn btn-accent" type="submit">Надіслати звернення</button>
+      <p class="fb-status" id="fbStatus" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ ВАКАНСІЇ ============ -->
+<section id="vacancies" data-page="vacancies">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Кар'єра</span><h2>Вакансії</h2></div>
+      <p>Шукаємо лікарів, які хочуть працювати в згуртованій команді. Телефонуйте або пишіть — розповімо про умови.</p>
+    </div>
+    <div class="vac-grid">
+      <div class="vac"><h3>Лікар-педіатр</h3><p>Робота в педіатричному відділенні стаціонару.</p><a href="tel:+380463223189"><b>(04632) 2-31-89</b></a></div>
+      <div class="vac"><h3>Лікар-неонатолог</h3><p>Допомога новонародженим в акушерсько-гінекологічному відділенні.</p><a href="tel:+380463223189"><b>(04632) 2-31-89</b></a></div>
+      <div class="vac"><h3>Лікарі інших спеціальностей</h3><p>Хочете працювати з нами? Надсилайте резюме на пошту.</p><a href="mailto:bobr_lik@ukr.net"><b>bobr_lik@ukr.net</b></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ДОКУМЕНТИ ============ -->
+<section id="documents" class="alt" data-page="documents">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Прозорість</span><h2>Документи та звітність</h2></div>
+    </div>
+    <!-- Посилання ведуть на поточний сайт. Після перенесення PDF-файлів замініть href на нові адреси (наприклад, docs/nakaz-28.pdf) -->
+    <div class="docs">
+      <a class="doc" href="https://medbobrovitsa.wordpress.com/2026/03/13/%d1%84%d1%96%d0%bd%d0%b0%d0%bd%d1%81%d0%be%d0%b2%d0%b0-%d0%b7%d0%b2%d1%96%d1%82%d0%bd%d1%96%d1%81%d1%82%d1%8c-%d0%b7%d0%b0-2025-%d1%80%d1%96%d0%ba/" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Фінансова звітність за 2025 рік</b><small>13.03.2026</small></span></a>
+      <a class="doc" href="https://medbobrovitsa.wordpress.com/2025/10/01/%d0%bf%d0%b5%d1%80%d0%b5%d0%bb%d1%96%d0%ba-%d1%82%d0%b0%d1%80%d0%b8%d1%84%d1%96%d0%b2-%d0%bf%d0%be%d1%81%d0%bb%d1%83%d0%b3-%d0%ba%d0%be%d0%bc%d0%bf%d1%8e%d1%82%d0%b5%d1%80%d0%bd%d0%be%d1%97/" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Перелік тарифів послуг комп'ютерної томографії</b><small>01.10.2025</small></span></a>
+      <a class="doc" href="https://medbobrovitsa.wordpress.com/%d0%bf%d0%be%d1%80%d1%8f%d0%b4%d0%be%d0%ba-%d0%bd%d0%b0%d0%b4%d0%b0%d0%bd%d0%bd%d1%8f-%d0%bf%d0%be%d1%81%d0%bb%d1%83%d0%b3-%d0%b7-%d0%bc%d0%b5%d0%b4%d0%b8%d1%87%d0%bd%d0%be%d0%b3%d0%be-%d0%be%d0%b1/" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Наказ №28 від 16.05.2025</b><small>Платні послуги</small></span></a>
+      <a class="doc" href="https://medbobrovitsa.wordpress.com/%d0%bf%d0%be%d1%80%d1%8f%d0%b4%d0%be%d0%ba-%d0%bd%d0%b0%d0%b4%d0%b0%d0%bd%d0%bd%d1%8f-%d0%bf%d0%be%d1%81%d0%bb%d1%83%d0%b3-%d0%b7-%d0%bc%d0%b5%d0%b4%d0%b8%d1%87%d0%bd%d0%be%d0%b3%d0%be-%d0%be%d0%b1/" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Наказ №27 від 16.05.2025</b><small>Платні послуги</small></span></a>
+      <a class="doc" href="https://medbobrovitsa.wordpress.com/%d0%bf%d0%be%d1%80%d1%8f%d0%b4%d0%be%d0%ba-%d0%bd%d0%b0%d0%b4%d0%b0%d0%bd%d0%bd%d1%8f-%d0%bf%d0%be%d1%81%d0%bb%d1%83%d0%b3-%d0%b7-%d0%bc%d0%b5%d0%b4%d0%b8%d1%87%d0%bd%d0%be%d0%b3%d0%be-%d0%be%d0%b1/" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Перелік тарифів на платні послуги</b><small>Порядок надання платних послуг</small></span></a>
+      <a class="doc" href="https://medbobrovitsa.wordpress.com/2025/12/31/%d0%bf%d1%80%d0%be-%d0%b7%d0%b0%d1%82%d0%b2%d0%b5%d1%80%d0%b4%d0%b6%d0%b5%d0%bd%d0%bd%d1%8f-%d0%bf%d0%b5%d1%80%d0%b5%d0%bb%d1%96%d0%ba%d1%83-%d0%bb%d1%96%d0%ba%d0%b0%d1%80%d1%96%d0%b2-%d1%8f%d0%ba/" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Перелік лікарів, які мають право проводити оцінювання повсякденного функціонування особи</b><small>31.12.2025</small></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ КОНТАКТИ ============ -->
+<section id="contacts" data-page="contacts">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Як нас знайти</span><h2>Контакти</h2></div>
+    </div>
+    <div class="contact-grid">
+      <div class="cbox">
+        <h3>КНП «Бобровицька опорна лікарня»</h3>
+        <div class="cline"><span class="ic">📍</span><div><small>Адреса</small><b>вул. Озерянський шлях, 1, м. Бобровиця, Чернігівська обл., 17400</b></div></div>
+        <div class="cline"><span class="ic">📞</span><div><small>Приймальня генерального директора (09:00–17:00)</small><a href="tel:+380463223189">(04632) 2-31-89</a></div></div>
+        <div class="cline"><span class="ic">🩺</span><div><small>Поліклініка (Пн–Пт, 09:00–17:12)</small><a href="tel:+380969544681">+38 (096) 954-46-81</a></div></div>
+        <div class="cline"><span class="ic">🧠</span><div><small>Запис на КТ (09:00–17:00)</small><a href="tel:+380637313340">+38 (063) 731-33-40</a></div></div>
+        <div class="cline"><span class="ic">✉️</span><div><small>Електронна пошта</small><a href="mailto:bobr_lik@ukr.net">bobr_lik@ukr.net</a></div></div>
+        <div class="cline"><span class="ic">🕑</span><div><small>Графік</small><b>Стаціонар — цілодобово</b></div></div>
+      </div>
+      <div class="map">
+        <iframe title="Карта: Бобровицька опорна лікарня" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=%D0%91%D0%BE%D0%B1%D1%80%D0%BE%D0%B2%D0%B8%D1%86%D1%8C%D0%BA%D0%B0%20%D0%BE%D0%BF%D0%BE%D1%80%D0%BD%D0%B0%20%D0%BB%D1%96%D0%BA%D0%B0%D1%80%D0%BD%D1%8F&z=15&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ ФУТЕР ============ -->
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>КНП «Бобровицька опорна лікарня»</h4>
+        <p>вул. Озерянський шлях, 1, м. Бобровиця,<br>Чернігівська обл., 17400<br>Код ЄДРПОУ 02006171</p>
+        <a class="emerg" href="tel:103">🚑 Екстрена допомога — 103</a>
+      </div>
+      <div>
+        <h4>Розділи</h4>
+        <ul>
+          <li><a href="#management">Про лікарню</a></li>
+          <li><a href="#departments">Відділення</a></li>
+          <li><a href="#services">Послуги та запис</a></li>
+          <li><a href="#news">Новини</a></li>
+          <li><a href="#vacancies">Вакансії</a></li>
+          <li><a href="#documents">Документи</a></li>
+          <li><a href="#contacts">Контакти</a></li>
+          <li><a href="#feedback">Зворотний зв'язок</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Корисні посилання</h4>
+        <ul>
+          <li><a href="https://moz.gov.ua" target="_blank" rel="noopener">МОЗ України</a></li>
+          <li><a href="https://nszu.gov.ua" target="_blank" rel="noopener">НСЗУ</a></li>
+          <li><a class="h24-link" href="https://health24.ua/" target="_blank" rel="noopener">Health24 — онлайн-запис до лікаря</a></li>
+          <li><a href="tel:16-77">Контакт-центр НСЗУ 16-77</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span id="year"></span> КНП «Бобровицька опорна лікарня». Усі права захищено.</span>
+      <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Нагору ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   НОВИНИ. Щоб додати новину — скопіюйте один блок { ... }
+   і вставте його ПЕРШИМ у список. Поля:
+   date — дата (РРРР-ММ-ДД), cat — news / vac / doc,
+   title — заголовок, text — короткий опис, link — посилання (необов'язково)
+   ========================================================= */
+/* Посилання на сторінку лікарні в Health24. Замініть на точну адресу
+   сторінки закладу (її можна знайти на health24.ua або спитати в підтримці МІС). */
+const HEALTH24_URL = "https://health24.ua/";
+document.querySelectorAll(".h24-link").forEach(a=>a.href=HEALTH24_URL);
+
+const NEWS = [
+  {date:"2026-08-15", cat:"news", title:"До відома населення: безоплатна КТ",
+   text:"Комп'ютерна томографія безоплатна за е-направленням від лікаря-спеціаліста. Запис за телефоном +38 (063) 731-33-40 з 9:00 до 17:00.",
+   link:"https://medbobrovitsa.wordpress.com/2026/08/15/%d0%b4%d0%be-%d0%b2%d1%96%d0%b4%d0%be%d0%bc%d0%b0-%d0%bd%d0%b0%d1%81%d0%b5%d0%bb%d0%b5%d0%bd%d0%bd%d1%8f/"},
+  {date:"2026-04-06", cat:"news", title:"Чорнобиль: біль і пам'ять",
+   text:"Вшанування пам'яті ліквідаторів аварії на Чорнобильській АЕС.",
+   link:"https://medbobrovitsa.wordpress.com/2026/04/06/%d1%87%d0%be%d1%80%d0%bd%d0%be%d0%b1%d0%b8%d0%bb%d1%8c-%d0%b1%d1%96%d0%bb%d1%8c-%d1%96-%d0%bf%d0%b0%d0%bc%d1%8f%d1%82%d1%8c/"},
+  {date:"2026-04-06", cat:"news", title:"Ефективна операція при аденомі простати",
+   text:"Хірурги лікарні виконують оперативне лікування аденоми передміхурової залози.",
+   link:"https://medbobrovitsa.wordpress.com/2026/04/06/%d0%b5%d1%84%d0%b5%d0%ba%d1%82%d0%b8%d0%b2%d0%bd%d0%b0-%d0%be%d0%bf%d0%b5%d1%80%d0%b0%d1%86%d1%96%d1%8f-%d0%bf%d1%80%d0%b8-%d0%b0%d0%b4%d0%b5%d0%bd%d0%be%d0%bc%d1%96-%d0%bf%d1%80%d0%be%d1%81%d1%82/"},
+  {date:"2026-03-13", cat:"doc", title:"Фінансова звітність за 2025 рік",
+   text:"Оприлюднено фінансову звітність підприємства за 2025 рік.",
+   link:"https://medbobrovitsa.wordpress.com/2026/03/13/%d1%84%d1%96%d0%bd%d0%b0%d0%bd%d1%81%d0%be%d0%b2%d0%b0-%d0%b7%d0%b2%d1%96%d1%82%d0%bd%d1%96%d1%81%d1%82%d1%8c-%d0%b7%d0%b0-2025-%d1%80%d1%96%d0%ba/"},
+  {date:"2026-02-25", cat:"vac", title:"Наша лікарня шукає супергероя… у білому халаті!",
+   text:"Запрошуємо лікарів долучитися до команди Бобровицької опорної лікарні.",
+   link:"https://medbobrovitsa.wordpress.com/2026/02/25/%d0%bd%d0%b0%d1%88%d0%b0-%d0%bb%d1%96%d0%ba%d0%b0%d1%80%d0%bd%d1%8f-%d1%88%d1%83%d0%ba%d0%b0%d1%94-%d1%81%d1%83%d0%bf%d0%b5%d1%80%d0%b3%d0%b5%d1%80%d0%be%d1%8f-%d1%83-%d0%b1%d1%96%d0%bb%d0%be/"},
+  {date:"2026-02-06", cat:"news", title:"Прийом дитячих лікарів Київського міського дитячого діагностичного центру",
+   text:"7 лютого 2026 року з 10:30 до 15:30 у лікарні вели прийом дитячі лікарі-спеціалісти з Києва.",
+   link:"https://medbobrovitsa.wordpress.com/2026/02/06/%d0%be%d0%b3%d0%be%d0%bb%d0%be%d1%88%d0%b5%d0%bd%d0%bd%d1%8f/"},
+  {date:"2026-01-14", cat:"news", title:"Обстеження жінок 30–60 років на папіломавірусну інфекцію",
+   text:"Безкоштовне обстеження на ВПЛ для жінок віком 30–60 років (діяло до 01.03.2026).",
+   link:"https://medbobrovitsa.wordpress.com/2026/01/14/%d0%be%d0%b1%d1%81%d1%82%d0%b5%d0%b6%d0%b5%d0%bd%d0%bd%d1%8f-%d0%b6%d1%96%d0%bd%d0%be%d0%ba-30-60-%d1%80%d0%be%d0%ba%d1%96%d0%b2-%d0%bd%d0%b0-%d0%bf%d0%b0%d0%bf%d1%96%d0%bb%d0%be%d0%bc%d0%b0%d0%b2/"},
+  {date:"2026-01-06", cat:"vac", title:"Запрошуємо на роботу лікаря-педіатра та лікаря-неонатолога",
+   text:"КНП «Бобровицька опорна лікарня» оголошує вакансії лікаря-педіатра та лікаря-неонатолога.",
+   link:"https://medbobrovitsa.wordpress.com/2026/01/06/%d0%ba%d0%bd%d0%bf-%d0%b1%d0%be%d0%b1%d1%80%d0%be%d0%b2%d0%b8%d1%86%d1%8c%d0%ba%d0%b0-%d0%be%d0%bf%d0%be%d1%80%d0%bd%d0%b0-%d0%bb%d1%96%d0%ba%d0%b0%d1%80%d0%bd%d1%8f-%d0%b7%d0%b0%d0%bf/"},
+  {date:"2025-12-31", cat:"doc", title:"Перелік лікарів для оцінювання повсякденного функціонування особи",
+   text:"Затверджено перелік лікарів, які мають право проводити оцінювання повсякденного функціонування особи.",
+   link:"https://medbobrovitsa.wordpress.com/2025/12/31/%d0%bf%d1%80%d0%be-%d0%b7%d0%b0%d1%82%d0%b2%d0%b5%d1%80%d0%b4%d0%b6%d0%b5%d0%bd%d0%bd%d1%8f-%d0%bf%d0%b5%d1%80%d0%b5%d0%bb%d1%96%d0%ba%d1%83-%d0%bb%d1%96%d0%ba%d0%b0%d1%80%d1%96%d0%b2-%d1%8f%d0%ba/"},
+  {date:"2025-10-01", cat:"doc", title:"Перелік тарифів послуг комп'ютерної томографії",
+   text:"Затверджено тарифи на платні послуги комп'ютерної томографії.",
+   link:"https://medbobrovitsa.wordpress.com/2025/10/01/%d0%bf%d0%b5%d1%80%d0%b5%d0%bb%d1%96%d0%ba-%d1%82%d0%b0%d1%80%d0%b8%d1%84%d1%96%d0%b2-%d0%bf%d0%be%d1%81%d0%bb%d1%83%d0%b3-%d0%ba%d0%be%d0%bc%d0%bf%d1%8e%d1%82%d0%b5%d1%80%d0%bd%d0%be%d1%97/"}
+];
+
+const CAT = {news:"Новина", vac:"Вакансія", doc:"Документ"};
+const MONTHS = ["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
+let filter = "all", shown = 6;
+
+function fmt(d){const [y,m,day]=d.split("-");return `${+day} ${MONTHS[+m-1]} ${y}`;}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+function renderNews(){
+  const list = NEWS.filter(n=>filter==="all"||n.cat===filter)
+                   .sort((a,b)=>b.date.localeCompare(a.date));
+  const grid = document.getElementById("newsGrid");
+  grid.innerHTML = list.slice(0,shown).map(n=>`
+    <article class="ncard cat-${n.cat}">
+      <div class="band"></div>
+      <div class="body">
+        <time datetime="${n.date}">${fmt(n.date)} · ${CAT[n.cat]}</time>
+        <h3>${esc(n.title)}</h3>
+        <p>${esc(n.text)}</p>
+        ${n.link?`<a class="more" href="${n.link}" target="_blank" rel="noopener">Читати далі →</a>`:""}
+      </div>
+    </article>`).join("");
+  document.getElementById("moreBtn").style.display = list.length>shown ? "" : "none";
+}
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); filter=b.dataset.f; shown=6; renderNews();
+}));
+document.getElementById("moreBtn").addEventListener("click",()=>{shown+=6;renderNews();});
+renderNews();
+
+/* меню на телефоні */
+const burger=document.getElementById("burger"), menu=document.getElementById("menu");
+burger.addEventListener("click",()=>{const o=menu.classList.toggle("open");burger.setAttribute("aria-expanded",o);});
+menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>menu.classList.remove("open")));
+
+/* версія для людей з порушеннями зору */
+function toggle(id,cls,key){
+  const b=document.getElementById(id);
+  let on=false; try{on=localStorage.getItem(key)==="1";}catch(e){}
+  const apply=()=>{document.body.classList.toggle(cls,on);b.setAttribute("aria-pressed",on);};
+  apply();
+  b.addEventListener("click",()=>{on=!on;apply();try{localStorage.setItem(key,on?"1":"0");}catch(e){}});
+}
+toggle("btnBig","big","a11y-big");
+toggle("btnContrast","contrast","a11y-contrast");
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* ---------- сторінки сайту ---------- */
+const TITLES={about:"Керівництво та структура",departments:"Відділення",services:"Послуги та запис",vacancies:"Вакансії",documents:"Документи та звітність",contacts:"Контакти"};
+const sections=[...document.querySelectorAll("[data-page]")];
+const crumbs=document.getElementById("crumbs");
+function route(){
+  const id=decodeURIComponent(location.hash.slice(1));
+  const target=id?document.getElementById(id):null;
+  const holder=target?target.closest("[data-page]"):null;
+  const page=holder?holder.dataset.page:"home";
+  sections.forEach(s=>s.hidden=s.dataset.page!==page);
+  crumbs.hidden=page==="home";
+  if(page!=="home") document.getElementById("crumbTitle").textContent=TITLES[page]||"";
+  document.querySelectorAll("nav.menu a").forEach(a=>{
+    const h=a.getAttribute("href").slice(1);
+    const el=document.getElementById(h);
+    a.classList.toggle("active",!!el&&el.closest("[data-page]")?.dataset.page===page&&page!=="home");
+  });
+  if(target && target!==holder) target.scrollIntoView({behavior:"smooth"});
+  else if(target && page==="home") target.scrollIntoView({behavior:"smooth"});
+  else window.scrollTo({top:0});
+}
+window.addEventListener("hashchange",route);
+route();
+window.addEventListener("load",()=>setTimeout(route,0));
+
+/* ---------- зворотний зв'язок ----------
+   Зараз форма відкриває поштову програму відвідувача з готовим листом.
+   Після розміщення сайту можна підключити сервіс форм (напр. Formspree),
+   щоб звернення надходили на пошту без поштової програми. */
+document.getElementById("fbForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const f=e.target, st=document.getElementById("fbStatus");
+  let ok=true;
+  ["name","contact","msg"].forEach(n=>{const el=f[n];const bad=!el.value.trim();el.classList.toggle("bad",bad);if(bad)ok=false;});
+  if(!f.agree.checked){ok=false;}
+  if(!ok){st.style.color="var(--accent)";st.textContent="Заповніть поля, позначені *, і погодьтеся на обробку даних.";return;}
+  const subj=`Звернення з сайту: ${f.topic.value}`;
+  const body=`Ім'я: ${f.name.value}\nКонтакт: ${f.contact.value}\nТема: ${f.topic.value}\n\n${f.msg.value}`;
+  location.href=`mailto:bobr_lik@ukr.net?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  st.style.color="var(--brand)";st.textContent="Відкриваємо вашу поштову програму з готовим листом. Дякуємо за звернення!";
+});
+</script>
+</body>
+</html>

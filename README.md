@@ -1,2 +1,6 @@
-# bobrovytsia-hospital.github.io
-bobrovytsia-hospital
+# Сайт КНП «Бобровицька опорна лікарня»
+
+Сайт складається з одного файлу `index.html` і публікується через GitHub Pages.
+
+- Новини — список `NEWS` у кінці `index.html`.
+- Посилання на Health24 — константа `HEALTH24_URL` там само.
