@@ -167,7 +167,7 @@
 
   function newsCard(n) {
     const internal = String(n.body || "").trim();
-    const href = internal ? "#news/" + newsSlug(n) : n.link;
+    const href = internal ? "#news/" + n._slug : n.link;
     const ext = !internal && n.link;
     return `<article class="ncard cat-${CAT_CLASS[n.category] || "news"}">
       ${n.image ? `<img class="thumb" src="${esc(assetUrl(n.image))}" alt="" loading="lazy">` : '<div class="band"></div>'}
@@ -178,7 +178,15 @@
         ${href ? `<a class="more" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}>Читати далі →</a>` : ""}
       </div></article>`;
   }
-  const sortedNews = () => listOf(D.news).filter((n) => n.title && !n.hidden).sort((a, b) => iso(b.date).localeCompare(iso(a.date)));
+  let _sorted = null;
+  /* Однакові адреси (той самий день і заголовок) отримують -2, -3… (та сама логіка в build_news.py) */
+  const sortedNews = () => {
+    if (_sorted) return _sorted;
+    _sorted = listOf(D.news).filter((n) => n.title && !n.hidden).sort((a, b) => iso(b.date).localeCompare(iso(a.date)));
+    const seen = {};
+    _sorted.forEach((n) => { const b = newsSlug(n); seen[b] = (seen[b] || 0) + 1; n._slug = seen[b] === 1 ? b : `${b}-${seen[b]}`; });
+    return _sorted;
+  };
 
   function newsBlock() {
     return `<section id="news" class="alt"><div class="wrap">
@@ -357,7 +365,7 @@
   function shareLinks(n) {
     const base = String(D.settings.site_url || "").replace(/\/?$/, "/");
     if (!/^https?:/.test(base)) return "";
-    const u = encodeURIComponent(base + "n/" + newsSlug(n) + ".html");
+    const u = encodeURIComponent(base + "n/" + n._slug + ".html");
     return `<div class="share"><span>Поділитися:</span>
       <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">Facebook</a>
       <a href="https://t.me/share/url?url=${u}&text=${encodeURIComponent(n.title || "")}" target="_blank" rel="noopener">Telegram</a>
@@ -394,7 +402,7 @@
     let key, html, scrollTo = null;
 
     if (h.startsWith("news/")) {
-      const n = sortedNews().find((x) => newsSlug(x) === h.slice(5));
+      const n = sortedNews().find((x) => x._slug === h.slice(5));
       key = h; html = n ? crumbs("Новини") + article(n) : notFound();
     } else if (h.startsWith("page/")) {
       const p = listOf(D.pages).find((x) => pageSlug(x) === h.slice(5));

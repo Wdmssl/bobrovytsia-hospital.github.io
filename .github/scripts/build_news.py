@@ -44,6 +44,18 @@ def news_slug(n):
     return (iso(n.get("date"))[:10] + "-" + slugify(n.get("title"))).lstrip("-")
 
 
+def assign_slugs(news_sorted):
+    """Однакові адреси (той самий день і заголовок) отримують -2, -3…
+    Та сама логіка є в assets/app.js — змінювати разом."""
+    seen = {}
+    for n in news_sorted:
+        base = news_slug(n)
+        k = seen.get(base, 0) + 1
+        seen[base] = k
+        n["_slug"] = base if k == 1 else f"{base}-{k}"
+    return news_sorted
+
+
 def load(name, default):
     try:
         with open(os.path.join(ROOT, "content", name), encoding="utf-8") as f:
@@ -74,6 +86,7 @@ DEFAULT_IMG = abs_url(BASE, settings.get("share_image") or "assets/share.png")
 def main():
     news = [n for n in items(load("news.json", {})) if n.get("title") and not n.get("hidden")]
     news.sort(key=lambda n: iso(n.get("date")), reverse=True)
+    assign_slugs(news)
 
     out_dir = os.path.join(ROOT, "n")
     os.makedirs(out_dir, exist_ok=True)
@@ -105,7 +118,7 @@ def main():
     """
 
     for n in news:
-        slug = news_slug(n)
+        slug = n["_slug"]
         wanted.add(slug + ".html")
         has_body = bool(str(n.get("body") or "").strip())
         if has_body:
@@ -143,7 +156,7 @@ def main():
 
     rss_items = []
     for n in news[:30]:
-        slug = news_slug(n)
+        slug = n["_slug"]
         link = BASE + "n/" + slug + ".html"
         img = abs_url(BASE, n.get("image"))
         enclosure = f'\n      <enclosure url="{html.escape(img)}" type="image/jpeg" length="0"/>' if img else ""

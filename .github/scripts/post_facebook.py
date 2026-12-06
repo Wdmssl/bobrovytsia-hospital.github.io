@@ -21,7 +21,7 @@ import urllib.request
 from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(__file__))
-from build_news import BASE, items, iso, load, news_slug  # noqa: E402
+from build_news import BASE, assign_slugs, items, iso, load  # noqa: E402
 
 PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
 TOKEN = os.environ.get("FB_PAGE_TOKEN", "").strip()
@@ -33,6 +33,8 @@ if not PAGE_ID or not TOKEN:
     sys.exit(0)
 
 news = [n for n in items(load("news.json", {})) if n.get("title") and not n.get("hidden")]
+news.sort(key=lambda n: iso(n.get("date")), reverse=True)
+assign_slugs(news)
 
 first_run = not os.path.exists(STATE)
 posted = set()
@@ -45,11 +47,11 @@ if first_run:
     # Перший запуск: усе, що старше за сьогодні, вважаємо вже опублікованим.
     for n in news:
         if iso(n.get("date"))[:10] < today.isoformat():
-            posted.add(news_slug(n))
+            posted.add(n["_slug"])
 
 limit = (today - timedelta(days=MAX_AGE_DAYS)).isoformat()
 todo = [n for n in news
-        if news_slug(n) not in posted
+        if n["_slug"] not in posted
         and not n.get("fb_skip")
         and iso(n.get("date"))[:10] >= limit]
 todo.sort(key=lambda n: iso(n.get("date")))
@@ -71,7 +73,7 @@ def wait_until_live(url, timeout=420):
 
 errors = 0
 for n in todo:
-    slug = news_slug(n)
+    slug = n["_slug"]
     link = BASE + "n/" + slug + ".html"
     parts = [n["title"].strip()]
     if str(n.get("summary") or "").strip():
