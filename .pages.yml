@@ -60,6 +60,36 @@ content:
             type: boolean
             default: false
 
+  # ---------------------------------------------------------------- СВЯТА
+  - name: holidays
+    label: "🎉 Професійні свята"
+    type: file
+    path: content/holidays.json
+    fields:
+      - name: show_days
+        label: Скільки днів показувати привітання
+        description: "1 — лише в день свята; 2 — у день свята і наступного дня."
+        type: number
+        default: 2
+      - name: items
+        label: Свята
+        description: "У день свята на головній сторінці автоматично з'являється привітання. Перевірити, як воно виглядатиме: відкрийте сайт з ?date=ДАТА, напр. …github.io/?date=2027-05-12"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{date} — {title}'
+        fields:
+          - name: date
+            label: Дата
+            description: "ДД.ММ (напр. 12.05) або правило: «перший понеділок жовтня», «остання неділя вересня»."
+            type: string
+            required: true
+          - { name: title, label: Назва свята, type: string, required: true }
+          - { name: text, label: Текст привітання, type: text }
+          - { name: icon, label: "Значок (емодзі)", type: string }
+          - { name: enabled, label: Показувати, type: boolean, default: true }
+
   # ---------------------------------------------------------------- СТОРІНКИ
   - name: pages
     label: "📄 Додаткові сторінки"

@@ -14,6 +14,7 @@
 - `content/departments.json` — відділення, діагностика
 - `content/services.json` — КТ, поліклініка, платні послуги
 - `content/settings.json` — контакти, телефони, посилання на Health24
+- `content/holidays.json` — професійні свята й тексти привітань
 - `uploads/` — фото та файли
 
 ## Для розробника

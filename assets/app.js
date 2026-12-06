@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  const FILES = ["settings", "about", "news", "departments", "services", "vacancies", "documents", "pages"];
+  const FILES = ["settings", "about", "news", "departments", "services", "vacancies", "documents", "pages", "holidays"];
   const D = {};
   const app = document.getElementById("app");
   const MONTHS = ["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
@@ -230,6 +230,66 @@
     }));
     more.addEventListener("click", () => { shown += 6; draw(); });
     draw();
+  }
+
+  /* ---------- професійні свята ---------- */
+  const MONTH_RE = ["січн", "лют", "берез", "квіт", "травн", "черв", "лип", "серп", "верес", "жовт", "листопад", "груд"];
+  const WD_RE = ["неділ", "понеділ", "вівтор", "серед", "четвер", "п.ятниц", "субот"];
+  const ORD_RE = [["перш", 1], ["друг", 2], ["трет", 3], ["четверт", 4], ["п.ят", 5], ["останн", -1]];
+  /* «12.05» або «перший понеділок жовтня» → Date цього року */
+  function holidayDate(rule, year) {
+    const s = String(rule || "").toLowerCase().replace(/[’ʼ']/g, "'").trim();
+    let m = s.match(/^(\d{1,2})[./](\d{1,2})$/);
+    if (m) return new Date(year, +m[2] - 1, +m[1]);
+    /* «перший понеділок жовтня»: слово 1 — порядок, 2 — день тижня, 3 — місяць */
+    const w = s.split(/\s+/);
+    if (w.length < 3) return null;
+    const o = ORD_RE.find(([x]) => new RegExp("^" + x).test(w[0]));
+    const wi = WD_RE.findIndex((x) => new RegExp("^" + x).test(w[1]));
+    const mi = MONTH_RE.findIndex((x) => w.slice(2).join(" ").startsWith(x));
+    if (mi < 0 || wi < 0 || !o) return null;
+    if (o[1] > 0) {
+      const d = new Date(year, mi, 1);
+      d.setDate(1 + ((wi - d.getDay() + 7) % 7) + (o[1] - 1) * 7);
+      return d.getMonth() === mi ? d : null;
+    }
+    const d = new Date(year, mi + 1, 0);
+    d.setDate(d.getDate() - ((d.getDay() - wi + 7) % 7));
+    return d;
+  }
+  function today() {
+    const q = new URLSearchParams(location.search).get("date");
+    const m = q && q.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date();
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }
+  function currentHoliday() {
+    const H = D.holidays || {};
+    const span = Math.max(1, parseInt(H.show_days, 10) || 2);
+    const t = today();
+    for (const h of listOf(H)) {
+      if (h.enabled === false || !h.title) continue;
+      for (const y of [t.getFullYear(), t.getFullYear() - 1]) {
+        const d = holidayDate(h.date, y);
+        if (!d) continue;
+        const diff = Math.round((t - d) / 864e5);
+        if (diff >= 0 && diff < span) return { ...h, day: d, isToday: diff === 0 };
+      }
+    }
+    return null;
+  }
+  function holidayBanner() {
+    const h = currentHoliday();
+    if (!h) return "";
+    try { if (sessionStorage.getItem("hol-closed") === h.title) return ""; } catch (e) {}
+    const when = h.isToday ? "Сьогодні" : `${h.day.getDate()} ${MONTHS[h.day.getMonth()]}`;
+    return `<section class="holiday" id="holiday"><div class="wrap">
+      <div class="hol-ic" aria-hidden="true">${esc(h.icon || "🎉")}</div>
+      <div class="hol-body"><span class="hol-when">${esc(when)} — ${esc(h.title)}</span>
+        ${h.text ? `<p>${esc(h.text)}</p>` : ""}<span class="hol-sign">Адміністрація КНП «Бобровицька опорна лікарня»</span></div>
+      <button class="hol-close" aria-label="Закрити привітання" onclick="try{sessionStorage.setItem('hol-closed',${esc(JSON.stringify(h.title))})}catch(e){};this.closest('.holiday').remove()">×</button>
+    </div></section>`;
   }
 
   /* ---------- архів новин ---------- */
@@ -514,7 +574,7 @@
       key = pk; html = crumbs(PAGES[pk][0]) + PAGES[pk][1]();
       if (SUB_ANCHORS[h]) scrollTo = h;
     } else {
-      key = "home"; html = hero() + aboutShort() + newsBlock() + feedback();
+      key = "home"; html = holidayBanner() + hero() + aboutShort() + newsBlock() + feedback();
       if (HOME_ANCHORS.includes(h)) scrollTo = h;
     }
 

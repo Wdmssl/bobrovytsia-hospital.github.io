@@ -336,3 +336,14 @@ a.chip:hover{text-decoration:none;border-color:var(--brand)}
 .arch-list time{color:var(--muted);font-size:.88rem;font-weight:600}
 .arch-list .t{font-weight:600}
 @media (max-width:640px){.arch-list a{grid-template-columns:1fr;gap:2px}.arch-search{min-width:0;width:100%}.arch-list .tag{justify-self:start}}
+
+/* привітання зі святом */
+.holiday{padding:0;background:linear-gradient(100deg,#fff4e6,#fde8ef 55%,#e8f4ff);border-bottom:1px solid #f3d9c4}
+.holiday .wrap{display:flex;gap:18px;align-items:center;padding-top:18px;padding-bottom:18px;position:relative}
+.hol-ic{font-size:2.4rem;flex:none;width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px #e8573f22}
+.hol-when{display:block;font-weight:800;font-size:1.12rem;color:#8a2c1d}
+.hol-body p{margin:4px 0 2px;color:var(--ink);max-width:860px}
+.hol-sign{font-size:.84rem;color:var(--muted);font-style:italic}
+.hol-close{position:absolute;right:16px;top:12px;border:0;background:transparent;font-size:1.6rem;line-height:1;color:var(--muted);cursor:pointer;padding:4px 8px}
+.hol-close:hover{color:var(--ink)}
+@media (max-width:640px){.holiday .wrap{align-items:flex-start;padding-right:44px}.hol-ic{width:48px;height:48px;font-size:1.8rem}.hol-when{font-size:1rem}}
