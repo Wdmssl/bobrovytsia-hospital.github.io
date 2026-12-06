@@ -270,7 +270,7 @@ body.contrast{--brand:#003d3d;--brand-dark:#001f1f;--muted:#222;--line:#777;--ac
 .share a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none}
 .share a:hover{border-color:var(--brand);text-decoration:none}
 
-.poly-order{margin-top:24px;scroll-margin-top:90px}
+.poly-order{margin:0 0 24px;scroll-margin-top:90px}
 .poly-order>h3{font-size:1.4rem;margin:4px 0 18px}
 .po-grid{columns:2 420px;column-gap:16px}
 .po-sec{background:var(--bg-alt);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:1rem;break-inside:avoid;display:inline-block;width:100%;margin-bottom:16px}

@@ -294,6 +294,10 @@
     const V = D.services;
     return `<section id="services"><div class="wrap">
       <div class="sec-head"><div><span class="eyebrow">Пацієнтам</span><h2>Послуги та запис</h2></div></div>
+      ${V.poly_details ? `<div class="panel poly-order" id="polyclinic-order">
+        <span class="eyebrow">Поліклінічне відділення</span>
+        <h3>Порядок надання амбулаторної спеціалізованої медичної допомоги</h3>
+        <div class="po-grid">${splitSections(rich(V.poly_details))}</div></div>` : ""}
       <div class="svc-grid">
         <div class="panel feature">
           <h3>${esc(V.ct_title)}</h3>
@@ -311,17 +315,13 @@
           ${V.poly_note ? `<div class="notice">ℹ️ ${rich(V.poly_note).replace(/^<p>|<\/p>$/g, "")}</div>` : ""}
           <a class="btn btn-accent" href="${h24()}" target="_blank" rel="noopener" style="margin-top:16px">Записатися онлайн через Health24</a>
           <p style="color:var(--muted);font-size:.85rem;margin-top:8px">Також через застосунок «Health24 для пацієнтів» (App Store, Google Play).</p>
-          ${V.poly_details ? `<a class="btn btn-line" href="#polyclinic-order" style="margin-top:6px">Порядок прийому ↓</a>` : ""}
+          ${V.poly_details ? `<a class="btn btn-line" href="#polyclinic-order" style="margin-top:6px">Порядок прийому ↑</a>` : ""}
           <h3 id="paid" style="font-size:1.2rem;margin:26px 0 8px">Платні послуги</h3>
           <p style="color:var(--muted);font-size:.93rem;margin-bottom:12px">${esc(V.paid_text)}</p>
           ${docLinks("polyclinic")}
           <a href="#documents/polyclinic" style="font-weight:700;font-size:.9rem">Усі документи поліклініки →</a>
         </div>
       </div>
-      ${V.poly_details ? `<div class="panel poly-order" id="polyclinic-order">
-        <span class="eyebrow">Поліклінічне відділення</span>
-        <h3>Порядок надання амбулаторної спеціалізованої медичної допомоги</h3>
-        <div class="po-grid">${splitSections(rich(V.poly_details))}</div></div>` : ""}
       </div></section>`;
   }
 
