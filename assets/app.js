@@ -102,7 +102,7 @@
       `<li><a href="#feedback" class="menu-cta">Зв'язатися</a></li>`;
     document.getElementById("fMenu").innerHTML =
       items.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("") +
-      `<li><a href="#feedback">Зворотний зв'язок</a></li>`;
+      `<li><a href="#archive">Архів новин</a></li><li><a href="#feedback">Зворотний зв'язок</a></li>`;
 
     const main = arr(S.phones).find((p) => !p.emergency) || {};
     document.getElementById("topItems").innerHTML =
@@ -203,23 +203,76 @@
           <button class="chip" data-f="Вакансія">Вакансії</button><button class="chip" data-f="Документ">Документи</button>
         </div></div>
       <div class="news-grid" id="newsGrid"></div>
-      <div class="news-more"><button class="btn btn-line" id="moreBtn">Показати ще</button></div>
+      <div class="news-more"><button class="btn btn-line" id="moreBtn">Показати ще</button>
+        <a class="btn btn-line" href="#archive">Архів новин →</a></div>
     </div></section>`;
+  }
+  /* Свіжі новини: за останні 12 місяців (але не менше 6 останніх) */
+  function recentNews() {
+    const all = sortedNews();
+    const d = new Date(); d.setFullYear(d.getFullYear() - 1);
+    const cut = d.toISOString().slice(0, 10);
+    const recent = all.filter((n) => iso(n.date) >= cut);
+    return recent.length >= 6 ? recent : all.slice(0, 6);
   }
   function wireNews() {
     let filter = "all", shown = 6;
     const grid = document.getElementById("newsGrid"), more = document.getElementById("moreBtn");
     if (!grid) return;
     const draw = () => {
-      const list = sortedNews().filter((n) => filter === "all" || n.category === filter);
-      grid.innerHTML = list.length ? list.slice(0, shown).map(newsCard).join("") : '<div class="empty">Поки що немає записів.</div>';
+      const list = recentNews().filter((n) => filter === "all" || n.category === filter);
+      grid.innerHTML = list.length ? list.slice(0, shown).map(newsCard).join("") : '<div class="empty">Свіжих записів цього типу немає. Подивіться <a href="#archive">архів новин</a>.</div>';
       more.style.display = list.length > shown ? "" : "none";
     };
-    document.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
-      document.querySelectorAll(".chip").forEach((x) => x.classList.remove("on"));
+    document.querySelectorAll("#news .chip").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll("#news .chip").forEach((x) => x.classList.remove("on"));
       b.classList.add("on"); filter = b.dataset.f; shown = 6; draw();
     }));
     more.addEventListener("click", () => { shown += 6; draw(); });
+    draw();
+  }
+
+  /* ---------- архів новин ---------- */
+  function archive() {
+    const years = [...new Set(sortedNews().map((n) => iso(n.date).slice(0, 4)).filter((y) => /^\d{4}$/.test(y)))];
+    return `<section id="archive"><div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Події</span><h2>Архів новин</h2></div>
+        <p>Усі записи лікарні з ${years[years.length - 1] || ""} року. Оберіть рік або знайдіть запис за словом.</p></div>
+      <div class="arch-tools">
+        <div class="news-tools" id="archYears"><button class="chip on" data-y="">Усі роки</button>${years.map((y) => `<button class="chip" data-y="${y}">${y}</button>`).join("")}</div>
+        <input type="search" id="archSearch" class="arch-search" placeholder="Пошук у новинах…" aria-label="Пошук у новинах">
+      </div>
+      <div id="archList"></div>
+    </div></section>`;
+  }
+  function wireArchive() {
+    const box = document.getElementById("archList");
+    if (!box) return;
+    const input = document.getElementById("archSearch");
+    let year = "";
+    const norm = (s) => String(s || "").toLowerCase().replace(/[’'ʼ]/g, "");
+    const draw = () => {
+      const q = norm(input.value.trim());
+      const list = sortedNews().filter((n) => (!year || iso(n.date).startsWith(year)) &&
+        (!q || norm(n.title + " " + n.summary).includes(q)));
+      if (!list.length) { box.innerHTML = '<div class="empty">Нічого не знайдено.</div>'; return; }
+      const groups = {};
+      list.forEach((n) => { const y = iso(n.date).slice(0, 4) || "Інше"; (groups[y] = groups[y] || []).push(n); });
+      box.innerHTML = Object.keys(groups).sort().reverse().map((y) => `
+        <h3 class="arch-year">${esc(y)} <span>${groups[y].length}</span></h3>
+        <ul class="arch-list">${groups[y].map((n) => {
+          const internal = String(n.body || "").trim();
+          const href = internal ? "#news/" + n._slug : (n.link || "#archive");
+          return `<li><a href="${esc(href)}"${!internal && n.link ? ' target="_blank" rel="noopener"' : ""}>
+            <time>${fmtDate(n.date)}</time><span class="t">${esc(n.title)}</span>
+            ${n.category && n.category !== "Новина" ? `<span class="tag">${esc(n.category)}</span>` : ""}</a></li>`;
+        }).join("")}</ul>`).join("");
+    };
+    document.querySelectorAll("#archYears .chip").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll("#archYears .chip").forEach((x) => x.classList.remove("on"));
+      b.classList.add("on"); year = b.dataset.y; draw();
+    }));
+    let t; input.addEventListener("input", () => { clearTimeout(t); t = setTimeout(draw, 150); });
     draw();
   }
 
@@ -397,7 +450,7 @@
 
   function article(n) {
     return `<section><div class="wrap"><div class="article">
-      <a class="back" href="#news">← Усі новини</a>
+      <a class="back" href="#news">← Свіжі новини</a> <a class="back" href="#archive" style="margin-left:14px">Архів новин</a>
       <div class="meta">${fmtDate(n.date)}${n.category ? " · " + esc(n.category) : ""}</div>
       <h1>${esc(n.title)}</h1>
       ${n.image ? `<img class="cover" src="${esc(assetUrl(n.image))}" alt="">` : ""}
@@ -436,6 +489,7 @@
     services: ["Послуги та запис", services],
     vacancies: ["Вакансії", vacancies],
     documents: ["Документи та звітність", documents],
+    archive: ["Архів новин", archive],
     contacts: ["Контакти", contacts],
   };
   const SUB_ANCHORS = { paid: "services", polyclinic: "services", "polyclinic-order": "services", history: "management" };
@@ -467,11 +521,11 @@
     if (key !== currentKey) {
       app.innerHTML = html;
       currentKey = key;
-      wireNews(); wireForm();
+      wireNews(); wireForm(); wireArchive();
     }
     document.querySelectorAll("#menuList a").forEach((a) => {
       const t = a.getAttribute("href").slice(1);
-      a.classList.toggle("active", !!(t === key || (SUB_ANCHORS[t] && SUB_ANCHORS[t] === key) || (t === "documents" && key.startsWith("documents/"))));
+      a.classList.toggle("active", !!(t === key || (SUB_ANCHORS[t] && SUB_ANCHORS[t] === key) || (t === "documents" && key.startsWith("documents/")) || (t === "news" && key === "archive")));
     });
     if (scrollTo) {
       const el = document.getElementById(scrollTo);

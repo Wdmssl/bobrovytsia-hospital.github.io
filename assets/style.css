@@ -322,3 +322,17 @@ a.chip:hover{text-decoration:none;border-color:var(--brand)}
   .timeline .tl-year{margin-left:-38px;padding:6px 12px;font-size:.95rem}
   .timeline p{margin-top:6px}
 }
+
+/* архів новин */
+.news-more{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.arch-tools{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.arch-search{font:inherit;padding:11px 16px;border:1px solid var(--line);border-radius:999px;min-width:280px;background:#fff}
+.arch-search:focus{outline:2px solid var(--brand)}
+.arch-year{font-size:1.5rem;margin:30px 0 10px;display:flex;align-items:center;gap:10px}
+.arch-year span{font-size:.8rem;font-weight:700;color:var(--muted);background:var(--bg-alt);border-radius:999px;padding:3px 10px}
+.arch-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.arch-list a{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:baseline;padding:12px 6px;border-bottom:1px solid var(--line);color:var(--ink)}
+.arch-list a:hover{background:var(--bg-alt);text-decoration:none}
+.arch-list time{color:var(--muted);font-size:.88rem;font-weight:600}
+.arch-list .t{font-weight:600}
+@media (max-width:640px){.arch-list a{grid-template-columns:1fr;gap:2px}.arch-search{min-width:0;width:100%}.arch-list .tag{justify-self:start}}
