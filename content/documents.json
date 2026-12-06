@@ -1,56 +1,58 @@
-[
-  {
-    "title": "Фінансова звітність за 2025 рік",
-    "subtitle": "Звітність · 13.03.2026",
-    "file": "",
-    "url": "https://medbobrovitsa.wordpress.com/wp-content/uploads/2026/03/d0a4d196d0bdd0b0d0bdd181d0bed0b2d0b0-d0b7d0b2d196d182d0bdd196d181d182d18c-d0b7d0b0-2025-d180d196d0ba.pdf"
-  },
-  {
-    "title": "Перелік тарифів послуг комп'ютерної томографії",
-    "subtitle": "Платні послуги · 01.10.2025",
-    "file": "",
-    "url": "https://medbobrovitsa.wordpress.com/wp-content/uploads/2025/10/d09fd0bbd0b0d182d0bdd196-d0bfd0bed181d0bbd183d0b3d0b8-d0b7-d09ad0a2.pdf"
-  },
-  {
-    "title": "Перелік тарифів на платні послуги",
-    "subtitle": "Платні послуги · 2026",
-    "file": "",
-    "url": "https://medbobrovitsa.wordpress.com/wp-content/uploads/2026/03/d09fd0b5d180d0b5d0bbd196d0ba-d182d0b0d180d0b8d184d196d0b2-1.pdf"
-  },
-  {
-    "title": "Наказ на платну послугу",
-    "subtitle": "Платні послуги · 2026",
-    "file": "",
-    "url": "https://medbobrovitsa.wordpress.com/wp-content/uploads/2026/03/d09dd0b0d0bad0b0d0b7-d0bdd0b0-d0bfd0bbd0b0d182d0bdd183-d0bfd0bed181d0bbd183d0b3d183.pdf"
-  },
-  {
-    "title": "Платні послуги",
-    "subtitle": "Платні послуги · травень 2026",
-    "file": "",
-    "url": "https://medbobrovitsa.wordpress.com/wp-content/uploads/2026/05/d09fd0bbd0b0d182d0bdd196-1.pdf"
-  },
-  {
-    "title": "Наказ №28 від 16.05.2025",
-    "subtitle": "Платні послуги",
-    "file": "",
-    "url": "https://medbobrovitsa.wordpress.com/wp-content/uploads/2025/06/d09dd0b0d0bad0b0d0b7-e2849628-d0b2d196d0b4-16.05.2025.pdf"
-  },
-  {
-    "title": "Наказ №27 від 16.05.2025",
-    "subtitle": "Платні послуги",
-    "file": "",
-    "url": "https://medbobrovitsa.wordpress.com/wp-content/uploads/2025/06/d09dd0b0d0bad0b0d0b7-e2849627-d0b2d196d0b4-16.05.2025-2.pdf"
-  },
-  {
-    "title": "Документ від 17.08.2026",
-    "subtitle": "Платні послуги",
-    "file": "",
-    "url": "https://medbobrovitsa.wordpress.com/wp-content/uploads/2026/08/camscanner-17.08.2026-14.48.pdf"
-  },
-  {
-    "title": "Перелік лікарів, які мають право проводити оцінювання повсякденного функціонування особи",
-    "subtitle": "Комісія · 31.12.2025",
-    "file": "",
-    "url": "https://medbobrovitsa.wordpress.com/wp-content/uploads/2025/12/d09ad0bed0bcd196d181d196d18f.pdf"
-  }
-]
+{
+  "items": [
+    {
+      "title": "Фінансова звітність за 2025 рік",
+      "subtitle": "Звітність · 13.03.2026",
+      "file": "",
+      "url": "https://medbobrovitsa.wordpress.com/wp-content/uploads/2026/03/d0a4d196d0bdd0b0d0bdd181d0bed0b2d0b0-d0b7d0b2d196d182d0bdd196d181d182d18c-d0b7d0b0-2025-d180d196d0ba.pdf"
+    },
+    {
+      "title": "Перелік тарифів послуг комп'ютерної томографії",
+      "subtitle": "Платні послуги · 01.10.2025",
+      "file": "",
+      "url": "https://medbobrovitsa.wordpress.com/wp-content/uploads/2025/10/d09fd0bbd0b0d182d0bdd196-d0bfd0bed181d0bbd183d0b3d0b8-d0b7-d09ad0a2.pdf"
+    },
+    {
+      "title": "Перелік тарифів на платні послуги",
+      "subtitle": "Платні послуги · 2026",
+      "file": "",
+      "url": "https://medbobrovitsa.wordpress.com/wp-content/uploads/2026/03/d09fd0b5d180d0b5d0bbd196d0ba-d182d0b0d180d0b8d184d196d0b2-1.pdf"
+    },
+    {
+      "title": "Наказ на платну послугу",
+      "subtitle": "Платні послуги · 2026",
+      "file": "",
+      "url": "https://medbobrovitsa.wordpress.com/wp-content/uploads/2026/03/d09dd0b0d0bad0b0d0b7-d0bdd0b0-d0bfd0bbd0b0d182d0bdd183-d0bfd0bed181d0bbd183d0b3d183.pdf"
+    },
+    {
+      "title": "Платні послуги",
+      "subtitle": "Платні послуги · травень 2026",
+      "file": "",
+      "url": "https://medbobrovitsa.wordpress.com/wp-content/uploads/2026/05/d09fd0bbd0b0d182d0bdd196-1.pdf"
+    },
+    {
+      "title": "Наказ №28 від 16.05.2025",
+      "subtitle": "Платні послуги",
+      "file": "",
+      "url": "https://medbobrovitsa.wordpress.com/wp-content/uploads/2025/06/d09dd0b0d0bad0b0d0b7-e2849628-d0b2d196d0b4-16.05.2025.pdf"
+    },
+    {
+      "title": "Наказ №27 від 16.05.2025",
+      "subtitle": "Платні послуги",
+      "file": "",
+      "url": "https://medbobrovitsa.wordpress.com/wp-content/uploads/2025/06/d09dd0b0d0bad0b0d0b7-e2849627-d0b2d196d0b4-16.05.2025-2.pdf"
+    },
+    {
+      "title": "Документ від 17.08.2026",
+      "subtitle": "Платні послуги",
+      "file": "",
+      "url": "https://medbobrovitsa.wordpress.com/wp-content/uploads/2026/08/camscanner-17.08.2026-14.48.pdf"
+    },
+    {
+      "title": "Перелік лікарів, які мають право проводити оцінювання повсякденного функціонування особи",
+      "subtitle": "Комісія · 31.12.2025",
+      "file": "",
+      "url": "https://medbobrovitsa.wordpress.com/wp-content/uploads/2025/12/d09ad0bed0bcd196d181d196d18f.pdf"
+    }
+  ]
+}

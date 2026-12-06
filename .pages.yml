@@ -11,105 +11,139 @@ content:
     label: "📰 Новини"
     type: file
     path: content/news.json
-    list: true
     fields:
-      - name: title
-        label: Заголовок
-        type: string
-        required: true
-      - name: date
-        label: Дата
-        type: date
-        required: true
-      - name: category
-        label: Тип запису
-        type: select
-        default: Новина
-        options:
-          values: [Новина, Оголошення, Вакансія, Документ]
-      - name: summary
-        label: Короткий опис (2–3 речення, видно на картці)
-        type: text
-      - name: image
-        label: Фото (необов'язково)
-        type: image
-      - name: body
-        label: Повний текст новини
-        description: "Якщо заповнити — новина відкриється на окремій сторінці сайту."
-        type: rich-text
-      - name: link
-        label: Посилання на джерело (необов'язково)
-        type: string
-      - name: hidden
-        label: Сховати з сайту
-        type: boolean
-        default: false
+      - name: items
+        label: "Новини"
+        description: "Натисніть «Add item» внизу списку, щоб додати новину. На сайті новини впорядковуються за датою автоматично."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{date} · {title}'
+        fields:
+          - name: title
+            label: Заголовок
+            type: string
+            required: true
+          - name: date
+            label: Дата
+            type: date
+            required: true
+            options:
+              format: yyyy-MM-dd
+          - name: category
+            label: Тип запису
+            type: select
+            default: Новина
+            options:
+              values: [Новина, Оголошення, Вакансія, Документ]
+          - name: summary
+            label: Короткий опис (2–3 речення, видно на картці)
+            type: text
+          - name: image
+            label: Фото (необов'язково)
+            type: image
+          - name: body
+            label: Повний текст новини
+            description: "Якщо заповнити — новина відкриється на окремій сторінці сайту."
+            type: rich-text
+          - name: link
+            label: Посилання на джерело (необов'язково)
+            type: string
+          - name: hidden
+            label: Сховати з сайту
+            type: boolean
+            default: false
 
   # ---------------------------------------------------------------- СТОРІНКИ
   - name: pages
     label: "📄 Додаткові сторінки"
     type: file
     path: content/pages.json
-    list: true
     fields:
-      - name: title
-        label: Назва сторінки
-        type: string
-        required: true
-      - name: slug
-        label: Адреса сторінки латиницею (необов'язково)
-        description: "Наприклад: prava-patsiienta. Якщо залишити порожнім — створиться з назви."
-        type: string
-      - name: in_menu
-        label: Показувати в головному меню
-        type: boolean
-        default: true
-      - name: image
-        label: Головне фото (необов'язково)
-        type: image
-      - name: body
-        label: Текст сторінки
-        type: rich-text
+      - name: items
+        label: "Сторінки"
+        description: "Натисніть «Add item» внизу списку, щоб додати сторінку."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: title
+            label: Назва сторінки
+            type: string
+            required: true
+          - name: slug
+            label: Адреса сторінки латиницею (необов'язково)
+            description: "Наприклад: prava-patsiienta. Якщо залишити порожнім — створиться з назви."
+            type: string
+          - name: in_menu
+            label: Показувати в головному меню
+            type: boolean
+            default: true
+          - name: image
+            label: Головне фото (необов'язково)
+            type: image
+          - name: body
+            label: Текст сторінки
+            type: rich-text
 
   # ---------------------------------------------------------------- ДОКУМЕНТИ
   - name: documents
     label: "📑 Документи"
     type: file
     path: content/documents.json
-    list: true
     fields:
-      - name: title
-        label: Назва документа
-        type: string
-        required: true
-      - name: subtitle
-        label: Підпис (розділ, дата)
-        type: string
-      - name: file
-        label: Файл (PDF, Word, фото)
-        type: file
-      - name: url
-        label: Або посилання на файл в інтернеті
-        description: "Заповнюйте, лише якщо файл не завантажено вище."
-        type: string
+      - name: items
+        label: "Документи"
+        description: "Порядок на сайті — як у цьому списку. Перетягуйте за значок ⋮⋮ ліворуч."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: title
+            label: Назва документа
+            type: string
+            required: true
+          - name: subtitle
+            label: Підпис (розділ, дата)
+            type: string
+          - name: file
+            label: Файл (PDF, Word, фото)
+            type: file
+          - name: url
+            label: Або посилання на файл в інтернеті
+            description: "Заповнюйте, лише якщо файл не завантажено вище."
+            type: string
 
   # ---------------------------------------------------------------- ВАКАНСІЇ
   - name: vacancies
     label: "🧑‍⚕️ Вакансії"
     type: file
     path: content/vacancies.json
-    list: true
     fields:
-      - name: title
-        label: Посада
-        type: string
-        required: true
-      - name: text
-        label: Опис
-        type: text
-      - name: contact
-        label: Телефон або e-mail для зв'язку
-        type: string
+      - name: items
+        label: "Вакансії"
+        description: "Натисніть «Add item» внизу списку, щоб додати вакансію."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: title
+            label: Посада
+            type: string
+            required: true
+          - name: text
+            label: Опис
+            type: text
+          - name: contact
+            label: Телефон або e-mail для зв'язку
+            type: string
 
   # ---------------------------------------------------------------- ПРО ЛІКАРНЮ
   - name: about
@@ -126,7 +160,11 @@ content:
       - name: highlights
         label: Плитки на головній сторінці
         type: object
-        list: { max: 6 }
+        list:
+          max: 6
+          collapsible:
+            collapsed: true
+            summary: '{title} — {text}'
         fields:
           - { name: title, label: Великий напис, type: string }
           - { name: text, label: Підпис, type: string }
@@ -144,7 +182,10 @@ content:
       - name: leadership
         label: Керівництво
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name} — {position}'
         fields:
           - { name: name, label: "Прізвище, ім'я, по батькові", type: string }
           - { name: position, label: Посада, type: string }
@@ -152,7 +193,10 @@ content:
       - name: structure
         label: Структура (підрозділи)
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
         fields:
           - { name: title, label: Назва групи, type: string }
           - { name: items, label: "Підрозділи (кожен з нового рядка)", type: text }
@@ -169,7 +213,10 @@ content:
       - name: items
         label: Відділення
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
         fields:
           - { name: icon, label: "Значок (емодзі, напр. 🩺)", type: string }
           - { name: title, label: Назва відділення, type: string }
@@ -196,7 +243,10 @@ content:
       - name: poly_rows
         label: "Поліклініка: рядки інформації"
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{label}: {value}'
         fields:
           - { name: label, label: Назва, type: string }
           - { name: value, label: Значення, type: string }
@@ -219,7 +269,10 @@ content:
       - name: phones
         label: Телефони
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{label}: {number}'
         fields:
           - { name: label, label: "Кому дзвонити (напр. Поліклініка)", type: string }
           - { name: number, label: Номер, type: string }

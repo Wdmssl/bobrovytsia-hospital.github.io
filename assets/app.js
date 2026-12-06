@@ -15,6 +15,15 @@
   /* ---------- допоміжні ---------- */
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const arr = (x) => (Array.isArray(x) ? x : []);
+  /* списки зберігаються як {"items":[...]} (або просто масив) */
+  const listOf = (x) => (Array.isArray(x) ? x : arr(x && x.items));
+  /* дата: 2026-12-06, 2026-12-06T10:00, 06.12.2026 або 06/12/2026 → 2026-12-06 */
+  function iso(v) {
+    v = String(v || "").trim();
+    let m = v.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+    m = v.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})/); if (m) return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+    return v;
+  }
   const lines = (t) => String(t || "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
 
   function tel(n) {
@@ -24,7 +33,7 @@
     return "tel:" + d;
   }
   function fmtDate(v) {
-    const m = String(v || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    const m = iso(v).match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (!m) return esc(v);
     return `${+m[3]} ${MONTHS[+m[2] - 1]} ${m[1]}`;
   }
@@ -33,7 +42,7 @@
     return String(s || "").toLowerCase().split("").map((c) => (c in TR ? TR[c] : c)).join("")
       .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "storinka";
   }
-  const newsSlug = (n) => (String(n.date || "").slice(0, 10) + "-" + slugify(n.title)).replace(/^-/, "");
+  const newsSlug = (n) => (iso(n.date).slice(0, 10) + "-" + slugify(n.title)).replace(/^-/, "");
   const pageSlug = (p) => p.slug ? slugify(p.slug) : slugify(p.title);
   const assetUrl = (p) => {
     if (!p) return "";
@@ -71,7 +80,7 @@
     const res = await Promise.all(FILES.map((f) =>
       fetch(`content/${f}.json?v=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
     ));
-    FILES.forEach((f, i) => (D[f] = res[i] || (["news", "vacancies", "documents", "pages"].includes(f) ? [] : {})));
+    FILES.forEach((f, i) => (D[f] = res[i] || {}));
     if (!res[0]) {
       app.innerHTML = '<div class="load-err">Не вдалося завантажити вміст сайту. Оновіть сторінку трохи пізніше.</div>';
       return false;
@@ -86,7 +95,7 @@
   ];
   function chrome() {
     const S = D.settings;
-    const menuPages = arr(D.pages).filter((p) => p.in_menu && p.title);
+    const menuPages = listOf(D.pages).filter((p) => p.in_menu && p.title);
     const items = BASE_MENU.concat(menuPages.map((p) => ["#page/" + pageSlug(p), p.title]));
     document.getElementById("menuList").innerHTML =
       items.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("") +
@@ -169,7 +178,7 @@
         ${href ? `<a class="more" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}>Читати далі →</a>` : ""}
       </div></article>`;
   }
-  const sortedNews = () => arr(D.news).filter((n) => n.title && !n.hidden).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const sortedNews = () => listOf(D.news).filter((n) => n.title && !n.hidden).sort((a, b) => iso(b.date).localeCompare(iso(a.date)));
 
   function newsBlock() {
     return `<section id="news" class="alt"><div class="wrap">
@@ -291,7 +300,7 @@
   }
 
   function vacancies() {
-    const list = arr(D.vacancies).filter((v) => v.title);
+    const list = listOf(D.vacancies).filter((v) => v.title);
     return `<section id="vacancies"><div class="wrap">
       <div class="sec-head"><div><span class="eyebrow">Кар'єра</span><h2>Вакансії</h2></div>
       <p>Шукаємо лікарів, які хочуть працювати в згуртованій команді. Телефонуйте або пишіть — розповімо про умови.</p></div>
@@ -304,7 +313,7 @@
   }
 
   function documents() {
-    const list = arr(D.documents).filter((d) => d.title);
+    const list = listOf(D.documents).filter((d) => d.title);
     return `<section id="documents" class="alt"><div class="wrap">
       <div class="sec-head"><div><span class="eyebrow">Прозорість</span><h2>Документи та звітність</h2></div></div>
       ${list.length ? `<div class="docs">${list.map((d) => {
@@ -377,7 +386,7 @@
       const n = sortedNews().find((x) => newsSlug(x) === h.slice(5));
       key = h; html = n ? crumbs("Новини") + article(n) : notFound();
     } else if (h.startsWith("page/")) {
-      const p = arr(D.pages).find((x) => pageSlug(x) === h.slice(5));
+      const p = listOf(D.pages).find((x) => pageSlug(x) === h.slice(5));
       key = h; html = p ? crumbs(p.title) + customPage(p) : notFound();
     } else if (PAGES[h] || SUB_ANCHORS[h]) {
       const pk = PAGES[h] ? h : SUB_ANCHORS[h];

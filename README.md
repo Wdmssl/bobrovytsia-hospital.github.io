@@ -6,7 +6,7 @@
 Увесь текст сайту лежить у папці `content/` і редагується через адмін-панель
 **Pages CMS**: https://app.pagescms.org → вибрати цей репозиторій.
 
-- `content/news.json` — новини
+- `content/news.json` — новини (формат: {"items": [...]})
 - `content/pages.json` — додаткові сторінки (можна показати в меню)
 - `content/documents.json` — документи
 - `content/vacancies.json` — вакансії
