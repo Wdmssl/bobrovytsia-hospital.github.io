@@ -1,0 +1,228 @@
+# Налаштування адмін-панелі Pages CMS (https://app.pagescms.org)
+# Кожен розділ нижче — це форма в адмін-панелі, яка редагує файл у папці content/.
+
+media:
+  input: uploads
+  output: uploads
+
+content:
+  # ---------------------------------------------------------------- НОВИНИ
+  - name: news
+    label: "📰 Новини"
+    type: file
+    path: content/news.json
+    list: true
+    fields:
+      - name: title
+        label: Заголовок
+        type: string
+        required: true
+      - name: date
+        label: Дата
+        type: date
+        required: true
+      - name: category
+        label: Тип запису
+        type: select
+        default: Новина
+        options:
+          values: [Новина, Оголошення, Вакансія, Документ]
+      - name: summary
+        label: Короткий опис (2–3 речення, видно на картці)
+        type: text
+      - name: image
+        label: Фото (необов'язково)
+        type: image
+      - name: body
+        label: Повний текст новини
+        description: "Якщо заповнити — новина відкриється на окремій сторінці сайту."
+        type: rich-text
+      - name: link
+        label: Посилання на джерело (необов'язково)
+        type: string
+      - name: hidden
+        label: Сховати з сайту
+        type: boolean
+        default: false
+
+  # ---------------------------------------------------------------- СТОРІНКИ
+  - name: pages
+    label: "📄 Додаткові сторінки"
+    type: file
+    path: content/pages.json
+    list: true
+    fields:
+      - name: title
+        label: Назва сторінки
+        type: string
+        required: true
+      - name: slug
+        label: Адреса сторінки латиницею (необов'язково)
+        description: "Наприклад: prava-patsiienta. Якщо залишити порожнім — створиться з назви."
+        type: string
+      - name: in_menu
+        label: Показувати в головному меню
+        type: boolean
+        default: true
+      - name: image
+        label: Головне фото (необов'язково)
+        type: image
+      - name: body
+        label: Текст сторінки
+        type: rich-text
+
+  # ---------------------------------------------------------------- ДОКУМЕНТИ
+  - name: documents
+    label: "📑 Документи"
+    type: file
+    path: content/documents.json
+    list: true
+    fields:
+      - name: title
+        label: Назва документа
+        type: string
+        required: true
+      - name: subtitle
+        label: Підпис (розділ, дата)
+        type: string
+      - name: file
+        label: Файл (PDF, Word, фото)
+        type: file
+      - name: url
+        label: Або посилання на файл в інтернеті
+        description: "Заповнюйте, лише якщо файл не завантажено вище."
+        type: string
+
+  # ---------------------------------------------------------------- ВАКАНСІЇ
+  - name: vacancies
+    label: "🧑‍⚕️ Вакансії"
+    type: file
+    path: content/vacancies.json
+    list: true
+    fields:
+      - name: title
+        label: Посада
+        type: string
+        required: true
+      - name: text
+        label: Опис
+        type: text
+      - name: contact
+        label: Телефон або e-mail для зв'язку
+        type: string
+
+  # ---------------------------------------------------------------- ПРО ЛІКАРНЮ
+  - name: about
+    label: "🏥 Про лікарню, керівництво, структура"
+    type: file
+    path: content/about.json
+    fields:
+      - name: title
+        label: Заголовок блоку «Про лікарню»
+        type: string
+      - name: text
+        label: Текст про лікарню
+        type: rich-text
+      - name: highlights
+        label: Плитки на головній сторінці
+        type: object
+        list: { max: 6 }
+        fields:
+          - { name: title, label: Великий напис, type: string }
+          - { name: text, label: Підпис, type: string }
+          - name: link
+            label: Куди веде
+            type: select
+            options:
+              values:
+                - { value: "#departments", label: Відділення }
+                - { value: "#services", label: Послуги }
+                - { value: "#management", label: Керівництво та структура }
+                - { value: "#documents", label: Документи }
+                - { value: "#vacancies", label: Вакансії }
+                - { value: "#contacts", label: Контакти }
+      - name: leadership
+        label: Керівництво
+        type: object
+        list: true
+        fields:
+          - { name: name, label: "Прізвище, ім'я, по батькові", type: string }
+          - { name: position, label: Посада, type: string }
+          - { name: photo, label: Фото (необов'язково), type: image }
+      - name: structure
+        label: Структура (підрозділи)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Назва групи, type: string }
+          - { name: items, label: "Підрозділи (кожен з нового рядка)", type: text }
+
+  # ---------------------------------------------------------------- ВІДДІЛЕННЯ
+  - name: departments
+    label: "🛏️ Відділення та діагностика"
+    type: file
+    path: content/departments.json
+    fields:
+      - name: intro
+        label: Вступний текст
+        type: text
+      - name: items
+        label: Відділення
+        type: object
+        list: true
+        fields:
+          - { name: icon, label: "Значок (емодзі, напр. 🩺)", type: string }
+          - { name: title, label: Назва відділення, type: string }
+          - { name: text, label: Опис, type: text }
+          - { name: tags, label: Мітки, type: string, list: true }
+          - { name: badge, label: "Виділити червоною позначкою (текст позначки)", type: string }
+      - name: diagnostics
+        label: Діагностика (перелік)
+        type: string
+        list: true
+
+  # ---------------------------------------------------------------- ПОСЛУГИ
+  - name: services
+    label: "💉 Послуги: КТ, поліклініка, платні послуги"
+    type: file
+    path: content/services.json
+    fields:
+      - { name: ct_title, label: "КТ: заголовок", type: string }
+      - { name: ct_text, label: "КТ: опис", type: rich-text }
+      - { name: ct_steps, label: "КТ: кроки запису", type: string, list: true }
+      - { name: ct_phone, label: "КТ: телефон запису", type: string }
+      - { name: ct_hours, label: "КТ: години запису", type: string }
+      - { name: ct_note, label: "КТ: примітка", type: text }
+      - name: poly_rows
+        label: "Поліклініка: рядки інформації"
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Назва, type: string }
+          - { name: value, label: Значення, type: string }
+      - { name: poly_note, label: "Поліклініка: важлива примітка", type: rich-text }
+      - { name: paid_text, label: "Платні послуги: текст", type: text }
+
+  # ---------------------------------------------------------------- КОНТАКТИ
+  - name: settings
+    label: "⚙️ Контакти та загальні налаштування"
+    type: file
+    path: content/settings.json
+    fields:
+      - { name: site_name, label: Повна назва закладу, type: string }
+      - { name: hero_eyebrow, label: "Надпис над назвою на головній", type: string }
+      - { name: hero_lead, label: "Текст під назвою на головній", type: text }
+      - { name: address, label: Адреса, type: string }
+      - { name: edrpou, label: Код ЄДРПОУ, type: string }
+      - { name: email, label: Електронна пошта, type: string }
+      - { name: schedule, label: "Графік (коротко)", type: string }
+      - name: phones
+        label: Телефони
+        type: object
+        list: true
+        fields:
+          - { name: label, label: "Кому дзвонити (напр. Поліклініка)", type: string }
+          - { name: number, label: Номер, type: string }
+          - { name: hours, label: Години роботи, type: string }
+          - { name: emergency, label: "Екстрений номер (виділити червоним)", type: boolean }
+      - { name: health24_url, label: "Посилання на сторінку лікарні в Health24", type: string }

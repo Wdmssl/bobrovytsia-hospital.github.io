@@ -1,0 +1,429 @@
+/* =====================================================================
+   Сайт КНП «Бобровицька опорна лікарня»
+   Увесь вміст читається з файлів content/*.json, які редагуються
+   через адмін-панель Pages CMS (app.pagescms.org).
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  const FILES = ["settings", "about", "news", "departments", "services", "vacancies", "documents", "pages"];
+  const D = {};
+  const app = document.getElementById("app");
+  const MONTHS = ["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
+  const CAT_CLASS = { "Новина": "news", "Вакансія": "vac", "Документ": "doc", "Оголошення": "news" };
+
+  /* ---------- допоміжні ---------- */
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const arr = (x) => (Array.isArray(x) ? x : []);
+  const lines = (t) => String(t || "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+
+  function tel(n) {
+    let d = String(n || "").replace(/[^\d+]/g, "");
+    if (/^0\d{9}$/.test(d)) d = "+38" + d;
+    else if (/^380\d{9}$/.test(d)) d = "+" + d;
+    return "tel:" + d;
+  }
+  function fmtDate(v) {
+    const m = String(v || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return esc(v);
+    return `${+m[3]} ${MONTHS[+m[2] - 1]} ${m[1]}`;
+  }
+  const TR = { а:"a",б:"b",в:"v",г:"h",ґ:"g",д:"d",е:"e",є:"ie",ж:"zh",з:"z",и:"y",і:"i",ї:"i",й:"i",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"kh",ц:"ts",ч:"ch",ш:"sh",щ:"shch",ь:"",ю:"iu",я:"ia","'":"","’":"" };
+  function slugify(s) {
+    return String(s || "").toLowerCase().split("").map((c) => (c in TR ? TR[c] : c)).join("")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "storinka";
+  }
+  const newsSlug = (n) => (String(n.date || "").slice(0, 10) + "-" + slugify(n.title)).replace(/^-/, "");
+  const pageSlug = (p) => p.slug ? slugify(p.slug) : slugify(p.title);
+  const assetUrl = (p) => {
+    if (!p) return "";
+    if (/^(https?:)?\/\//.test(p) || p.startsWith("data:")) return p;
+    return p.replace(/^\/+/, "");
+  };
+
+  /* Текст із редактора: HTML або Markdown → безпечний HTML */
+  function rich(t) {
+    t = String(t || "").trim();
+    if (!t) return "";
+    let html;
+    if (/<[a-z][\s\S]*>/i.test(t)) html = t;
+    else if (window.marked) html = window.marked.parse(t, { breaks: true });
+    else html = miniMd(t);
+    if (window.DOMPurify) return window.DOMPurify.sanitize(html, { ADD_ATTR: ["target"] });
+    return html.replace(/<\s*(script|iframe|object|embed)[\s\S]*?<\/\s*\1\s*>/gi, "").replace(/\son\w+\s*=\s*(".*?"|'.*?'|[^\s>]+)/gi, "");
+  }
+  function miniMd(t) {
+    const inline = (s) => esc(s)
+      .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+      .replace(/\*(.+?)\*/g, "<i>$1</i>")
+      .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    return t.split(/\n{2,}/).map((b) => {
+      const ls = b.split("\n");
+      if (ls.every((l) => /^\s*[-*]\s+/.test(l))) return "<ul>" + ls.map((l) => "<li>" + inline(l.replace(/^\s*[-*]\s+/, "")) + "</li>").join("") + "</ul>";
+      const h = b.match(/^(#{1,3})\s+(.*)/);
+      if (h) return `<h${h[1].length + 1}>${inline(h[2])}</h${h[1].length + 1}>`;
+      return "<p>" + ls.map(inline).join("<br>") + "</p>";
+    }).join("");
+  }
+
+  /* ---------- завантаження даних ---------- */
+  async function load() {
+    const res = await Promise.all(FILES.map((f) =>
+      fetch(`content/${f}.json?v=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    ));
+    FILES.forEach((f, i) => (D[f] = res[i] || (["news", "vacancies", "documents", "pages"].includes(f) ? [] : {})));
+    if (!res[0]) {
+      app.innerHTML = '<div class="load-err">Не вдалося завантажити вміст сайту. Оновіть сторінку трохи пізніше.</div>';
+      return false;
+    }
+    return true;
+  }
+
+  /* ---------- меню, шапка, футер ---------- */
+  const BASE_MENU = [
+    ["#management", "Про лікарню"], ["#departments", "Відділення"], ["#services", "Послуги"],
+    ["#news", "Новини"], ["#vacancies", "Вакансії"], ["#documents", "Документи"], ["#contacts", "Контакти"],
+  ];
+  function chrome() {
+    const S = D.settings;
+    const menuPages = arr(D.pages).filter((p) => p.in_menu && p.title);
+    const items = BASE_MENU.concat(menuPages.map((p) => ["#page/" + pageSlug(p), p.title]));
+    document.getElementById("menuList").innerHTML =
+      items.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("") +
+      `<li><a href="#feedback" class="menu-cta">Зв'язатися</a></li>`;
+    document.getElementById("fMenu").innerHTML =
+      items.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("") +
+      `<li><a href="#feedback">Зворотний зв'язок</a></li>`;
+
+    const main = arr(S.phones).find((p) => !p.emergency) || {};
+    document.getElementById("topItems").innerHTML =
+      (main.number ? `<span>📞 ${esc(shortLabel(main.label))}: <a href="${tel(main.number)}">${esc(main.number)}</a></span>` : "") +
+      (S.email ? `<span class="hide-sm">✉️ <a href="mailto:${esc(S.email)}">${esc(S.email)}</a></span>` : "") +
+      (S.schedule ? `<span class="hide-sm">🕑 ${esc(S.schedule)}</span>` : "");
+
+    document.getElementById("fName").textContent = S.site_name || "";
+    document.getElementById("fCopy").textContent = S.site_name || "";
+    document.getElementById("fAddr").innerHTML = esc(S.address) + (S.edrpou ? `<br>Код ЄДРПОУ ${esc(S.edrpou)}` : "");
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.querySelectorAll(".h24-link").forEach((a) => (a.href = S.health24_url || "https://health24.ua/"));
+    if (S.site_name) document.title = S.site_name;
+  }
+  const shortLabel = (l) => (/приймальн/i.test(l || "") ? "Приймальня" : l || "Телефон");
+  const h24 = () => esc(D.settings.health24_url || "https://health24.ua/");
+
+  /* ---------- блоки сторінок ---------- */
+  function hero() {
+    const S = D.settings;
+    return `<section class="hero"><div class="wrap"><div>
+      <span class="eyebrow">${esc(S.hero_eyebrow)}</span>
+      <h1>${esc(S.site_name)}</h1>
+      <p class="lead">${esc(S.hero_lead)}</p>
+      <div class="cta">
+        <a class="btn btn-accent" href="#services">Записатися на КТ</a>
+        <a class="btn btn-ghost" href="${h24()}" target="_blank" rel="noopener">Записатися онлайн (Health24)</a>
+      </div></div></div></section>`;
+  }
+
+  function aboutShort() {
+    const A = D.about;
+    return `<section id="about"><div class="wrap about-grid">
+      <div>
+        <span class="eyebrow">Про лікарню</span>
+        <h2>${esc(A.title)}</h2>
+        <div class="prose" style="color:var(--muted)">${rich(A.text)}</div>
+        <a class="btn btn-line" href="#management" style="margin-top:8px">Керівництво та структура →</a>
+      </div>
+      <div class="hl-grid">${arr(A.highlights).map((h) =>
+        `<a class="hl" href="${esc(h.link || "#")}"><b>${esc(h.title)}</b><span>${esc(h.text)}</span></a>`).join("")}
+      </div></div></section>`;
+  }
+
+  function management() {
+    const A = D.about;
+    return `<section id="management"><div class="wrap about-grid">
+      <div>
+        <span class="eyebrow">Про лікарню</span><h2>Керівництво</h2>
+        <div class="mgmt">${arr(A.leadership).map((p) => `<div>
+          ${p.photo ? `<img class="ph" src="${esc(assetUrl(p.photo))}" alt="">` : '<span class="dot"></span>'}
+          <span><b>${esc(p.name)}</b><br><small style="color:var(--muted)">${esc(p.position)}</small></span></div>`).join("")}
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Структура лікарні</span><h2>Підрозділи</h2>
+        <div class="struct">${arr(A.structure).map((g, i) => `<details${i < 2 ? " open" : ""}>
+          <summary>${esc(g.title)}</summary><ul>${lines(g.items).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>`).join("")}
+        </div>
+      </div></div></section>`;
+  }
+
+  function newsCard(n) {
+    const internal = String(n.body || "").trim();
+    const href = internal ? "#news/" + newsSlug(n) : n.link;
+    const ext = !internal && n.link;
+    return `<article class="ncard cat-${CAT_CLASS[n.category] || "news"}">
+      ${n.image ? `<img class="thumb" src="${esc(assetUrl(n.image))}" alt="" loading="lazy">` : '<div class="band"></div>'}
+      <div class="body">
+        <time>${fmtDate(n.date)}${n.category ? " · " + esc(n.category) : ""}</time>
+        <h3>${esc(n.title)}</h3>
+        <p>${esc(n.summary)}</p>
+        ${href ? `<a class="more" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}>Читати далі →</a>` : ""}
+      </div></article>`;
+  }
+  const sortedNews = () => arr(D.news).filter((n) => n.title && !n.hidden).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+  function newsBlock() {
+    return `<section id="news" class="alt"><div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Події</span><h2>Новини лікарні</h2></div>
+        <div class="news-tools" role="tablist" aria-label="Фільтр новин">
+          <button class="chip on" data-f="all">Усі</button><button class="chip" data-f="Новина">Новини</button>
+          <button class="chip" data-f="Вакансія">Вакансії</button><button class="chip" data-f="Документ">Документи</button>
+        </div></div>
+      <div class="news-grid" id="newsGrid"></div>
+      <div class="news-more"><button class="btn btn-line" id="moreBtn">Показати ще</button></div>
+    </div></section>`;
+  }
+  function wireNews() {
+    let filter = "all", shown = 6;
+    const grid = document.getElementById("newsGrid"), more = document.getElementById("moreBtn");
+    if (!grid) return;
+    const draw = () => {
+      const list = sortedNews().filter((n) => filter === "all" || n.category === filter);
+      grid.innerHTML = list.length ? list.slice(0, shown).map(newsCard).join("") : '<div class="empty">Поки що немає записів.</div>';
+      more.style.display = list.length > shown ? "" : "none";
+    };
+    document.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".chip").forEach((x) => x.classList.remove("on"));
+      b.classList.add("on"); filter = b.dataset.f; shown = 6; draw();
+    }));
+    more.addEventListener("click", () => { shown += 6; draw(); });
+    draw();
+  }
+
+  function contactTiles() {
+    const S = D.settings;
+    return `<div class="qc-grid">${arr(S.phones).map((p) => `
+      <a class="qc${p.emergency ? " qc-red" : ""}" href="${tel(p.number)}"><span class="ic">${p.emergency ? "🚑" : "📞"}</span>
+      <span><small>${esc(p.label)}${p.hours ? " · " + esc(p.hours) : ""}</small><b>${esc(p.number)}</b></span></a>`).join("")}
+      ${S.email ? `<a class="qc qc-wide" href="mailto:${esc(S.email)}"><span class="ic">✉️</span><span><small>Електронна пошта</small><b>${esc(S.email)}</b></span></a>` : ""}
+    </div>`;
+  }
+
+  function feedback() {
+    return `<section id="feedback"><div class="wrap fb-grid">
+      <div>
+        <span class="eyebrow">Зв'язок із лікарнею</span>
+        <h2>Зателефонуйте або напишіть нам</h2>
+        <p class="fb-lead">Поставте запитання, залиште подяку, пропозицію чи скаргу. Адміністрація лікарні розгляне кожне звернення.</p>
+        ${contactTiles()}
+        <div class="notice">⚠️ У невідкладних випадках не пишіть — телефонуйте <a href="tel:103"><b>103</b></a>.</div>
+      </div>
+      <form class="fb-form" id="fbForm" novalidate>
+        <div class="fb-row">
+          <label>Ваше ім'я*<input name="name" required autocomplete="name"></label>
+          <label>Телефон або e-mail*<input name="contact" required autocomplete="tel"></label>
+        </div>
+        <label>Тема звернення<select name="topic"><option>Запитання</option><option>Подяка</option><option>Пропозиція</option><option>Скарга</option><option>Інше</option></select></label>
+        <label>Повідомлення*<textarea name="msg" rows="6" required></textarea></label>
+        <label class="fb-check"><input type="checkbox" name="agree" required> Погоджуюся на обробку персональних даних для розгляду звернення</label>
+        <button class="btn btn-accent" type="submit">Надіслати звернення</button>
+        <p class="fb-status" id="fbStatus" role="status"></p>
+      </form></div></section>`;
+  }
+  function wireForm() {
+    const f = document.getElementById("fbForm");
+    if (!f) return;
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const st = document.getElementById("fbStatus");
+      let ok = true;
+      ["name", "contact", "msg"].forEach((n) => { const bad = !f[n].value.trim(); f[n].classList.toggle("bad", bad); if (bad) ok = false; });
+      if (!f.agree.checked) ok = false;
+      if (!ok) { st.style.color = "var(--accent)"; st.textContent = "Заповніть поля, позначені *, і погодьтеся на обробку даних."; return; }
+      const subj = `Звернення з сайту: ${f.topic.value}`;
+      const body = `Ім'я: ${f.name.value}\nКонтакт: ${f.contact.value}\nТема: ${f.topic.value}\n\n${f.msg.value}`;
+      location.href = `mailto:${D.settings.email || ""}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+      st.style.color = "var(--brand)"; st.textContent = "Відкриваємо вашу поштову програму з готовим листом. Дякуємо за звернення!";
+    });
+  }
+
+  function departments() {
+    const P = D.departments;
+    return `<section id="departments" class="alt"><div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Стаціонар</span><h2>Відділення лікарні</h2></div><p>${esc(P.intro)}</p></div>
+      <div class="dept-grid">${arr(P.items).map((d) => `
+        <div class="dept"${d.badge ? ' style="border-color:var(--accent);border-width:2px"' : ""}>
+          <span class="ic"${d.badge ? ' style="background:#fdece9"' : ""}>${esc(d.icon || "🏥")}</span>
+          ${d.badge ? `<span class="tag" style="align-self:flex-start;background:var(--accent);color:#fff">${esc(d.badge)}</span>` : ""}
+          <h3>${esc(d.title)}</h3><p>${esc(d.text)}</p>
+          ${arr(d.tags).length ? `<div class="tags">${arr(d.tags).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+        </div>`).join("")}
+      </div>
+      ${arr(P.diagnostics).length ? `<h3 class="sub-h">Діагностика</h3>
+      <div class="diag-grid">${arr(P.diagnostics).map((x) => `<div class="diag">${esc(x)}</div>`).join("")}</div>` : ""}
+    </div></section>`;
+  }
+
+  function services() {
+    const V = D.services;
+    return `<section id="services"><div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Пацієнтам</span><h2>Послуги та запис</h2></div></div>
+      <div class="svc-grid">
+        <div class="panel feature">
+          <h3>${esc(V.ct_title)}</h3>
+          <div class="prose" style="font-size:1rem">${rich(V.ct_text)}</div>
+          ${arr(V.ct_steps).length ? `<div class="steps">${arr(V.ct_steps).map((s, i) => `<div class="step"><b>${i + 1}</b>${esc(s)}</div>`).join("")}</div>` : ""}
+          ${V.ct_phone ? `<span class="hours">Плановий запис:</span><a class="phone-big" href="${tel(V.ct_phone)}">${esc(V.ct_phone)}</a>` : ""}
+          <span class="hours">${esc(V.ct_hours)}</span>
+          ${V.ct_note ? `<p style="margin-top:16px;font-size:.92rem">${esc(V.ct_note)}</p>` : ""}
+        </div>
+        <div class="panel" id="polyclinic">
+          <h3>Поліклінічне відділення</h3>
+          ${arr(V.poly_rows).map((r) => `<div class="info-row"><span>${esc(r.label)}</span><b>${
+            /^[+(\d][\d\s()+-]{6,}$/.test(r.value || "") ? `<a href="${tel(r.value)}">${esc(r.value)}</a>` : esc(r.value)}</b></div>`).join("")}
+          ${V.poly_note ? `<div class="notice">ℹ️ ${rich(V.poly_note).replace(/^<p>|<\/p>$/g, "")}</div>` : ""}
+          <a class="btn btn-accent" href="${h24()}" target="_blank" rel="noopener" style="margin-top:16px">Записатися онлайн через Health24</a>
+          <p style="color:var(--muted);font-size:.85rem;margin-top:8px">Також через застосунок «Health24 для пацієнтів» (App Store, Google Play).</p>
+          <h3 id="paid" style="font-size:1.2rem;margin:26px 0 8px">Платні послуги</h3>
+          <p style="color:var(--muted);font-size:.93rem;margin-bottom:14px">${esc(V.paid_text)}</p>
+          <a class="btn btn-line" href="#documents">Накази та тарифи</a>
+        </div>
+      </div></div></section>`;
+  }
+
+  function vacancies() {
+    const list = arr(D.vacancies).filter((v) => v.title);
+    return `<section id="vacancies"><div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Кар'єра</span><h2>Вакансії</h2></div>
+      <p>Шукаємо лікарів, які хочуть працювати в згуртованій команді. Телефонуйте або пишіть — розповімо про умови.</p></div>
+      ${list.length ? `<div class="vac-grid">${list.map((v) => {
+        const c = String(v.contact || "");
+        const href = c.includes("@") ? "mailto:" + c : tel(c);
+        return `<div class="vac"><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p>${c ? `<a href="${esc(href)}"><b>${esc(c)}</b></a>` : ""}</div>`;
+      }).join("")}</div>` : '<div class="empty">Зараз відкритих вакансій немає.</div>'}
+    </div></section>`;
+  }
+
+  function documents() {
+    const list = arr(D.documents).filter((d) => d.title);
+    return `<section id="documents" class="alt"><div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Прозорість</span><h2>Документи та звітність</h2></div></div>
+      ${list.length ? `<div class="docs">${list.map((d) => {
+        const href = d.file ? assetUrl(d.file) : d.url;
+        const ext = (String(href || "").split(".").pop() || "").slice(0, 4).toUpperCase();
+        return `<a class="doc" href="${esc(href || "#")}" target="_blank" rel="noopener"><span class="ic">${esc(/^(PDF|DOC|DOCX|XLS|XLSX|JPG|PNG)$/.test(ext) ? ext : "ФАЙЛ")}</span>
+          <span><b>${esc(d.title)}</b><small>${esc(d.subtitle)}</small></span></a>`;
+      }).join("")}</div>` : '<div class="empty">Документів поки немає.</div>'}
+    </div></section>`;
+  }
+
+  function contacts() {
+    const S = D.settings;
+    return `<section id="contacts"><div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Як нас знайти</span><h2>Контакти</h2></div></div>
+      <div class="contact-grid">
+        <div class="cbox"><h3>${esc(S.site_name)}</h3>
+          <div class="cline"><span class="ic">📍</span><div><small>Адреса</small><b>${esc(S.address)}</b></div></div>
+          ${arr(S.phones).filter((p) => !p.emergency).map((p) => `<div class="cline"><span class="ic">📞</span><div>
+            <small>${esc(p.label)}${p.hours ? " (" + esc(p.hours) + ")" : ""}</small><a href="${tel(p.number)}">${esc(p.number)}</a></div></div>`).join("")}
+          ${S.email ? `<div class="cline"><span class="ic">✉️</span><div><small>Електронна пошта</small><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></div></div>` : ""}
+          ${S.schedule ? `<div class="cline"><span class="ic">🕑</span><div><small>Графік</small><b>${esc(S.schedule)}</b></div></div>` : ""}
+        </div>
+        <div class="map"><iframe title="Карта" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=${encodeURIComponent("Бобровицька опорна лікарня")}&z=15&output=embed"></iframe></div>
+      </div></div></section>`;
+  }
+
+  function article(n) {
+    return `<section><div class="wrap"><div class="article">
+      <a class="back" href="#news">← Усі новини</a>
+      <div class="meta">${fmtDate(n.date)}${n.category ? " · " + esc(n.category) : ""}</div>
+      <h1>${esc(n.title)}</h1>
+      ${n.image ? `<img class="cover" src="${esc(assetUrl(n.image))}" alt="">` : ""}
+      <div class="prose">${rich(n.body) || `<p>${esc(n.summary)}</p>`}</div>
+      ${n.link ? `<p style="margin-top:20px"><a href="${esc(n.link)}" target="_blank" rel="noopener">Джерело / детальніше →</a></p>` : ""}
+    </div></div></section>`;
+  }
+
+  function customPage(p) {
+    return `<section><div class="wrap"><div class="article">
+      <h1>${esc(p.title)}</h1>
+      ${p.image ? `<img class="cover" src="${esc(assetUrl(p.image))}" alt="">` : ""}
+      <div class="prose">${rich(p.body)}</div>
+    </div></div></section>`;
+  }
+
+  const crumbs = (title) => `<div class="crumbs"><div class="wrap"><a href="#">Головна</a> <span>/</span> <b>${esc(title)}</b></div></div>`;
+  const notFound = () => crumbs("Сторінку не знайдено") +
+    `<section><div class="wrap"><div class="empty">Такої сторінки немає. <a href="#">Повернутися на головну</a></div></div></section>`;
+
+  /* ---------- маршрутизація ---------- */
+  const PAGES = {
+    management: ["Керівництво та структура", management],
+    departments: ["Відділення", departments],
+    services: ["Послуги та запис", services],
+    vacancies: ["Вакансії", vacancies],
+    documents: ["Документи та звітність", documents],
+    contacts: ["Контакти", contacts],
+  };
+  const SUB_ANCHORS = { paid: "services", polyclinic: "services" };
+  const HOME_ANCHORS = ["about", "news", "feedback"];
+  let currentKey = null;
+
+  function route() {
+    const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+    let key, html, scrollTo = null;
+
+    if (h.startsWith("news/")) {
+      const n = sortedNews().find((x) => newsSlug(x) === h.slice(5));
+      key = h; html = n ? crumbs("Новини") + article(n) : notFound();
+    } else if (h.startsWith("page/")) {
+      const p = arr(D.pages).find((x) => pageSlug(x) === h.slice(5));
+      key = h; html = p ? crumbs(p.title) + customPage(p) : notFound();
+    } else if (PAGES[h] || SUB_ANCHORS[h]) {
+      const pk = PAGES[h] ? h : SUB_ANCHORS[h];
+      key = pk; html = crumbs(PAGES[pk][0]) + PAGES[pk][1]();
+      if (SUB_ANCHORS[h]) scrollTo = h;
+    } else {
+      key = "home"; html = hero() + aboutShort() + newsBlock() + feedback();
+      if (HOME_ANCHORS.includes(h)) scrollTo = h;
+    }
+
+    if (key !== currentKey) {
+      app.innerHTML = html;
+      currentKey = key;
+      wireNews(); wireForm();
+    }
+    document.querySelectorAll("#menuList a").forEach((a) => {
+      const t = a.getAttribute("href").slice(1);
+      a.classList.toggle("active", !!(t === key || (SUB_ANCHORS[t] && SUB_ANCHORS[t] === key)));
+    });
+    if (scrollTo) {
+      const el = document.getElementById(scrollTo);
+      if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 30);
+    } else window.scrollTo({ top: 0 });
+  }
+
+  /* ---------- інтерфейс ---------- */
+  function ui() {
+    const burger = document.getElementById("burger"), menu = document.getElementById("menu");
+    burger.addEventListener("click", () => { const o = menu.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
+    menu.addEventListener("click", (e) => { if (e.target.tagName === "A") menu.classList.remove("open"); });
+    const toggle = (id, cls, key) => {
+      const b = document.getElementById(id);
+      let on = false; try { on = localStorage.getItem(key) === "1"; } catch (e) {}
+      const apply = () => { document.body.classList.toggle(cls, on); b.setAttribute("aria-pressed", on); };
+      apply();
+      b.addEventListener("click", () => { on = !on; apply(); try { localStorage.setItem(key, on ? "1" : "0"); } catch (e) {} });
+    };
+    toggle("btnBig", "big", "a11y-big");
+    toggle("btnContrast", "contrast", "a11y-contrast");
+  }
+
+  ui();
+  load().then((ok) => {
+    if (!ok) return;
+    chrome();
+    route();
+    window.addEventListener("hashchange", route);
+  });
+})();
