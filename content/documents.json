@@ -1,58 +1,77 @@
 {
   "items": [
     {
-      "title": "Фінансова звітність за 2025 рік",
-      "subtitle": "Звітність · 13.03.2026",
-      "file": "uploads/old-site/2026/03/finansova-zvitnist-za-2025-rik.pdf",
-      "url": ""
-    },
-    {
-      "title": "Перелік тарифів послуг комп'ютерної томографії",
-      "subtitle": "Платні послуги · 01.10.2025",
-      "file": "uploads/old-site/2025/10/platni-posluhy-z-kt.pdf",
-      "url": ""
-    },
-    {
-      "title": "Перелік тарифів на платні послуги",
-      "subtitle": "Платні послуги · 2026",
-      "file": "uploads/old-site/2026/03/perelik-taryfiv-1.pdf",
-      "url": ""
-    },
-    {
-      "title": "Наказ на платну послугу",
-      "subtitle": "Платні послуги · 2026",
-      "file": "uploads/old-site/2026/03/nakaz-na-platnu-posluhu.pdf",
-      "url": ""
-    },
-    {
-      "title": "Платні послуги",
-      "subtitle": "Платні послуги · травень 2026",
-      "file": "uploads/old-site/2026/05/platni-1.pdf",
-      "url": ""
-    },
-    {
-      "title": "Наказ №28 від 16.05.2025",
-      "subtitle": "Платні послуги",
-      "file": "uploads/old-site/2025/06/nakaz-28-vid-16-05-2025.pdf",
-      "url": ""
-    },
-    {
-      "title": "Наказ №27 від 16.05.2025",
-      "subtitle": "Платні послуги",
+      "title": "Положення про порядок надання платних медичних послуг",
+      "subtitle": "Наказ №27 від 16.05.2025",
       "file": "uploads/old-site/2025/06/nakaz-27-vid-16-05-2025-2.pdf",
-      "url": ""
+      "url": "",
+      "show_in": [
+        "polyclinic"
+      ]
     },
     {
-      "title": "Документ від 17.08.2026",
-      "subtitle": "Платні послуги",
+      "title": "Тарифи на платні послуги: консультації спеціалістів, аналізи, діагностика",
+      "subtitle": "Наказ №28 від 16.05.2025",
+      "file": "uploads/old-site/2025/06/nakaz-28-vid-16-05-2025.pdf",
+      "url": "",
+      "show_in": [
+        "polyclinic"
+      ]
+    },
+    {
+      "title": "Тариф на ехокардіографію (УЗД серця)",
+      "subtitle": "Наказ №18 від 05.03.2026",
+      "file": "uploads/old-site/2026/03/nakaz-na-platnu-posluhu.pdf",
+      "url": "",
+      "show_in": [
+        "polyclinic"
+      ]
+    },
+    {
+      "title": "Тарифи на хірургічні й травматологічні процедури, гастроскопію",
+      "subtitle": "Наказ №28 від 21.04.2026",
+      "file": "uploads/old-site/2026/05/platni-1.pdf",
+      "url": "",
+      "show_in": [
+        "polyclinic"
+      ]
+    },
+    {
+      "title": "Тарифи на комп'ютерну томографію (КТ)",
+      "subtitle": "Оновлений перелік · серпень 2026",
       "file": "uploads/old-site/2026/08/camscanner-17-08-2026-14-48.pdf",
-      "url": ""
+      "url": "",
+      "show_in": [
+        "ct"
+      ]
+    },
+    {
+      "title": "Тарифи на комп'ютерну томографію (КТ)",
+      "subtitle": "Попередній перелік · березень 2026",
+      "file": "uploads/old-site/2026/03/perelik-taryfiv-1.pdf",
+      "url": "",
+      "show_in": []
+    },
+    {
+      "title": "Тарифи на комп'ютерну томографію (КТ)",
+      "subtitle": "Наказ від 16.09.2025 · архів",
+      "file": "uploads/old-site/2025/10/platni-posluhy-z-kt.pdf",
+      "url": "",
+      "show_in": []
+    },
+    {
+      "title": "Фінансова звітність за 2025 рік",
+      "subtitle": "Звітність · оприлюднено 13.03.2026",
+      "file": "uploads/old-site/2026/03/finansova-zvitnist-za-2025-rik.pdf",
+      "url": "",
+      "show_in": []
     },
     {
       "title": "Перелік лікарів, які мають право проводити оцінювання повсякденного функціонування особи",
-      "subtitle": "Комісія · 31.12.2025",
+      "subtitle": "Наказ №8 від 09.02.2026",
       "file": "uploads/old-site/2025/12/komisiia.pdf",
-      "url": ""
+      "url": "",
+      "show_in": []
     }
   ]
 }

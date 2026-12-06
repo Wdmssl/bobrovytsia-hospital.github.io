@@ -119,6 +119,15 @@ content:
           - name: file
             label: Файл (PDF, Word, фото)
             type: file
+          - name: show_in
+            label: Показувати також у розділі «Послуги»
+            description: "Документ завжди є в розділі «Документи». Тут можна додатково показати його біля поліклініки або КТ."
+            type: select
+            options:
+              multiple: true
+              values:
+                - { value: polyclinic, label: "Поліклініка — платні послуги" }
+                - { value: ct, label: "Комп'ютерна томографія (КТ)" }
           - name: url
             label: Або посилання на файл в інтернеті
             description: "Заповнюйте, лише якщо файл не завантажено вище."

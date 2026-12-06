@@ -280,6 +280,16 @@
     </div></section>`;
   }
 
+  /* Документи, позначені для показу в певному блоці («polyclinic», «ct») */
+  function docLinks(where) {
+    const list = listOf(D.documents).filter((d) => d.title && arr(d.show_in).includes(where));
+    if (!list.length) return "";
+    return `<ul class="doc-mini">${list.map((d) => {
+      const href = d.file ? assetUrl(d.file) : d.url;
+      return `<li><a href="${esc(href || "#")}" target="_blank" rel="noopener"><span class="pdf">PDF</span><span>${esc(d.title)}<small>${esc(d.subtitle)}</small></span></a></li>`;
+    }).join("")}</ul>`;
+  }
+
   function services() {
     const V = D.services;
     return `<section id="services"><div class="wrap">
@@ -292,6 +302,7 @@
           ${V.ct_phone ? `<span class="hours">Плановий запис:</span><a class="phone-big" href="${tel(V.ct_phone)}">${esc(V.ct_phone)}</a>` : ""}
           <span class="hours">${esc(V.ct_hours)}</span>
           ${V.ct_note ? `<p style="margin-top:16px;font-size:.92rem">${esc(V.ct_note)}</p>` : ""}
+          ${docLinks("ct") ? `<div class="ct-docs">${docLinks("ct")}</div>` : ""}
         </div>
         <div class="panel" id="polyclinic">
           <h3>Поліклінічне відділення</h3>
@@ -302,8 +313,9 @@
           <p style="color:var(--muted);font-size:.85rem;margin-top:8px">Також через застосунок «Health24 для пацієнтів» (App Store, Google Play).</p>
           ${V.poly_details ? `<a class="btn btn-line" href="#polyclinic-order" style="margin-top:6px">Порядок прийому ↓</a>` : ""}
           <h3 id="paid" style="font-size:1.2rem;margin:26px 0 8px">Платні послуги</h3>
-          <p style="color:var(--muted);font-size:.93rem;margin-bottom:14px">${esc(V.paid_text)}</p>
-          <a class="btn btn-line" href="#documents">Накази та тарифи</a>
+          <p style="color:var(--muted);font-size:.93rem;margin-bottom:12px">${esc(V.paid_text)}</p>
+          ${docLinks("polyclinic")}
+          <a href="#documents" style="font-weight:700;font-size:.9rem">Усі документи лікарні →</a>
         </div>
       </div>
       ${V.poly_details ? `<div class="panel poly-order" id="polyclinic-order">
