@@ -289,6 +289,20 @@ content:
           - { name: text, label: Опис, type: text }
           - { name: tags, label: Мітки, type: string, list: true }
           - { name: badge, label: "Виділити червоною позначкою (текст позначки)", type: string }
+      - name: rehab_title
+        label: "Реабілітація — заголовок блоку"
+        type: string
+      - name: rehab_text
+        label: "Реабілітація — короткий опис"
+        type: text
+      - name: rehab_points
+        label: "Реабілітація — що є (кожен пункт окремо)"
+        type: string
+        list: true
+      - name: rehab_photos
+        label: "Реабілітація — фото (гортаються стрілками)"
+        type: image
+        list: true
       - name: diagnostics
         label: Діагностика (перелік)
         type: string

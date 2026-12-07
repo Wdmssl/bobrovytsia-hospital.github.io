@@ -449,6 +449,7 @@
           ${arr(d.tags).length ? `<div class="tags">${arr(d.tags).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
         </div>`).join("")}
       </div>
+      ${rehab(P)}
       ${arr(P.diagnostics).length ? `<h3 class="sub-h">Діагностика</h3>
       <div class="diag-grid">${arr(P.diagnostics).map((x) => `<div class="diag">${esc(x)}</div>`).join("")}</div>` : ""}
       ${equipment(P.equipment)}
@@ -466,19 +467,35 @@
     const cd = n <= 4 ? n : n % 4 === 0 ? 4 : 3, ct = n <= 2 ? n : n % 2 === 0 ? 2 : 3;
     return `<h3 class="sub-h">Діагностичне обладнання</h3>
       <div class="eq-gallery" style="--cd:${cd};--ct:${ct}">${L.map((x) => {
-        const pics = [x.photo].concat(arr(x.photos)).filter(Boolean);
-        const alt = esc(x.title || "");
-        const ph = pics.length ? `<div class="eq-ph">${pics.map((src, i) => `<div class="eq-slide${i ? "" : " on"}">
-            <div class="eq-bg" style="background-image:url('${esc(assetUrl(src))}')"></div>
-            <img src="${esc(assetUrl(src))}" alt="${alt}${pics.length > 1 ? ` — фото ${i + 1}` : ""}" loading="lazy"></div>`).join("")}
-          ${pics.length > 1 ? `<button type="button" class="eq-nav prev" aria-label="Попереднє фото">‹</button>
-          <button type="button" class="eq-nav next" aria-label="Наступне фото">›</button>
-          <div class="eq-dots">${pics.map((_, i) => `<button type="button" class="eq-dot${i ? "" : " on"}" data-i="${i}" aria-label="Фото ${i + 1}"></button>`).join("")}</div>` : ""}
-        </div>` : "";
+        const ph = carousel([x.photo].concat(arr(x.photos)), x.title);
         return `<figure class="eq">${ph}
         <figcaption>${x.title ? `<b>${esc(x.title)}</b>` : ""}${x.text ? `<span>${esc(x.text)}</span>` : ""}</figcaption>
       </figure>`;
       }).join("")}</div>`;
+  }
+
+  /* Фото з гортанням (стрілки, крапки, свайп). cls — додатковий клас рамки, напр. "wide" */
+  function carousel(list, title, cls) {
+    const pics = arr(list).filter(Boolean), alt = esc(title || "");
+    if (!pics.length) return "";
+    return `<div class="eq-ph${cls ? " " + cls : ""}">${pics.map((src, i) => `<div class="eq-slide${i ? "" : " on"}">
+        <div class="eq-bg" style="background-image:url('${esc(assetUrl(src))}')"></div>
+        <img src="${esc(assetUrl(src))}" alt="${alt}${pics.length > 1 ? ` — фото ${i + 1}` : ""}" loading="lazy"></div>`).join("")}
+      ${pics.length > 1 ? `<button type="button" class="eq-nav prev" aria-label="Попереднє фото">‹</button>
+      <button type="button" class="eq-nav next" aria-label="Наступне фото">›</button>
+      <div class="eq-dots">${pics.map((_, i) => `<button type="button" class="eq-dot${i ? "" : " on"}" data-i="${i}" aria-label="Фото ${i + 1}"></button>`).join("")}</div>` : ""}
+    </div>`;
+  }
+
+  function rehab(P) {
+    if (!P.rehab_title && !arr(P.rehab_photos).length) return "";
+    const pts = arr(P.rehab_points).filter(Boolean);
+    return `<div id="rehab" class="rehab">
+      <div class="rehab-txt"><span class="eyebrow">Поліклініка</span><h3>${esc(P.rehab_title || "Реабілітація")}</h3>
+        ${P.rehab_text ? `<p>${esc(P.rehab_text)}</p>` : ""}
+        ${pts.length ? `<ul class="rehab-list">${pts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>
+      ${carousel(P.rehab_photos, P.rehab_title, "wide")}
+    </div>`;
   }
 
   function eqGo(ph, to) {
@@ -647,7 +664,7 @@
     archive: ["Архів новин", archive],
     contacts: ["Контакти", contacts],
   };
-  const SUB_ANCHORS = { paid: "services", polyclinic: "services", "polyclinic-order": "services", history: "management" };
+  const SUB_ANCHORS = { rehab: "departments", paid: "services", polyclinic: "services", "polyclinic-order": "services", history: "management" };
   const HOME_ANCHORS = ["about", "news", "feedback"];
   let currentKey = null;
 
@@ -706,8 +723,8 @@
     document.addEventListener("load", (e) => {
       const img = e.target, box = img.parentNode;
       if (img.tagName !== "IMG" || !box.classList || !box.classList.contains("eq-slide") || !img.naturalHeight) return;
-      const r = img.naturalWidth / img.naturalHeight;
-      box.classList.toggle("fill", r > 0.78 && r < 1.3);
+      const r = img.naturalWidth / img.naturalHeight, br = box.clientHeight ? box.clientWidth / box.clientHeight : 1;
+      box.classList.toggle("fill", r / br > 0.78 && r / br < 1.3);
     }, true);
     // гортання фото в картці: стрілки, крапки, свайп
     document.addEventListener("click", (e) => {
