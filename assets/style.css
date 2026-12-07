@@ -448,3 +448,18 @@ a.hs-cap:hover{text-decoration:none;background:#0d2426}
 .dr-cab:hover{text-decoration:none;filter:brightness(.97)}
 @media (max-width:900px){.pd-list{columns:1}}
 @media (max-width:560px){.pd-row{grid-template-columns:minmax(0,1fr) auto}.pd-row b{grid-column:1}.pd-spec{grid-column:1}.pd-cab{grid-column:2;grid-row:1 / span 2;max-width:130px}}
+/* окремі сторінки новин (n/*.html) */
+.static-head{position:static}
+.static-nav{display:flex;gap:22px;font-weight:700;font-size:.95rem}
+.static-nav a{color:var(--ink)}
+.static-page main section{padding-top:36px}
+.static-foot{background:#0d2426;color:#cfe3e2;padding:28px 0;font-size:.9rem;line-height:1.7;margin-top:40px}
+.static-foot a{color:#fff}
+.prose img{max-width:100%;height:auto;border-radius:10px}
+@media (max-width:640px){.static-nav{gap:14px;font-size:.88rem}.static-head .logo small{display:none}.static-nav a:first-child{display:none}}
+.nf{max-width:640px;text-align:center;padding:30px 20px 60px}
+.nf-code{font-size:5.5rem;font-weight:800;line-height:1;color:var(--brand);letter-spacing:-.02em}
+.nf h1{font-size:1.8rem;margin:10px 0 12px}
+.nf p{color:var(--muted)}
+.nf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0}
+.nf-help{font-size:.92rem}

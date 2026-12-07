@@ -773,6 +773,27 @@
       const el = document.getElementById(scrollTo);
       if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 30);
     } else window.scrollTo({ top: 0 });
+    track();
+  }
+
+  /* Лічильник відвідувань GoatCounter (без cookie, без персональних даних).
+     Працює, лише якщо в налаштуваннях вказано код (поле goatcounter). */
+  let gcPending = null;
+  function track() {
+    const code = String((D.settings && D.settings.goatcounter) || "").trim().toLowerCase().replace(/[^a-z0-9-]/g, "");
+    if (!code || /localhost|127\.0\.0\.1/.test(location.hostname)) return;
+    const path = "/" + location.hash.replace(/^#\/?/, "");
+    if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path, title: document.title }); return; }
+    gcPending = path;
+    if (window.__gcAdded) return;
+    window.__gcAdded = true;
+    window.goatcounter = { no_onload: true };
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://gc.zgo.at/count.js";
+    s.setAttribute("data-goatcounter", "https://" + code + ".goatcounter.com/count");
+    s.onload = () => { if (gcPending !== null && window.goatcounter.count) { window.goatcounter.count({ path: gcPending, title: document.title }); gcPending = null; } };
+    document.head.appendChild(s);
   }
 
   /* ---------- інтерфейс ---------- */
