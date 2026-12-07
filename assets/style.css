@@ -108,14 +108,24 @@ nav.menu a:hover{background:var(--brand-soft);text-decoration:none;color:var(--b
 .tag{background:var(--brand-soft);color:var(--brand-dark);font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px}
 .sub-h{font-size:1.3rem;margin:44px 0 18px}
 .diag-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.eq-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.eq-gallery{--cd:3;--ct:2;display:grid;grid-template-columns:repeat(var(--cd),minmax(0,1fr));gap:18px;max-width:calc(var(--cd) * 400px);margin:0 auto}
 .eq{margin:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .eq-ph{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--bg-alt)}
+.eq-slide{position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none}
+.eq-slide.on{opacity:1}
 .eq-bg{position:absolute;inset:-30px;background:center/cover no-repeat;filter:blur(22px) saturate(.9);opacity:.75}
-.eq-ph img{position:relative;display:block;width:100%;height:100%;object-fit:contain}
-.eq-ph.fill img{object-fit:cover}
+.eq-slide img{position:relative;display:block;width:100%;height:100%;object-fit:contain}
+.eq-slide.fill img{object-fit:cover}
+.eq-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:var(--ink,#16302f);font-size:1.6rem;line-height:1;display:grid;place-items:center;padding:0 0 3px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.eq-nav:hover{background:#fff}
+.eq-nav.prev{left:10px}.eq-nav.next{right:10px}
+.eq-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}
+.eq-dot{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.15);cursor:pointer}
+.eq-dot.on{background:#fff;width:20px;border-radius:4px}
 .eq figcaption{padding:14px 18px 18px;display:grid;gap:4px}
 .eq figcaption span{color:var(--muted);font-size:.93rem;line-height:1.5}
+@media (max-width:900px){.eq-gallery{grid-template-columns:repeat(var(--ct),minmax(0,1fr));max-width:none}}
+@media (max-width:560px){.eq-gallery{grid-template-columns:1fr}}
 .diag{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font-weight:600;display:flex;gap:10px;align-items:center;font-size:.95rem}
 .diag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
 

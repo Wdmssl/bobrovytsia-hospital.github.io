@@ -298,7 +298,8 @@ content:
             collapsed: true
             summary: '{title}'
         fields:
-          - { name: photo, label: Фото, type: image }
+          - { name: photo, label: Головне фото, type: image }
+          - { name: photos, label: "Додаткові фото (гортаються стрілками)", type: image, list: true }
           - { name: title, label: Назва, type: string }
           - { name: text, label: Короткий опис, type: text }
 

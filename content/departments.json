@@ -81,17 +81,29 @@
     {
       "title": "Рентгенологічний кабінет",
       "text": "Стаціонарний рентгенівський апарат: знімки органів грудної клітки, кісток і суглобів у положенні лежачи та стоячи.",
-      "photo": "uploads/photos/rentgen-kabinet.jpg"
+      "photo": "uploads/photos/rentgen-kabinet.jpg",
+      "photos": []
     },
     {
       "title": "Мобільний цифровий рентген",
       "text": "Mindray MobiEye 700: знімки просто біля ліжка пацієнта — у реанімації, після операцій, для тих, кого не можна транспортувати.",
-      "photo": "uploads/photos/rentgen-mobilnyi.jpg"
+      "photo": "uploads/photos/rentgen-mobilnyi.jpg",
+      "photos": []
     },
     {
       "title": "Мобільна С-дуга",
       "text": "Italray Carmex: рентгенівський контроль просто під час операції — хірург бачить зображення на моніторі в реальному часі, зокрема при травматологічних втручаннях.",
-      "photo": "uploads/photos/c-duha.jpg"
+      "photo": "uploads/photos/c-duha.jpg",
+      "photos": []
+    },
+    {
+      "title": "Ендоскопічний кабінет",
+      "text": "Гастроскопія та колоноскопія на відеоендоскопічних системах Olympus EXERA та Brightfield.",
+      "photo": "uploads/photos/endoskopiia-kabinet.jpg",
+      "photos": [
+        "uploads/photos/endoskopiia-olympus.jpg",
+        "uploads/photos/endoskopiia-stiika.jpg"
+      ]
     }
   ]
 }

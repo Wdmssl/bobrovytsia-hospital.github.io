@@ -427,11 +427,32 @@
   function equipment(list) {
     const L = arr(list).filter((x) => x.photo || x.title);
     if (!L.length) return "";
+    const n = L.length;
+    // скільки карток у ряду: без «самотньої» картки в останньому ряду, де це можливо
+    const cd = n <= 4 ? n : n % 4 === 0 ? 4 : 3, ct = n % 3 === 0 ? 3 : n === 1 ? 1 : 2;
     return `<h3 class="sub-h">Діагностичне обладнання</h3>
-      <div class="eq-gallery">${L.map((x) => `<figure class="eq">
-        ${x.photo ? `<div class="eq-ph"><div class="eq-bg" style="background-image:url('${esc(assetUrl(x.photo))}')"></div><img src="${esc(assetUrl(x.photo))}" alt="${esc(x.title || "")}" loading="lazy"></div>` : ""}
+      <div class="eq-gallery" style="--cd:${cd};--ct:${ct}">${L.map((x) => {
+        const pics = [x.photo].concat(arr(x.photos)).filter(Boolean);
+        const alt = esc(x.title || "");
+        const ph = pics.length ? `<div class="eq-ph">${pics.map((src, i) => `<div class="eq-slide${i ? "" : " on"}">
+            <div class="eq-bg" style="background-image:url('${esc(assetUrl(src))}')"></div>
+            <img src="${esc(assetUrl(src))}" alt="${alt}${pics.length > 1 ? ` — фото ${i + 1}` : ""}" loading="lazy"></div>`).join("")}
+          ${pics.length > 1 ? `<button type="button" class="eq-nav prev" aria-label="Попереднє фото">‹</button>
+          <button type="button" class="eq-nav next" aria-label="Наступне фото">›</button>
+          <div class="eq-dots">${pics.map((_, i) => `<button type="button" class="eq-dot${i ? "" : " on"}" data-i="${i}" aria-label="Фото ${i + 1}"></button>`).join("")}</div>` : ""}
+        </div>` : "";
+        return `<figure class="eq">${ph}
         <figcaption>${x.title ? `<b>${esc(x.title)}</b>` : ""}${x.text ? `<span>${esc(x.text)}</span>` : ""}</figcaption>
-      </figure>`).join("")}</div>`;
+      </figure>`;
+      }).join("")}</div>`;
+  }
+
+  function eqGo(ph, to) {
+    const slides = ph.querySelectorAll(".eq-slide"), dots = ph.querySelectorAll(".eq-dot");
+    const cur = [].findIndex.call(slides, (s) => s.classList.contains("on"));
+    const i = typeof to === "number" ? to : (cur + (to === "next" ? 1 : -1) + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle("on", k === i));
+    dots.forEach((d, k) => d.classList.toggle("on", k === i));
   }
 
   /* Документи, позначені для показу в певному блоці («polyclinic», «ct») */
@@ -649,10 +670,24 @@
     // галерея обладнання: майже квадратне фото — на всю картку
     document.addEventListener("load", (e) => {
       const img = e.target, box = img.parentNode;
-      if (img.tagName !== "IMG" || !box.classList || !box.classList.contains("eq-ph") || !img.naturalHeight) return;
+      if (img.tagName !== "IMG" || !box.classList || !box.classList.contains("eq-slide") || !img.naturalHeight) return;
       const r = img.naturalWidth / img.naturalHeight;
       box.classList.toggle("fill", r > 0.78 && r < 1.3);
     }, true);
+    // гортання фото в картці: стрілки, крапки, свайп
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest && e.target.closest(".eq-nav, .eq-dot");
+      if (!b) return;
+      const ph = b.closest(".eq-ph");
+      eqGo(ph, b.classList.contains("eq-dot") ? +b.dataset.i : b.classList.contains("next") ? "next" : "prev");
+    });
+    let tx = null;
+    document.addEventListener("touchstart", (e) => { tx = e.target.closest && e.target.closest(".eq-ph") ? e.touches[0].clientX : null; }, { passive: true });
+    document.addEventListener("touchend", (e) => {
+      if (tx === null) return;
+      const ph = e.target.closest(".eq-ph"), dx = e.changedTouches[0].clientX - tx; tx = null;
+      if (ph && ph.querySelector(".eq-nav") && Math.abs(dx) > 40) eqGo(ph, dx < 0 ? "next" : "prev");
+    }, { passive: true });
   }
 
   ui();
