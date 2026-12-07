@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  const FILES = ["settings", "about", "news", "departments", "services", "vacancies", "documents", "pages", "holidays"];
+  const FILES = ["settings", "about", "news", "departments", "doctors", "services", "vacancies", "documents", "pages", "holidays"];
   const D = {};
   const app = document.getElementById("app");
   const MONTHS = ["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
@@ -90,7 +90,7 @@
 
   /* ---------- меню, шапка, футер ---------- */
   const BASE_MENU = [
-    ["#management", "Про лікарню"], ["#departments", "Відділення"], ["#services", "Послуги"],
+    ["#management", "Про лікарню"], ["#departments", "Відділення"], ["#doctors", "Лікарі"], ["#services", "Послуги"],
     ["#news", "Новини"], ["#vacancies", "Вакансії"], ["#documents", "Документи"], ["#contacts", "Контакти"],
   ];
   function chrome() {
@@ -162,13 +162,11 @@
       <div>
         <span class="eyebrow">Про лікарню</span><h2>Керівництво</h2>
         <div class="mgmt">${arr(A.leadership).map((p) => {
-          const det = lines(p.details), yrs = careerYears(p.career_start);
-          if (yrs) det.push(`Лікарський стаж — ${yrs} ${plural(yrs, "рік", "роки", "років")}`);
-          return `<div class="${p.honor || det.length ? "mg-full" : ""}">
+          const reg = regalia(p);
+          return `<div class="${reg ? "mg-full" : ""}">
           ${p.photo ? `<img class="ph" src="${esc(assetUrl(p.photo))}" alt="${esc(p.name)}" loading="lazy">` : `<span class="ph ph-initials" aria-hidden="true">${esc(initials(p.name))}</span>`}
           <span class="mg-txt"><b>${esc(p.name)}</b><small class="mg-pos">${esc(p.position)}</small>
-          ${p.honor ? `<span class="mg-honor">${esc(p.honor)}</span>` : ""}
-          ${det.length ? `<ul class="mg-det">${det.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</span></div>`;
+          ${reg}</span></div>`;
         }).join("")}
         </div>
       </div>
@@ -178,6 +176,27 @@
           <summary>${esc(g.title)}</summary><ul>${lines(g.items).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>`).join("")}
         </div>
       </div></div></section>`;
+  }
+
+  /* Почесне звання, кваліфікація та стаж — для керівництва й лікарів */
+  function regalia(p) {
+    const det = lines(p.details), yrs = careerYears(p.career_start);
+    if (yrs) det.push(`Лікарський стаж — ${yrs} ${plural(yrs, "рік", "роки", "років")}`);
+    return (p.honor ? `<span class="mg-honor">${esc(p.honor)}</span>` : "") +
+      (det.length ? `<ul class="mg-det">${det.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "");
+  }
+
+  function doctors() {
+    const P = D.doctors, L = listOf(P).filter((x) => x.name);
+    return `<section id="doctors"><div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Наша команда</span><h2>Лікарі</h2></div>
+        <p>${esc(P.intro || "")} <a href="#polyclinic-order">Як записатися на прийом →</a></p></div>
+      ${L.length ? `<div class="dr-grid">${L.map((p) => `<article class="dr">
+        <div class="dr-ph">${p.photo ? `<img src="${esc(assetUrl(p.photo))}" alt="${esc(p.name)}" loading="lazy">` : `<span class="dr-ini" aria-hidden="true">${esc(initials(p.name))}</span>`}</div>
+        <div class="dr-body"><h3>${esc(p.name)}</h3>${p.position ? `<p class="dr-pos">${esc(p.position)}</p>` : ""}
+          ${p.department ? `<span class="tag dr-dep">${esc(p.department)}</span>` : ""}${regalia(p)}</div>
+      </article>`).join("")}</div>` : `<div class="empty">Інформація про лікарів незабаром з'явиться.</div>`}
+    </div></section>`;
   }
 
   function careerYears(start) {
@@ -621,6 +640,7 @@
   const PAGES = {
     management: ["Про лікарню", management],
     departments: ["Відділення", departments],
+    doctors: ["Лікарі", doctors],
     services: ["Послуги та запис", services],
     vacancies: ["Вакансії", vacancies],
     documents: ["Документи та звітність", documents],

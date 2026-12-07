@@ -1,0 +1,14 @@
+{
+  "intro": "Лікарі, які консультують пацієнтів у поліклініці та лікують у стаціонарі лікарні.",
+  "items": [
+    {
+      "name": "Квіта Олександр Іванович",
+      "position": "Лікар-хірург, проктолог",
+      "department": "",
+      "photo": "uploads/photos/kvita-oleksandr.jpg",
+      "honor": "",
+      "details": "",
+      "career_start": ""
+    }
+  ]
+}

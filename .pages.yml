@@ -306,6 +306,31 @@ content:
           - { name: title, label: Назва, type: string }
           - { name: text, label: Короткий опис, type: text }
 
+  # ---------------------------------------------------------------- ЛІКАРІ
+  - name: doctors
+    label: "👩‍⚕️ Лікарі"
+    type: file
+    path: content/doctors.json
+    fields:
+      - name: intro
+        label: Вступний текст
+        type: text
+      - name: items
+        label: Лікарі
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name} — {position}'
+        fields:
+          - { name: name, label: "Прізвище, ім'я, по батькові", type: string }
+          - { name: position, label: "Спеціальність (напр. Лікар-хірург, проктолог)", type: string }
+          - { name: department, label: "Відділення (необов'язково)", type: string }
+          - { name: photo, label: "Фото (краще вертикальне, обличчя по центру)", type: image }
+          - { name: honor, label: "Почесне звання (необов'язково)", type: string }
+          - { name: details, label: "Кваліфікація, регалії (кожна з нового рядка)", type: text }
+          - { name: career_start, label: "Рік початку лікарської практики (стаж рахується сам)", type: number }
+
   # ---------------------------------------------------------------- ПОСЛУГИ
   - name: services
     label: "💉 Послуги: КТ, поліклініка, платні послуги"
