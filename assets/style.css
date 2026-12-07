@@ -118,6 +118,7 @@ nav.menu a:hover{background:var(--brand-soft);text-decoration:none;color:var(--b
 .eq-slide.fill img{object-fit:cover}
 .eq-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:var(--ink,#16302f);font-size:1.6rem;line-height:1;display:grid;place-items:center;padding:0 0 3px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .eq-nav:hover{background:#fff}
+@media (hover:hover){.eq-nav{opacity:0;transition:opacity .2s}.eq:hover .eq-nav,.eq-nav:focus-visible{opacity:1}}
 .eq-nav.prev{left:10px}.eq-nav.next{right:10px}
 .eq-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}
 .eq-dot{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.15);cursor:pointer}
