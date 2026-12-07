@@ -146,7 +146,13 @@
       </div>
       <div class="hl-grid">${arr(A.highlights).map((h) =>
         `<a class="hl" href="${esc(h.link || "#")}"><b>${esc(h.title)}</b><span>${esc(h.text)}</span></a>`).join("")}
-      </div></div></section>`;
+      </div></div>
+      ${A.video ? `<div class="wrap"><figure class="about-video">
+        <video controls preload="none" playsinline${A.video_poster ? ` poster="${esc(assetUrl(A.video_poster))}"` : ""}>
+          <source src="${esc(assetUrl(A.video))}" type="video/mp4">
+          <a href="${esc(assetUrl(A.video))}">Завантажити відео</a></video>
+        ${A.video_title ? `<figcaption>${esc(A.video_title)}</figcaption>` : ""}</figure></div>` : ""}
+    </section>`;
   }
 
   function management() {

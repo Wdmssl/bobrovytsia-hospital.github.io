@@ -224,6 +224,15 @@ content:
                 - { value: "#documents", label: Документи }
                 - { value: "#vacancies", label: Вакансії }
                 - { value: "#contacts", label: Контакти }
+      - name: video_title
+        label: "Відео на головній — підпис"
+        type: string
+      - name: video
+        label: "Відео на головній (файл MP4, до 50 МБ)"
+        type: file
+      - name: video_poster
+        label: "Відео — обкладинка (кадр, який видно до натискання ▶)"
+        type: image
       - name: history_intro
         label: "Історична довідка: вступ"
         type: text

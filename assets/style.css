@@ -54,6 +54,8 @@ nav.menu a.active{background:var(--brand-soft);color:var(--brand)}
 nav.menu a:hover{background:var(--brand-soft);text-decoration:none;color:var(--brand)}
 .burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
 .burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0}
+.burger{flex:none}.logo{min-width:0}
+@media (max-width:400px){.logo b{white-space:normal;font-size:.98rem}.logo svg{width:40px;height:40px}}
 
 /* hero */
 .hero{padding-bottom:84px!important;background:linear-gradient(120deg,var(--brand-dark) 0%,var(--brand) 60%,#139090 100%);color:#fff;padding:84px 0 110px;position:relative;overflow:hidden}
@@ -197,11 +199,16 @@ nav.menu a:hover{background:var(--brand-soft);text-decoration:none;color:var(--b
 .map iframe{width:100%;height:100%;min-height:420px;border:0}
 
 .hl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about-video{max-width:960px;margin:44px auto 0}
+.about-video video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#0d2a2a;box-shadow:0 10px 30px rgba(11,110,110,.15)}
+.about-video figcaption{text-align:center;color:var(--muted);font-size:.92rem;margin-top:10px}
 .hl{background:var(--brand-soft);border-radius:var(--radius);padding:24px;color:var(--ink);display:flex;flex-direction:column;gap:6px;transition:.15s}
 .hl:hover{text-decoration:none;transform:translateY(-2px);background:#d7ecea}
 .hl b{font-size:1.5rem;color:var(--brand)}
 .hl span{color:var(--muted);font-size:.92rem}
 .hl:nth-child(2){background:#fdece9}.hl:nth-child(2) b{color:var(--accent)}
+.about-grid>*{min-width:0}.hl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.hl{padding:16px}.hl b{font-size:1.2rem;overflow-wrap:anywhere}.hl span{font-size:.85rem}.hl-grid{gap:10px}}
 /* feedback */
 .qc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .qc{display:flex;gap:12px;align-items:flex-start;background:var(--bg-alt);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink)}
@@ -408,3 +415,10 @@ a.chip:hover{text-decoration:none;border-color:var(--brand)}
 .ct-photo{width:calc(100% + 68px);margin:-34px -34px 22px;max-width:none;aspect-ratio:16/8;object-fit:cover;object-position:30% 55%;border-radius:20px 20px 0 0}
 @media (max-width:1180px){.hero.hero-has-img .wrap{grid-template-columns:1fr}.hero-photo img{aspect-ratio:16/9}}
 @media (max-width:640px){.hero-photo{border-radius:16px}}
+
+/* вузькі телефони: картки не розпирають сторінку */
+.diag-grid{grid-template-columns:repeat(var(--cols,5),minmax(0,1fr))}
+.vac-grid{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}
+.diag,.vac h3,.arch-list .t,.arch-list time{overflow-wrap:anywhere;min-width:0}
+@media (max-width:1180px){.diag-grid{--cols:3}.vac-grid{--cols:2}}
+@media (max-width:640px){.diag-grid{--cols:2}.vac-grid{--cols:2}}
