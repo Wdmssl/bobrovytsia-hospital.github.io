@@ -71,13 +71,18 @@
     "Зал фізичної терапії: бігова доріжка з поручнями, паралельні бруси, еліптичний тренажер, велотренажер, силовий тренажерний комплекс",
     "Реабілітаційні столи з регулюванням висоти, фітболи, ходунки, крісла колісні",
     "Кабінет ерготерапевта (102) і кабінет психолога (103)",
-    "Безбар'єрний простір: тактильна плитка для людей з порушеннями зору, поручні вздовж стін"
+    "Безбар'єрний доступ: окремий вхід із пандусом і поручнями, тактильна плитка для людей з порушеннями зору, поручні вздовж стін, пристосований санвузол із душем і відкидним сидінням"
   ],
   "rehab_photos": [
     "uploads/photos/reabilitatsiia-zal-1.jpg",
     "uploads/photos/reabilitatsiia-zal-2.jpg",
+    "uploads/photos/reabilitatsiia-vkhid.jpg",
+    "uploads/photos/reabilitatsiia-pandus.jpg",
     "uploads/photos/reabilitatsiia-korydor-1.jpg",
-    "uploads/photos/reabilitatsiia-korydor-2.jpg"
+    "uploads/photos/reabilitatsiia-korydor-2.jpg",
+    "uploads/photos/reabilitatsiia-sanvuzol-1.jpg",
+    "uploads/photos/reabilitatsiia-sanvuzol-2.jpg",
+    "uploads/photos/reabilitatsiia-pidkhid.jpg"
   ],
   "diagnostics": [
     "Комп'ютерна томографія",
