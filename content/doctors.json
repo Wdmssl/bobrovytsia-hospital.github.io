@@ -2,7 +2,18 @@
   "intro": "Лікарі, які консультують пацієнтів у поліклініці та лікують у стаціонарі лікарні.",
   "items": [
     {
+      "name": "Хуторний Сергій Володимирович",
+      "role": "Завідувач хірургічного відділення",
+      "position": "Лікар-ортопед-травматолог",
+      "department": "",
+      "photo": "uploads/photos/khutornyi-serhii.jpg",
+      "honor": "",
+      "details": "",
+      "career_start": ""
+    },
+    {
       "name": "Квіта Олександр Іванович",
+      "role": "",
       "position": "Лікар-хірург, проктолог",
       "department": "",
       "photo": "uploads/photos/kvita-oleksandr.jpg",

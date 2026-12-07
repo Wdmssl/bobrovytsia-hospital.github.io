@@ -324,6 +324,7 @@ content:
             summary: '{name} — {position}'
         fields:
           - { name: name, label: "Прізвище, ім'я, по батькові", type: string }
+          - { name: role, label: "Посада, якщо є (напр. Завідувач хірургічного відділення)", type: string }
           - { name: position, label: "Спеціальність (напр. Лікар-хірург, проктолог)", type: string }
           - { name: department, label: "Відділення (необов'язково)", type: string }
           - { name: photo, label: "Фото (краще вертикальне, обличчя по центру)", type: image }

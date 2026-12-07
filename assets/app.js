@@ -193,7 +193,7 @@
         <p>${esc(P.intro || "")} <a href="#polyclinic-order">Як записатися на прийом →</a></p></div>
       ${L.length ? `<div class="dr-grid">${L.map((p) => `<article class="dr">
         <div class="dr-ph">${p.photo ? `<img src="${esc(assetUrl(p.photo))}" alt="${esc(p.name)}" loading="lazy">` : `<span class="dr-ini" aria-hidden="true">${esc(initials(p.name))}</span>`}</div>
-        <div class="dr-body"><h3>${esc(p.name)}</h3>${p.position ? `<p class="dr-pos">${esc(p.position)}</p>` : ""}
+        <div class="dr-body">${p.role ? `<span class="dr-role">${esc(p.role)}</span>` : ""}<h3>${esc(p.name)}</h3>${p.position ? `<p class="dr-pos">${esc(p.position)}</p>` : ""}
           ${p.department ? `<span class="tag dr-dep">${esc(p.department)}</span>` : ""}${regalia(p)}</div>
       </article>`).join("")}</div>` : `<div class="empty">Інформація про лікарів незабаром з'явиться.</div>`}
     </div></section>`;
