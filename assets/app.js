@@ -421,14 +421,15 @@
     </div></section>`;
   }
 
-  /* Галерея обладнання: фото в одному ряду однакової висоти, без обрізання
-     (пропорції кожного фото підхоплюються після завантаження — див. ui()) */
+  /* Галерея обладнання: однакові квадратні картки; фото показується повністю,
+     порожнє місце заповнює розмитий фон із того ж фото. Майже квадратні фото
+     заповнюють картку цілком (клас fill ставиться після завантаження — див. ui()) */
   function equipment(list) {
     const L = arr(list).filter((x) => x.photo || x.title);
     if (!L.length) return "";
     return `<h3 class="sub-h">Діагностичне обладнання</h3>
       <div class="eq-gallery">${L.map((x) => `<figure class="eq">
-        ${x.photo ? `<img src="${esc(assetUrl(x.photo))}" alt="${esc(x.title || "")}" loading="lazy">` : ""}
+        ${x.photo ? `<div class="eq-ph"><div class="eq-bg" style="background-image:url('${esc(assetUrl(x.photo))}')"></div><img src="${esc(assetUrl(x.photo))}" alt="${esc(x.title || "")}" loading="lazy"></div>` : ""}
         <figcaption>${x.title ? `<b>${esc(x.title)}</b>` : ""}${x.text ? `<span>${esc(x.text)}</span>` : ""}</figcaption>
       </figure>`).join("")}</div>`;
   }
@@ -645,11 +646,12 @@
     };
     toggle("btnBig", "big", "a11y-big");
     toggle("btnContrast", "contrast", "a11y-contrast");
-    // пропорції фото в галереї обладнання
+    // галерея обладнання: майже квадратне фото — на всю картку
     document.addEventListener("load", (e) => {
-      const img = e.target;
-      if (img.tagName !== "IMG" || !img.parentNode.classList || !img.parentNode.classList.contains("eq")) return;
-      if (img.naturalWidth && img.naturalHeight) img.parentNode.style.setProperty("--r", (img.naturalWidth / img.naturalHeight).toFixed(3));
+      const img = e.target, box = img.parentNode;
+      if (img.tagName !== "IMG" || !box.classList || !box.classList.contains("eq-ph") || !img.naturalHeight) return;
+      const r = img.naturalWidth / img.naturalHeight;
+      box.classList.toggle("fill", r > 0.78 && r < 1.3);
     }, true);
   }
 
