@@ -467,7 +467,11 @@
   function vacancies() {
     const V = D.vacancies || {};
     const list = listOf(V).filter((v) => v.title);
-    const card = (v) => `<div class="vac${v.text ? " vac-wide" : ""}"><h3>${esc(v.title)}</h3>
+    /* широка картка (з описом) займає 2 колонки; якщо через це в останньому ряду лишається
+       одна картка — показуємо всі однакової ширини */
+    const units = list.reduce((s, v) => s + (v.text ? 2 : 1), 0);
+    const allNarrow = units % 3 === 1;
+    const card = (v) => `<div class="vac${v.text && !allNarrow ? " vac-wide" : ""}"><h3>${esc(v.title)}</h3>
       ${v.count ? `<span class="tag">${esc(v.count)}</span>` : ""}${v.text ? `<p>${esc(v.text)}</p>` : ""}</div>`;
     return `<section id="vacancies"><div class="wrap">
       <div class="sec-head"><div><span class="eyebrow">Кар'єра</span><h2>Вакансії</h2></div>
