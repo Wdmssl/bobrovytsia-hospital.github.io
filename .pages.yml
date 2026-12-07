@@ -298,6 +298,7 @@ content:
     path: content/services.json
     fields:
       - { name: ct_title, label: "КТ: заголовок", type: string }
+      - { name: ct_image, label: "КТ: фото", type: image }
       - { name: ct_text, label: "КТ: опис", type: rich-text }
       - { name: ct_steps, label: "КТ: кроки запису", type: string, list: true }
       - { name: ct_phone, label: "КТ: телефон запису", type: string }
@@ -326,6 +327,8 @@ content:
       - { name: site_name, label: Повна назва закладу, type: string }
       - { name: hero_eyebrow, label: "Надпис над назвою на головній", type: string }
       - { name: hero_lead, label: "Текст під назвою на головній", type: text }
+      - { name: hero_image, label: "Фото в банері на головній", description: "Горизонтальне фото. Якщо порожньо — банер без фото.", type: image }
+      - { name: hero_image_caption, label: "Підпис до фото в банері", type: string }
       - { name: address, label: Адреса, type: string }
       - { name: edrpou, label: Код ЄДРПОУ, type: string }
       - { name: email, label: Електронна пошта, type: string }

@@ -123,14 +123,16 @@
   /* ---------- блоки сторінок ---------- */
   function hero() {
     const S = D.settings;
-    return `<section class="hero"><div class="wrap"><div>
+    const img = S.hero_image ? `<figure class="hero-photo"><img src="${esc(assetUrl(S.hero_image))}" alt="${esc(S.hero_image_caption || "")}">
+      ${S.hero_image_caption ? `<figcaption>${esc(S.hero_image_caption)}</figcaption>` : ""}</figure>` : "";
+    return `<section class="hero${img ? " hero-has-img" : ""}"><div class="wrap"><div>
       <span class="eyebrow">${esc(S.hero_eyebrow)}</span>
       <h1>${esc(S.site_name)}</h1>
       <p class="lead">${esc(S.hero_lead)}</p>
       <div class="cta">
         <a class="btn btn-accent" href="#services">Записатися на КТ</a>
         <a class="btn btn-ghost" href="${h24()}" target="_blank" rel="noopener">Записатися онлайн (Health24)</a>
-      </div></div></div></section>`;
+      </div></div>${img}</div></section>`;
   }
 
   function aboutShort() {
@@ -433,6 +435,7 @@
         <div class="po-grid">${splitSections(rich(V.poly_details))}</div></div>` : ""}
       <div class="svc-grid">
         <div class="panel feature">
+          ${V.ct_image ? `<img class="ct-photo" src="${esc(assetUrl(V.ct_image))}" alt="Комп'ютерний томограф" loading="lazy">` : ""}
           <h3>${esc(V.ct_title)}</h3>
           <div class="prose" style="font-size:1rem">${rich(V.ct_text)}</div>
           ${arr(V.ct_steps).length ? `<div class="steps">${arr(V.ct_steps).map((s, i) => `<div class="step"><b>${i + 1}</b>${esc(s)}</div>`).join("")}</div>` : ""}
