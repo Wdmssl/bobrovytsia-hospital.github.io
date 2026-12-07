@@ -239,11 +239,13 @@
     const P = D.doctors, L = listOf(P).filter((x) => x.name);
     return `<section id="doctors"><div class="wrap">
       <div class="sec-head"><div><span class="eyebrow">Наша команда</span><h2>Лікарі</h2></div>
-        <p>${esc(P.intro || "")} <a href="#polyclinic-order">Як записатися на прийом →</a></p></div>
+        <p>${esc(P.intro || "")} <a href="#polyclinic-order">Як записатися на прийом →</a>
+          ${arr(D.services && D.services.poly_doctors).length ? `<br><a href="#poly-doctors">Кабінети прийому в поліклініці →</a>` : ""}</p></div>
       ${L.length ? `<div class="dr-grid">${L.map((p) => `<article class="dr">
         <div class="dr-ph">${p.photo ? `<img src="${esc(assetUrl(p.photo))}" alt="${esc(p.name)}" loading="lazy">` : `<span class="dr-ini" aria-hidden="true">${esc(initials(p.name))}</span>`}</div>
         <div class="dr-body">${p.role ? `<span class="dr-role">${esc(p.role)}</span>` : ""}<h3>${esc(p.name)}</h3>${p.position ? `<p class="dr-pos">${esc(p.position)}</p>` : ""}
-          ${p.department ? `<span class="tag dr-dep">${esc(p.department)}</span>` : ""}${regalia(p)}</div>
+          ${p.department ? `<span class="tag dr-dep">${esc(p.department)}</span>` : ""}
+          ${cabinetOf(p.name) ? `<a class="dr-cab" href="#poly-doctors">🚪 Поліклініка: ${esc(cabinetOf(p.name))}</a>` : ""}${regalia(p)}</div>
       </article>`).join("")}</div>` : `<div class="empty">Інформація про лікарів незабаром з'явиться.</div>`}
     </div></section>`;
   }
@@ -547,6 +549,24 @@
     </div>`;
   }
 
+  /* Прийом лікарів у поліклініці: лікар — спеціальність — кабінет */
+  function polyDoctors(V) {
+    const L = arr(V.poly_doctors).filter((x) => x.name);
+    if (!L.length) return "";
+    const ph = arr(D.settings.phones).find((p) => /поліклінік/i.test(p.label || ""));
+    const rows = arr(V.poly_rows), hours = rows.find((r) => /прийом/i.test(r.label || ""));
+    return `<div class="panel pd-panel" id="poly-doctors">
+      <span class="eyebrow">Поліклінічне відділення</span>
+      <h3>${esc(V.poly_doctors_title || "Прийом лікарів-спеціалістів")}</h3>
+      <p class="pd-note">${hours ? `Прийом: ${esc(hours.value)}. ` : ""}${ph ? `Попередній запис за телефоном <a href="${tel(ph.number)}">${esc(ph.number)}</a> або онлайн через Health24.` : ""}</p>
+      <div class="pd-list">${L.map((x) => `<div class="pd-row"><b>${esc(x.name)}</b><span class="pd-spec">${esc(x.specialty || "")}</span><span class="pd-cab">${esc(x.cabinet || "—")}</span></div>`).join("")}</div>
+    </div>`;
+  }
+  function cabinetOf(name) {
+    const r = arr(D.services && D.services.poly_doctors).find((x) => x.name && x.name.trim() === String(name || "").trim());
+    return r && r.cabinet ? r.cabinet : "";
+  }
+
   function eqGo(ph, to) {
     const slides = ph.querySelectorAll(".eq-slide"), dots = ph.querySelectorAll(".eq-dot");
     const cur = [].findIndex.call(slides, (s) => s.classList.contains("on"));
@@ -598,6 +618,7 @@
           <a href="#documents/polyclinic" style="font-weight:700;font-size:.9rem">Усі документи поліклініки →</a>
         </div>
       </div>
+      ${polyDoctors(V)}
       </div></section>`;
   }
 
@@ -713,7 +734,7 @@
     archive: ["Архів новин", archive],
     contacts: ["Контакти", contacts],
   };
-  const SUB_ANCHORS = { rehab: "departments", equipment: "departments", ct: "services", paid: "services", polyclinic: "services", "polyclinic-order": "services", history: "management" };
+  const SUB_ANCHORS = { "poly-doctors": "services", rehab: "departments", equipment: "departments", ct: "services", paid: "services", polyclinic: "services", "polyclinic-order": "services", history: "management" };
   const HOME_ANCHORS = ["about", "news", "feedback"];
   let currentKey = null;
 

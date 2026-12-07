@@ -379,6 +379,19 @@ content:
           - { name: label, label: Назва, type: string }
           - { name: value, label: Значення, type: string }
       - { name: poly_note, label: "Поліклініка: важлива примітка", type: rich-text }
+      - { name: poly_doctors_title, label: "Поліклініка: заголовок списку лікарів", type: string }
+      - name: poly_doctors
+        label: "Поліклініка: прийом лікарів (лікар — спеціальність — кабінет)"
+        description: "Кабінет автоматично з'являється й у картці лікаря на сторінці «Лікарі», якщо ПІБ написано однаково."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name} — {specialty}'
+        fields:
+          - { name: name, label: "Прізвище, ім'я, по батькові", type: string }
+          - { name: specialty, label: Спеціальність, type: string }
+          - { name: cabinet, label: "Кабінет (напр. Каб. №10)", type: string }
       - { name: poly_details, label: "Поліклініка: порядок прийому (повний текст)", type: rich-text }
       - { name: paid_text, label: "Платні послуги: текст", type: text }
 
