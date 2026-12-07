@@ -444,7 +444,7 @@
     if (!L.length) return "";
     const n = L.length;
     // скільки карток у ряду: без «самотньої» картки в останньому ряду, де це можливо
-    const cd = n <= 4 ? n : n % 4 === 0 ? 4 : 3, ct = n % 3 === 0 ? 3 : n === 1 ? 1 : 2;
+    const cd = n <= 4 ? n : n % 4 === 0 ? 4 : 3, ct = n <= 2 ? n : n % 2 === 0 ? 2 : 3;
     return `<h3 class="sub-h">Діагностичне обладнання</h3>
       <div class="eq-gallery" style="--cd:${cd};--ct:${ct}">${L.map((x) => {
         const pics = [x.photo].concat(arr(x.photos)).filter(Boolean);
