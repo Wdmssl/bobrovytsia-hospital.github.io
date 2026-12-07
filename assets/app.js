@@ -162,7 +162,7 @@
       <div>
         <span class="eyebrow">Про лікарню</span><h2>Керівництво</h2>
         <div class="mgmt">${arr(A.leadership).map((p) => `<div>
-          ${p.photo ? `<img class="ph" src="${esc(assetUrl(p.photo))}" alt="">` : '<span class="dot"></span>'}
+          ${p.photo ? `<img class="ph" src="${esc(assetUrl(p.photo))}" alt="${esc(p.name)}" loading="lazy">` : `<span class="ph ph-initials" aria-hidden="true">${esc(initials(p.name))}</span>`}
           <span><b>${esc(p.name)}</b><br><small style="color:var(--muted)">${esc(p.position)}</small></span></div>`).join("")}
         </div>
       </div>
@@ -172,6 +172,11 @@
           <summary>${esc(g.title)}</summary><ul>${lines(g.items).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>`).join("")}
         </div>
       </div></div></section>`;
+  }
+
+  function initials(name) {
+    const w = String(name || "").trim().split(/\s+/);
+    return ((w[1] || "")[0] || "") + ((w[0] || "")[0] || "");
   }
 
   function newsCard(n) {
