@@ -161,9 +161,15 @@
     return history + `<section id="management"><div class="wrap about-grid">
       <div>
         <span class="eyebrow">Про лікарню</span><h2>Керівництво</h2>
-        <div class="mgmt">${arr(A.leadership).map((p) => `<div>
+        <div class="mgmt">${arr(A.leadership).map((p) => {
+          const det = lines(p.details), yrs = careerYears(p.career_start);
+          if (yrs) det.push(`Лікарський стаж — ${yrs} ${plural(yrs, "рік", "роки", "років")}`);
+          return `<div class="${p.honor || det.length ? "mg-full" : ""}">
           ${p.photo ? `<img class="ph" src="${esc(assetUrl(p.photo))}" alt="${esc(p.name)}" loading="lazy">` : `<span class="ph ph-initials" aria-hidden="true">${esc(initials(p.name))}</span>`}
-          <span><b>${esc(p.name)}</b><br><small style="color:var(--muted)">${esc(p.position)}</small></span></div>`).join("")}
+          <span class="mg-txt"><b>${esc(p.name)}</b><small class="mg-pos">${esc(p.position)}</small>
+          ${p.honor ? `<span class="mg-honor">${esc(p.honor)}</span>` : ""}
+          ${det.length ? `<ul class="mg-det">${det.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</span></div>`;
+        }).join("")}
         </div>
       </div>
       <div>
@@ -172,6 +178,15 @@
           <summary>${esc(g.title)}</summary><ul>${lines(g.items).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>`).join("")}
         </div>
       </div></div></section>`;
+  }
+
+  function careerYears(start) {
+    const y = parseInt(start, 10);
+    return y > 1900 && y <= today().getFullYear() ? today().getFullYear() - y : 0;
+  }
+  function plural(n, one, few, many) {
+    const a = n % 10, b = n % 100;
+    return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
   }
 
   function initials(name) {

@@ -27,17 +27,26 @@
     {
       "name": "Луценко Володимир Михайлович",
       "position": "В.о. генерального директора",
-      "photo": ""
+      "photo": "",
+      "honor": "",
+      "details": "",
+      "career_start": ""
     },
     {
       "name": "Дідик Микола Михайлович",
       "position": "Медичний директор",
-      "photo": "uploads/photos/didyk-mykola.jpg"
+      "photo": "uploads/photos/didyk-mykola.jpg",
+      "honor": "Заслужений лікар України",
+      "details": "Лікар акушер-гінеколог вищої категорії\nЛікар ультразвукової діагностики\nЛікар-сексопатолог",
+      "career_start": 1988
     },
     {
       "name": "Сорока Роман Федорович",
       "position": "Завідувач поліклінічного відділення",
-      "photo": ""
+      "photo": "",
+      "honor": "",
+      "details": "",
+      "career_start": ""
     }
   ],
   "structure": [

@@ -253,6 +253,9 @@ content:
           - { name: name, label: "Прізвище, ім'я, по батькові", type: string }
           - { name: position, label: Посада, type: string }
           - { name: photo, label: Фото (необов'язково), type: image }
+          - { name: honor, label: "Почесне звання (напр. Заслужений лікар України)", type: string }
+          - { name: details, label: "Кваліфікація, регалії (кожна з нового рядка)", type: text }
+          - { name: career_start, label: "Рік початку лікарської практики (стаж рахується сам)", type: number }
       - name: structure
         label: Структура (підрозділи)
         type: object
