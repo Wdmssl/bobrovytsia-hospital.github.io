@@ -417,7 +417,20 @@
       </div>
       ${arr(P.diagnostics).length ? `<h3 class="sub-h">Діагностика</h3>
       <div class="diag-grid">${arr(P.diagnostics).map((x) => `<div class="diag">${esc(x)}</div>`).join("")}</div>` : ""}
+      ${equipment(P.equipment)}
     </div></section>`;
+  }
+
+  /* Галерея обладнання: фото в одному ряду однакової висоти, без обрізання
+     (пропорції кожного фото підхоплюються після завантаження — див. ui()) */
+  function equipment(list) {
+    const L = arr(list).filter((x) => x.photo || x.title);
+    if (!L.length) return "";
+    return `<h3 class="sub-h">Діагностичне обладнання</h3>
+      <div class="eq-gallery">${L.map((x) => `<figure class="eq">
+        ${x.photo ? `<img src="${esc(assetUrl(x.photo))}" alt="${esc(x.title || "")}" loading="lazy">` : ""}
+        <figcaption>${x.title ? `<b>${esc(x.title)}</b>` : ""}${x.text ? `<span>${esc(x.text)}</span>` : ""}</figcaption>
+      </figure>`).join("")}</div>`;
   }
 
   /* Документи, позначені для показу в певному блоці («polyclinic», «ct») */
@@ -632,6 +645,12 @@
     };
     toggle("btnBig", "big", "a11y-big");
     toggle("btnContrast", "contrast", "a11y-contrast");
+    // пропорції фото в галереї обладнання
+    document.addEventListener("load", (e) => {
+      const img = e.target;
+      if (img.tagName !== "IMG" || !img.parentNode.classList || !img.parentNode.classList.contains("eq")) return;
+      if (img.naturalWidth && img.naturalHeight) img.parentNode.style.setProperty("--r", (img.naturalWidth / img.naturalHeight).toFixed(3));
+    }, true);
   }
 
   ui();

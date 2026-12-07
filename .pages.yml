@@ -290,6 +290,17 @@ content:
         label: Діагностика (перелік)
         type: string
         list: true
+      - name: equipment
+        label: Діагностичне обладнання (фото)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - { name: photo, label: Фото, type: image }
+          - { name: title, label: Назва, type: string }
+          - { name: text, label: Короткий опис, type: text }
 
   # ---------------------------------------------------------------- ПОСЛУГИ
   - name: services
