@@ -391,8 +391,20 @@ content:
       - { name: site_name, label: Повна назва закладу, type: string }
       - { name: hero_eyebrow, label: "Надпис над назвою на головній", type: string }
       - { name: hero_lead, label: "Текст під назвою на головній", type: text }
-      - { name: hero_image, label: "Фото в банері на головній", description: "Горизонтальне фото. Якщо порожньо — банер без фото.", type: image }
-      - { name: hero_image_caption, label: "Підпис до фото в банері", type: string }
+      - name: hero_slides
+        label: "Фото в банері на головній (слайдшоу)"
+        description: "Горизонтальні фото, змінюються самі кожні 5 секунд. Перетягуйте, щоб змінити порядок. Якщо додати лише одне — буде одне фото без перемикання."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{caption}'
+        fields:
+          - { name: image, label: Фото, type: image }
+          - { name: caption, label: "Підпис на фото", type: string }
+          - { name: link, label: "Куди веде підпис (напр. #rehab, #ct, #departments) — необов'язково", type: string }
+      - { name: hero_image, label: "Одне фото в банері (використовується, лише якщо слайдшоу порожнє)", type: image }
+      - { name: hero_image_caption, label: "Підпис до цього фото", type: string }
       - { name: address, label: Адреса, type: string }
       - { name: edrpou, label: Код ЄДРПОУ, type: string }
       - { name: email, label: Електронна пошта, type: string }

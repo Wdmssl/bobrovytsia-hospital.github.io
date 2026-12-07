@@ -36,5 +36,37 @@
   "site_url": "https://wdmssl.github.io/bobrovytsia-hospital.github.io/",
   "share_image": "",
   "hero_image": "uploads/photos/fasad-holovnyi-korpus.jpg",
-  "hero_image_caption": "Головний корпус лікарні"
+  "hero_image_caption": "Головний корпус лікарні",
+  "hero_slides": [
+    {
+      "image": "uploads/photos/banner/1-korpus.jpg",
+      "caption": "Головний корпус лікарні",
+      "link": "#management"
+    },
+    {
+      "image": "uploads/photos/banner/2-kt.jpg",
+      "caption": "Комп'ютерний томограф",
+      "link": "#ct"
+    },
+    {
+      "image": "uploads/photos/banner/3-reabilitatsiia.jpg",
+      "caption": "Відділення амбулаторної реабілітації",
+      "link": "#rehab"
+    },
+    {
+      "image": "uploads/photos/banner/4-operatsiina.jpg",
+      "caption": "Операційна: мобільна С-дуга",
+      "link": "#equipment"
+    },
+    {
+      "image": "uploads/photos/banner/5-laboratoriia.jpg",
+      "caption": "Клініко-діагностична лабораторія",
+      "link": "#equipment"
+    },
+    {
+      "image": "uploads/photos/banner/6-endoskopiia.jpg",
+      "caption": "Ендоскопічний кабінет",
+      "link": "#equipment"
+    }
+  ]
 }

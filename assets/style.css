@@ -413,7 +413,17 @@ a.chip:hover{text-decoration:none;border-color:var(--brand)}
 .hero-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:35% 50%}
 .hero-photo figcaption{position:absolute;left:14px;bottom:14px;background:#0d2426cc;color:#fff;font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px)}
 .ct-photo{width:calc(100% + 68px);margin:-34px -34px 22px;max-width:none;aspect-ratio:16/8;object-fit:cover;object-position:30% 55%;border-radius:20px 20px 0 0}
-@media (max-width:1180px){.hero.hero-has-img .wrap{grid-template-columns:1fr}.hero-photo img{aspect-ratio:16/9}}
+.hero-slider{aspect-ratio:4/3;background:#0d2426}
+.hs-slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.hs-slide.on{opacity:1;pointer-events:auto}
+.hs-slide img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 50%;display:block}
+.hs-cap{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 130px);background:#0d2426cc;color:#fff;font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+a.hs-cap:hover{text-decoration:none;background:#0d2426}
+.hs-dots{position:absolute;right:16px;bottom:20px;display:flex;gap:6px;z-index:2}
+.hs-dot{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#ffffff8c;cursor:pointer;transition:width .25s}
+.hs-dot.on{background:#fff;width:22px;border-radius:4px}
+.sub-h[id],.panel[id]{scroll-margin-top:90px}
+@media (max-width:1180px){.hero.hero-has-img .wrap{grid-template-columns:1fr}.hero-photo img{aspect-ratio:16/9}.hero-slider{aspect-ratio:16/9}}
 @media (max-width:640px){.hero-photo{border-radius:16px}}
 
 /* вузькі телефони: картки не розпирають сторінку */
@@ -422,3 +432,4 @@ a.chip:hover{text-decoration:none;border-color:var(--brand)}
 .diag,.vac h3,.arch-list .t,.arch-list time{overflow-wrap:anywhere;min-width:0}
 @media (max-width:1180px){.diag-grid{--cols:3}.vac-grid{--cols:2}}
 @media (max-width:640px){.diag-grid{--cols:2}.vac-grid{--cols:2}}
+@media (max-width:640px){.hs-cap{font-size:.78rem;left:10px;bottom:10px;max-width:calc(100% - 110px)}.hs-dots{right:12px;bottom:16px}}

@@ -123,8 +123,11 @@
   /* ---------- блоки сторінок ---------- */
   function hero() {
     const S = D.settings;
-    const img = S.hero_image ? `<figure class="hero-photo"><img src="${esc(assetUrl(S.hero_image))}" alt="${esc(S.hero_image_caption || "")}">
-      ${S.hero_image_caption ? `<figcaption>${esc(S.hero_image_caption)}</figcaption>` : ""}</figure>` : "";
+    const slides = listOf(S.hero_slides).filter((x) => x.image);
+    const img = slides.length > 1 ? heroSlider(slides) : slides.length || S.hero_image
+      ? (() => { const x = slides[0] || { image: S.hero_image, caption: S.hero_image_caption };
+          return `<figure class="hero-photo"><img src="${esc(assetUrl(x.image))}" alt="${esc(x.caption || "")}">
+          ${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ""}</figure>`; })() : "";
     return `<section class="hero${img ? " hero-has-img" : ""}"><div class="wrap"><div>
       <span class="eyebrow">${esc(S.hero_eyebrow)}</span>
       <h1>${esc(S.site_name)}</h1>
@@ -133,6 +136,46 @@
         <a class="btn btn-accent" href="#services">Записатися на КТ</a>
         <a class="btn btn-ghost" href="${h24()}" target="_blank" rel="noopener">Записатися онлайн (Health24)</a>
       </div></div>${img}</div></section>`;
+  }
+
+  /* Слайдшоу в банері: фото змінюються самі, крапки, свайп; підпис веде на розділ сайту */
+  function heroSlider(slides) {
+    return `<figure class="hero-photo hero-slider" aria-roledescription="слайдшоу">
+      ${slides.map((x, i) => `<div class="hs-slide${i ? "" : " on"}"${i ? ' aria-hidden="true"' : ""}>
+        <img src="${esc(assetUrl(x.image))}" alt="${esc(x.caption || "")}"${i ? ' loading="lazy"' : ""}>
+        ${x.caption ? (x.link ? `<a class="hs-cap" href="${esc(x.link)}"${i ? ' tabindex="-1"' : ""}>${esc(x.caption)} <span aria-hidden="true">→</span></a>` : `<span class="hs-cap">${esc(x.caption)}</span>`) : ""}
+      </div>`).join("")}
+      <div class="hs-dots">${slides.map((_, i) => `<button type="button" class="hs-dot${i ? "" : " on"}" data-i="${i}" aria-label="Фото ${i + 1}"></button>`).join("")}</div>
+    </figure>`;
+  }
+  let heroTimer = null;
+  function wireHero() {
+    clearInterval(heroTimer);
+    const box = document.querySelector(".hero-slider");
+    if (!box) return;
+    const slides = box.querySelectorAll(".hs-slide"), dots = box.querySelectorAll(".hs-dot");
+    let cur = 0, paused = false;
+    const go = (i) => {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        s.classList.toggle("on", k === cur); s.setAttribute("aria-hidden", k === cur ? "false" : "true");
+        const a = s.querySelector("a"); if (a) a.tabIndex = k === cur ? 0 : -1;
+      });
+      dots.forEach((d, k) => d.classList.toggle("on", k === cur));
+    };
+    dots.forEach((d) => d.addEventListener("click", () => go(+d.dataset.i)));
+    box.addEventListener("mouseenter", () => (paused = true));
+    box.addEventListener("mouseleave", () => (paused = false));
+    box.addEventListener("focusin", () => (paused = true));
+    box.addEventListener("focusout", () => (paused = false));
+    let tx = null;
+    box.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; paused = true; }, { passive: true });
+    box.addEventListener("touchend", (e) => {
+      const dx = tx === null ? 0 : e.changedTouches[0].clientX - tx; tx = null; paused = false;
+      if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!still) heroTimer = setInterval(() => { if (!paused && !document.hidden) go(cur + 1); }, 5500);
   }
 
   function aboutShort() {
@@ -471,7 +514,7 @@
     const n = L.length;
     // скільки карток у ряду: без «самотньої» картки в останньому ряду, де це можливо
     const cd = n <= 4 ? n : n % 4 === 0 ? 4 : 3, ct = n <= 2 ? n : n % 2 === 0 ? 2 : 3;
-    return `<h3 class="sub-h">Діагностичне обладнання</h3>
+    return `<h3 class="sub-h" id="equipment">Діагностичне обладнання</h3>
       <div class="eq-gallery" style="--cd:${cd};--ct:${ct}">${L.map((x) => {
         const ph = carousel([x.photo].concat(arr(x.photos)), x.title);
         return `<figure class="eq">${ph}
@@ -531,7 +574,7 @@
         <h3>Порядок надання амбулаторної спеціалізованої медичної допомоги</h3>
         <div class="po-grid">${splitSections(rich(V.poly_details))}</div></div>` : ""}
       <div class="svc-grid">
-        <div class="panel feature">
+        <div class="panel feature" id="ct">
           ${V.ct_image ? `<img class="ct-photo" src="${esc(assetUrl(V.ct_image))}" alt="Комп'ютерний томограф" loading="lazy">` : ""}
           <h3>${esc(V.ct_title)}</h3>
           <div class="prose" style="font-size:1rem">${rich(V.ct_text)}</div>
@@ -670,7 +713,7 @@
     archive: ["Архів новин", archive],
     contacts: ["Контакти", contacts],
   };
-  const SUB_ANCHORS = { rehab: "departments", paid: "services", polyclinic: "services", "polyclinic-order": "services", history: "management" };
+  const SUB_ANCHORS = { rehab: "departments", equipment: "departments", ct: "services", paid: "services", polyclinic: "services", "polyclinic-order": "services", history: "management" };
   const HOME_ANCHORS = ["about", "news", "feedback"];
   let currentKey = null;
 
@@ -699,7 +742,7 @@
     if (key !== currentKey) {
       app.innerHTML = html;
       currentKey = key;
-      wireNews(); wireForm(); wireArchive();
+      wireNews(); wireForm(); wireArchive(); wireHero();
     }
     document.querySelectorAll("#menuList a").forEach((a) => {
       const t = a.getAttribute("href").slice(1);
