@@ -414,7 +414,7 @@ a.chip:hover{text-decoration:none;border-color:var(--brand)}
 .hero-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:35% 50%}
 .hero-photo figcaption{position:absolute;left:14px;bottom:14px;background:#0d2426cc;color:#fff;font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px)}
 .ct-photo{width:calc(100% + 68px);margin:-34px -34px 22px;max-width:none;aspect-ratio:16/8;object-fit:cover;object-position:30% 55%;border-radius:20px 20px 0 0}
-.hero-slider{aspect-ratio:4/3;background:#0d2426}
+.hero-slider{aspect-ratio:3/2;background:#0d2426}
 .hs-slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
 .hs-slide.on{opacity:1;pointer-events:auto}
 .hs-slide img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 50%;display:block}
@@ -433,7 +433,7 @@ a.hs-cap:hover{text-decoration:none;background:#0d2426}
 .diag,.vac h3,.arch-list .t,.arch-list time{overflow-wrap:anywhere;min-width:0}
 @media (max-width:1180px){.diag-grid{--cols:3}.vac-grid{--cols:2}}
 @media (max-width:640px){.diag-grid{--cols:2}.vac-grid{--cols:2}}
-@media (max-width:640px){.hs-cap{font-size:.78rem;left:10px;bottom:10px;max-width:calc(100% - 110px)}.hs-dots{right:12px;bottom:16px}}
+@media (max-width:640px){.hs-cap{font-size:.7rem;left:8px;bottom:8px;padding:4px 10px;max-width:calc(100% - 96px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hs-dots{right:10px;bottom:13px;gap:5px}.hs-dot{width:6px;height:6px}.hs-dot.on{width:16px}}
 
 /* прийом лікарів у поліклініці */
 .pd-panel{margin-top:24px;scroll-margin-top:90px}
