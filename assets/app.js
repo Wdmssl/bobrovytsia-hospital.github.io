@@ -544,7 +544,10 @@
     return `<div id="rehab" class="rehab">
       <div class="rehab-txt"><span class="eyebrow">Поліклініка</span><h3>${esc(P.rehab_title || "Реабілітація")}</h3>
         ${P.rehab_text ? `<p>${esc(P.rehab_text)}</p>` : ""}
-        ${pts.length ? `<ul class="rehab-list">${pts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>
+        ${pts.length ? `<ul class="rehab-list">${pts.map((x) => {
+          const i = x.indexOf(": "); // «Заголовок пункту: текст» — заголовок жирним
+          return `<li>${i > 0 && i < 45 ? `<b>${esc(x.slice(0, i))}:</b> ${esc(x.slice(i + 2))}` : esc(x)}</li>`;
+        }).join("")}</ul>` : ""}</div>
       ${carousel(P.rehab_photos, P.rehab_title, "wide")}
     </div>`;
   }

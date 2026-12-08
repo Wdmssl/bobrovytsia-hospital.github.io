@@ -132,6 +132,7 @@ nav.menu a:hover{background:var(--brand-soft);text-decoration:none;color:var(--b
 .rehab-list li{position:relative;padding-left:26px;line-height:1.5}
 .rehab-list li::before{content:"✓";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--bg-alt);color:var(--brand);font-weight:700;font-size:.75rem;display:grid;place-items:center;margin-top:3px}
 .eq-ph.wide{aspect-ratio:16/10;border-radius:12px}
+@media (min-width:901px){.rehab{align-items:start}.rehab .eq-ph{position:sticky;top:100px}}
 @media (max-width:900px){.rehab{grid-template-columns:1fr;padding:20px;gap:20px}.rehab .eq-ph{order:-1}}
 .eq figcaption{padding:14px 18px 18px;display:grid;gap:4px}
 .eq figcaption span{color:var(--muted);font-size:.93rem;line-height:1.5}
