@@ -106,7 +106,7 @@
 
     const main = arr(S.phones).find((p) => !p.emergency) || {};
     document.getElementById("topItems").innerHTML =
-      (main.number ? `<span>📞 ${esc(shortLabel(main.label))}: <a href="${tel(main.number)}">${esc(main.number)}</a></span>` : "") +
+      (main.number ? `<span>📞 ${esc(shortLabel(main.label))}: <a href="${tel(main.number)}">${esc(main.number)}</a>${main.hours ? `<span class="hide-sm"> (${esc(main.hours)})</span>` : ""}</span>` : "") +
       (S.email ? `<span class="hide-sm">✉️ <a href="mailto:${esc(S.email)}">${esc(S.email)}</a></span>` : "") +
       (S.schedule ? `<span class="hide-sm">🕑 ${esc(S.schedule)}</span>` : "");
 
@@ -117,7 +117,8 @@
     document.querySelectorAll(".h24-link").forEach((a) => (a.href = S.health24_url || "https://health24.ua/"));
     if (S.site_name) document.title = S.site_name;
   }
-  const shortLabel = (l) => (/приймальн/i.test(l || "") ? "Приймальня" : l || "Телефон");
+  // Короткий підпис для верхнього рядка: «Приймальня генерального директора» → «Приймальня», решта як є
+  const shortLabel = (l) => (/^приймальня\b/i.test(l || "") ? "Приймальня" : l || "Телефон");
   const h24 = () => esc(D.settings.health24_url || "https://health24.ua/");
 
   /* ---------- блоки сторінок ---------- */
