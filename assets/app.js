@@ -114,6 +114,8 @@
       (S.schedule ? `<span class="hide-sm">🕑 ${esc(S.schedule)}</span>` : "");
 
     document.getElementById("fName").textContent = S.site_name || "";
+    const fFb = document.getElementById("fFb");
+    if (fFb && /^https?:\/\//.test(S.facebook_url || "")) { fFb.href = S.facebook_url; fFb.hidden = false; }
     document.getElementById("fCopy").textContent = S.site_name || "";
     document.getElementById("fAddr").innerHTML = esc(S.address) + (S.edrpou ? `<br>Код ЄДРПОУ ${esc(S.edrpou)}` : "");
     document.getElementById("year").textContent = new Date().getFullYear();
@@ -303,6 +305,18 @@
       <div class="news-more"><button class="btn btn-line" id="moreBtn">Показати ще</button>
         <a class="btn btn-line" href="#archive">Архів новин →</a></div>
     </div></section>`;
+  }
+  /* «Ми у Facebook» — посилання на сторінку лікарні (без вбудованих віджетів Facebook, щоб не стежити за відвідувачами) */
+  const FB_ICON = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M13.4 19.5v-6.3h2.1l.3-2.5h-2.4V9.1c0-.7.2-1.2 1.2-1.2h1.3V5.7c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.7v2.5h2.1v6.3h2.6z" fill="#fff"/></svg>`;
+  function fbBlock() {
+    const u = D.settings.facebook_url || "";
+    if (!/^https?:\/\//.test(u)) return "";
+    return `<section class="fb-sec"><div class="wrap"><div class="fb-band">
+      <span class="fb-ic">${FB_ICON(64)}</span>
+      <div class="fb-txt"><h2>Ми у Facebook</h2>
+        <p>Новини, оголошення та фото з життя лікарні — на нашій сторінці у Facebook. Підписуйтеся, щоб нічого не пропустити.</p></div>
+      <a class="btn fb-btn" href="${esc(u)}" target="_blank" rel="noopener">Перейти на сторінку →</a>
+    </div></div></section>`;
   }
   /* Свіжі новини: за останні 12 місяців (але не менше 6 останніх) */
   function recentNews() {
@@ -775,6 +789,7 @@
           ${arr(S.phones).filter((p) => !p.emergency).map((p) => `<div class="cline"><span class="ic">📞</span><div>
             <small>${esc(p.label)}${p.hours ? " (" + esc(p.hours) + ")" : ""}</small><a href="${tel(p.number)}">${esc(p.number)}</a></div></div>`).join("")}
           ${S.email ? `<div class="cline"><span class="ic">✉️</span><div><small>Електронна пошта</small><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></div></div>` : ""}
+          ${/^https?:\/\//.test(S.facebook_url || "") ? `<div class="cline"><span class="ic">${FB_ICON(22)}</span><div><small>Ми у Facebook</small><a href="${esc(S.facebook_url)}" target="_blank" rel="noopener">Сторінка лікарні у Facebook</a></div></div>` : ""}
           ${S.schedule ? `<div class="cline"><span class="ic">🕑</span><div><small>Графік</small><b>${esc(S.schedule)}</b></div></div>` : ""}
         </div>
         <div class="map"><iframe title="Карта" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
@@ -888,7 +903,7 @@
       key = pk; html = crumbs(PAGES[pk][0]) + PAGES[pk][1]();
       if (SUB_ANCHORS[h]) scrollTo = h;
     } else {
-      key = "home"; html = holidayBanner() + hero() + aboutShort() + newsBlock() + feedback();
+      key = "home"; html = holidayBanner() + hero() + aboutShort() + newsBlock() + fbBlock() + feedback();
       if (HOME_ANCHORS.includes(h)) scrollTo = h;
     }
 

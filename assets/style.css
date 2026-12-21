@@ -492,3 +492,13 @@ a.hs-cap:hover{text-decoration:none;background:#0d2426}
 .pt-link{display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;color:var(--ink);text-decoration:none;font-size:1rem}
 .pt-link:hover{border-color:var(--brand);text-decoration:none;background:var(--brand-soft)}
 .pt-link .ic{font-size:1.3rem}.pt-link b{flex:1;font-weight:700}.pt-link>span:last-child{color:var(--brand);font-weight:800}
+
+/* «Ми у Facebook» */
+.fb-sec{padding:56px 0!important}
+.fb-band{display:flex;align-items:center;gap:26px;padding:28px 32px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 6px 24px rgba(11,110,110,.06)}
+.fb-ic{flex:none;display:flex}
+.fb-txt{flex:1;min-width:0}.fb-txt h2{font-size:1.5rem;margin-bottom:6px}.fb-txt p{color:var(--muted);margin:0}
+.fb-btn{background:#1877F2;color:#fff;flex:none}.fb-btn:hover{background:#166fe5;color:#fff}
+.f-fb{display:flex;width:fit-content;align-items:center;gap:8px;margin-top:14px;color:#fff;font-weight:700}
+.f-fb[hidden]{display:none}
+@media (max-width:700px){.fb-band{flex-direction:column;align-items:flex-start;gap:16px;padding:24px}.fb-btn{width:100%;justify-content:center}}

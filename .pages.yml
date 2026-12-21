@@ -474,6 +474,7 @@ content:
           - { name: number, label: Номер, type: string }
           - { name: hours, label: Години роботи, type: string }
           - { name: emergency, label: "Екстрений номер (виділити червоним)", type: boolean }
+      - { name: facebook_url, label: "Посилання на сторінку лікарні у Facebook", type: string }
       - { name: health24_url, label: "Посилання на сторінку лікарні в Health24", type: string }
       - { name: site_url, label: "Адреса сайту (змінити після підключення власного домену)", type: string }
       - { name: goatcounter, label: "Лічильник відвідувань: код GoatCounter (необов'язково)", description: "Лише сама назва, напр. bobr-likarnia. Порожньо — лічильник вимкнено.", type: string }
