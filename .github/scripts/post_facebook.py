@@ -87,6 +87,7 @@ limit = (today - timedelta(days=MAX_AGE_DAYS)).isoformat()
 todo = [n for n in news
         if n["_slug"] not in posted
         and not n.get("fb_skip")
+        and n.get("source") != "facebook"        # новини, імпортовані з Facebook, назад не публікуємо
         and iso(n.get("date"))[:10] >= limit]
 todo.sort(key=lambda n: iso(n.get("date")))
 

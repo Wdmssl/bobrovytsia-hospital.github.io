@@ -264,6 +264,12 @@ def main():
         link = str(n.get("link") or "").strip()
         source = (f'<p style="margin-top:20px"><a href="{html.escape(link)}" target="_blank" rel="noopener">'
                   f'{"Джерело / детальніше" if body else "Читати новину повністю"} →</a></p>') if re.match(r"^https?://", link) else ""
+        if n.get("source") == "facebook" and re.match(r"^https?://", link):
+            m = int(n.get("media") or 0)
+            label = ("Дивитися відео у Facebook" if n.get("video") else
+                     f"Усі фото ({m}) у Facebook" if m > 1 else "Допис у Facebook")
+            source = (f'<p style="margin-top:20px"><a class="btn btn-line" href="{html.escape(link)}" '
+                      f'target="_blank" rel="noopener">{label} →</a></p>')
         ld = json.dumps({
             "@context": "https://schema.org", "@type": "NewsArticle", "headline": n["title"][:110],
             "datePublished": iso(n.get("date"))[:10], "image": [image], "mainEntityOfPage": share,

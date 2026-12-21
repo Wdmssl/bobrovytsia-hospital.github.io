@@ -1,0 +1,67 @@
+# Новини з Facebook: щогодини забирає нові дописи сторінки лікарні
+# і додає їх у новини сайту (текст + одне фото-обкладинка; галереї й відео — у Facebook).
+# Використовує ті самі секрети, що й публікація у Facebook: FB_PAGE_ID і FB_PAGE_TOKEN.
+# Новини, які сайт сам опублікував у Facebook, назад не імпортуються.
+# Запустити вручну: Actions → «Новини з Facebook» → Run workflow.
+name: Новини з Facebook
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "Скільки сторінок по 25 дописів переглянути (для першого імпорту — більше)"
+        default: "4"
+      backfill:
+        description: "Переглянути й старіші дописи (пропущені раніше), так/ні"
+        default: "ні"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Встановити інструменти
+        run: pip install --quiet pillow tzdata
+
+      - name: Забрати нові дописи
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_MAX_PAGES: ${{ github.event.inputs.pages || '4' }}
+          FB_BACKFILL: ${{ github.event.inputs.backfill == 'так' && '1' || '' }}
+        run: python .github/scripts/facebook_import.py
+
+      - name: Сторінки новин і RSS
+        run: python .github/scripts/build_news.py .
+
+      - name: Зберегти й опублікувати
+        run: |
+          git config user.name "Автооновлення сайту"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A content/news.json n feed.xml sitemap.xml robots.txt .github/facebook-import.md
+          [ -d uploads/fb ] && git add -A uploads/fb
+          if git diff --cached --quiet -- content/news.json; then
+            echo "Нових дописів немає."
+          else
+            git commit -q -m "Новини з Facebook"
+            for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
+          fi

@@ -266,7 +266,7 @@
   }
 
   function newsCard(n) {
-    const internal = String(n.body || "").trim();
+    const internal = String(n.body || "").trim() || n.source === "facebook";
     const href = internal ? "#news/" + n._slug : n.link;
     const ext = !internal && n.link;
     return `<article class="ncard cat-${CAT_CLASS[n.category] || "news"}">
@@ -427,7 +427,7 @@
       box.innerHTML = Object.keys(groups).sort().reverse().map((y) => `
         <h3 class="arch-year">${esc(y)} <span>${groups[y].length}</span></h3>
         <ul class="arch-list">${groups[y].map((n) => {
-          const internal = String(n.body || "").trim();
+          const internal = String(n.body || "").trim() || n.source === "facebook";
           const href = internal ? "#news/" + n._slug : (n.link || "#archive");
           return `<li><a href="${esc(href)}"${!internal && n.link ? ' target="_blank" rel="noopener"' : ""}>
             <time>${fmtDate(n.date)}</time><span class="t">${esc(n.title)}</span>
@@ -700,9 +700,16 @@
       <h1>${esc(n.title)}</h1>
       ${n.image ? `<img class="cover" src="${esc(assetUrl(n.image))}" alt="">` : ""}
       <div class="prose">${rich(n.body) || `<p>${esc(n.summary)}</p>`}</div>
-      ${n.link ? `<p style="margin-top:20px"><a href="${esc(n.link)}" target="_blank" rel="noopener">Джерело / детальніше →</a></p>` : ""}
+      ${n.source === "facebook" && n.link ? `<p style="margin-top:20px"><a class="btn btn-line" href="${esc(n.link)}" target="_blank" rel="noopener">${fbLabel(n)} →</a></p>`
+        : n.link ? `<p style="margin-top:20px"><a href="${esc(n.link)}" target="_blank" rel="noopener">Джерело / детальніше →</a></p>` : ""}
       ${shareLinks(n)}
     </div></div></section>`;
+  }
+
+  /* Новина, імпортована з Facebook: кнопка на допис (галереї й відео лишаються там) */
+  function fbLabel(n) {
+    const m = parseInt(n.media, 10) || 0;
+    return n.video ? "Дивитися відео у Facebook" : m > 1 ? `Усі фото (${m}) у Facebook` : "Допис у Facebook";
   }
 
   function shareLinks(n) {
