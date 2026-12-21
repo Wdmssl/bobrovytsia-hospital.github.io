@@ -50,8 +50,10 @@ def fb_get(path, **params):
 # Перевірка ключа (нічого не публікує). Результат — у .github/facebook-status.md
 lines = ["# Стан підключення до Facebook", ""]
 try:
-    me = fb_get(PAGE_ID, fields="name")
+    me = fb_get(PAGE_ID, fields="name,link,username")
     lines.append(f"- ✅ Сторінка: **{me.get('name')}** (id {me.get('id')})")
+    if me.get("link") or me.get("username"):
+        lines.append(f"- Адреса сторінки: {me.get('link') or ''} {('(@' + me['username'] + ')') if me.get('username') else ''}".rstrip())
 except urllib.error.HTTPError as e:
     lines.append(f"- ❌ Ключ не працює: {e.code} {e.read().decode(errors='replace')[:300]}")
     with open(STATUS, "w", encoding="utf-8") as f:
