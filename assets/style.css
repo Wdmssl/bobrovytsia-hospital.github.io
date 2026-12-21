@@ -464,3 +464,25 @@ a.hs-cap:hover{text-decoration:none;background:#0d2426}
 .nf p{color:var(--muted)}
 .nf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0}
 .nf-help{font-size:.92rem}
+
+/* ціни на платні послуги */
+.pr-tools{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center;margin:20px 0 14px}
+.pr-phone{font-size:.95rem;color:var(--muted)}.pr-phone a{font-weight:700;white-space:nowrap}
+.pr-chips{margin-bottom:30px}
+.pr-group{margin-bottom:34px;scroll-margin-top:96px}
+.pr-group h3{font-size:1.25rem;margin-bottom:12px}
+.pr-box{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.pr-table{width:100%;border-collapse:collapse}
+.pr-table td{padding:11px 16px;border-top:1px solid var(--line);vertical-align:top;line-height:1.45}
+.pr-table tr:first-child td{border-top:0}
+.pr-table tr:nth-child(even) td{background:var(--bg-alt)}
+.pr-table small{display:block;color:var(--muted);font-size:.84rem;margin-top:3px}
+.pr-price{text-align:right;white-space:nowrap;width:1%;padding-left:20px!important}
+.pr-price b{color:var(--brand-dark);font-size:1.02rem}
+.pr-price small{white-space:normal;min-width:96px;max-width:150px;margin-left:auto}
+.pr-chips[hidden],.pr-group[hidden],.pr-table tr[hidden],#priceEmpty[hidden]{display:none!important}
+.pr-note{font-size:.93rem;margin-top:10px}
+.pr-src{font-size:.85rem;color:var(--muted);margin-top:6px}
+@media (max-width:640px){.pr-table td{padding:10px 12px}.pr-price{padding-left:10px!important}
+  .pr-chips{flex-wrap:nowrap;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:0 20px 6px;scrollbar-width:none}
+  .pr-chips .chip{flex:none}}

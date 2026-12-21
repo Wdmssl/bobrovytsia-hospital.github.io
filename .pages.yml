@@ -360,6 +360,42 @@ content:
           - { name: career_start, label: "Рік початку лікарської практики (стаж рахується сам)", type: number }
 
   # ---------------------------------------------------------------- ПОСЛУГИ
+  # ---------------------------------------------------------------- ЦІНИ
+  - name: prices
+    label: "💳 Ціни на платні послуги"
+    type: file
+    path: content/prices.json
+    fields:
+      - { name: title, label: Заголовок сторінки, type: string }
+      - { name: intro, label: Вступ, type: text }
+      - { name: notice, label: "Примітка (про безоплатні послуги за направленням)", type: text }
+      - name: groups
+        label: Розділи прайсу
+        description: "Кожен розділ — окрема таблиця. Ціна — лише число в гривнях, без «грн»."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - { name: title, label: Назва розділу, type: string }
+          - { name: source, label: "Джерело (наказ, дата)", type: string }
+          - { name: file, label: "Файл наказу (PDF)", type: file }
+          - { name: note, label: "Примітка під таблицею", type: text }
+          - name: items
+            label: Послуги
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{name} — {price} грн'
+            fields:
+              - { name: name, label: Назва послуги, type: string }
+              - { name: note, label: "Уточнення (дрібним шрифтом)", type: string }
+              - { name: price, label: "Ціна, грн", type: string }
+              - { name: price2, label: "Друга ціна, грн (необов'язково)", type: string }
+              - { name: price2_label, label: "Підпис до другої ціни (напр. «при вазі понад 90 кг»)", type: string }
+
   - name: services
     label: "💉 Послуги: КТ, поліклініка, платні послуги"
     type: file

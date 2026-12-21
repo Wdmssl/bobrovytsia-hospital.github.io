@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  const FILES = ["settings", "about", "news", "departments", "doctors", "services", "vacancies", "documents", "pages", "holidays"];
+  const FILES = ["settings", "about", "news", "departments", "doctors", "services", "vacancies", "documents", "pages", "holidays", "prices"];
   const D = {};
   const app = document.getElementById("app");
   const MONTHS = ["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
@@ -606,6 +606,7 @@
           ${V.ct_phone ? `<span class="hours">Плановий запис:</span><a class="phone-big" href="${tel(V.ct_phone)}">${esc(V.ct_phone)}</a>` : ""}
           <span class="hours">${esc(V.ct_hours)}</span>
           ${V.ct_note ? `<p style="margin-top:16px;font-size:.92rem">${esc(V.ct_note)}</p>` : ""}
+          ${arr((D.prices || {}).groups).some((g) => /КТ/.test(g.title)) ? `<a href="#prices" data-jump-to="КТ" style="font-weight:700;font-size:.92rem">Ціни на КТ →</a>` : ""}
           ${docLinks("ct") ? `<div class="ct-docs">${docLinks("ct")}</div>` : ""}
         </div>
         <div class="panel" id="polyclinic">
@@ -618,12 +619,73 @@
           ${V.poly_details ? `<a class="btn btn-line" href="#polyclinic-order" style="margin-top:6px">Порядок прийому ↑</a>` : ""}
           <h3 id="paid" style="font-size:1.2rem;margin:26px 0 8px">Платні послуги</h3>
           <p style="color:var(--muted);font-size:.93rem;margin-bottom:12px">${esc(V.paid_text)}</p>
+          ${arr((D.prices || {}).groups).length ? `<a class="btn btn-line" href="#prices" style="margin-bottom:14px">Ціни на платні послуги →</a>` : ""}
           ${docLinks("polyclinic")}
           <a href="#documents/polyclinic" style="font-weight:700;font-size:.9rem">Усі документи поліклініки →</a>
         </div>
       </div>
       ${polyDoctors(V)}
       </div></section>`;
+  }
+
+  /* ---------- ціни на платні послуги ---------- */
+  const priceFmt = (v) => String(v || "").replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+  const qNorm = (s) => String(s || "").toLowerCase().replace(/[’'ʼ`]/g, "").replace(/ё/g, "е").replace(/\s+/g, " ");
+  function prices() {
+    const P = D.prices || {};
+    const groups = arr(P.groups).filter((g) => g.title && arr(g.items).length);
+    const ph = arr(D.settings.phones).find((p) => /поліклінік/i.test(p.label || ""));
+    return `<section id="prices"><div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Пацієнтам</span><h2>${esc(P.title || "Ціни на платні послуги")}</h2></div>
+      ${P.intro ? `<p>${esc(P.intro)}</p>` : ""}</div>
+      ${P.notice ? `<div class="notice">ℹ️ ${esc(P.notice)}</div>` : ""}
+      <div class="pr-tools">
+        <input id="priceSearch" class="arch-search" type="search" placeholder="Пошук: напр. «УЗД нирок», «рентген»" aria-label="Пошук послуги">
+        ${ph ? `<span class="pr-phone">Реєстратура поліклініки: <a href="${tel(ph.number)}">${esc(ph.number)}</a></span>` : ""}
+      </div>
+      <div class="news-tools pr-chips">${groups.map((g, i) => `<button type="button" class="chip" data-jump="pr-${i}">${esc(g.title)}</button>`).join("")}</div>
+      ${groups.map((g, i) => `<div class="pr-group" id="pr-${i}">
+        <h3>${esc(g.title)}</h3>
+        <div class="pr-box"><table class="pr-table"><tbody>
+          ${arr(g.items).filter((x) => x.name).map((x) => `<tr data-q="${esc(qNorm(g.title + " " + x.name + " " + (x.note || "")))}">
+            <td>${esc(x.name)}${x.note ? `<small>${esc(x.note)}</small>` : ""}</td>
+            <td class="pr-price">${x.price ? `<b>${priceFmt(x.price)}&nbsp;грн</b>` : ""}${x.price2 ? `<small>${esc(x.price2_label || "")}: ${priceFmt(x.price2)}&nbsp;грн</small>` : ""}</td>
+          </tr>`).join("")}
+        </tbody></table></div>
+        ${g.note ? `<p class="pr-note">${esc(g.note)}</p>` : ""}
+        ${g.source ? `<p class="pr-src">Джерело: ${g.file ? `<a href="${esc(assetUrl(g.file))}" target="_blank" rel="noopener">${esc(g.source)}</a>` : esc(g.source)}</p>` : ""}
+      </div>`).join("")}
+      <div class="empty" id="priceEmpty" hidden>Нічого не знайдено. Спробуйте інше слово або зателефонуйте в реєстратуру.</div>
+    </div></section>`;
+  }
+  function wirePrices() {
+    const input = document.getElementById("priceSearch");
+    if (!input) return;
+    const draw = () => {
+      const words = qNorm(input.value.trim()).split(" ").filter(Boolean);
+      let any = false;
+      document.querySelectorAll(".pr-group").forEach((g) => {
+        let vis = 0;
+        g.querySelectorAll("tr[data-q]").forEach((tr) => {
+          const ok = words.every((w) => tr.dataset.q.includes(w));
+          tr.hidden = !ok; if (ok) vis++;
+        });
+        g.hidden = !vis; if (vis) any = true;
+      });
+      document.querySelector(".pr-chips").hidden = words.length > 0;
+      document.getElementById("priceEmpty").hidden = any;
+    };
+    let t; input.addEventListener("input", () => { clearTimeout(t); t = setTimeout(draw, 120); });
+    document.querySelectorAll(".pr-chips [data-jump]").forEach((b) => b.addEventListener("click", () => {
+      const el = document.getElementById(b.dataset.jump);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }));
+    const want = sessionStorage.getItem("prJump");
+    if (want) {
+      try { sessionStorage.removeItem("prJump"); } catch (e) {}
+      const b = [...document.querySelectorAll(".pr-chips [data-jump]")].find((x) => x.textContent.includes(want));
+      if (b) setTimeout(() => b.click(), 60);
+    }
   }
 
   /* Розбиває текст на картки за заголовками (h2/h3) */
@@ -743,6 +805,7 @@
     vacancies: ["Вакансії", vacancies],
     documents: ["Документи та звітність", documents],
     archive: ["Архів новин", archive],
+    prices: ["Ціни на платні послуги", prices],
     contacts: ["Контакти", contacts],
   };
   const SUB_ANCHORS = { "poly-doctors": "services", rehab: "departments", equipment: "departments", ct: "services", paid: "services", polyclinic: "services", "polyclinic-order": "services", history: "management" };
@@ -774,7 +837,7 @@
     if (key !== currentKey) {
       app.innerHTML = html;
       currentKey = key;
-      wireNews(); wireForm(); wireArchive(); wireHero();
+      wireNews(); wireForm(); wireArchive(); wireHero(); wirePrices();
     }
     document.querySelectorAll("#menuList a").forEach((a) => {
       const t = a.getAttribute("href").slice(1);
@@ -830,6 +893,8 @@
     }, true);
     // гортання фото в картці: стрілки, крапки, свайп
     document.addEventListener("click", (e) => {
+      const j = e.target.closest && e.target.closest("[data-jump-to]");
+      if (j) { try { sessionStorage.setItem("prJump", j.dataset.jumpTo); } catch (er) {} }
       const b = e.target.closest && e.target.closest(".eq-nav, .eq-dot");
       if (!b) return;
       const ph = b.closest(".eq-ph");
