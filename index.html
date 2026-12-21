@@ -26,13 +26,25 @@
 -->
 </head>
 <body>
+<a class="skip" href="#app" onclick="var m=document.getElementById('app');m.focus();m.scrollIntoView();return false">Перейти до основного вмісту</a>
 
 <div class="topbar">
   <div class="wrap">
     <div class="items" id="topItems"></div>
-    <div style="display:flex;gap:8px">
-      <button class="a11y-btn" id="btnBig" aria-pressed="false">A+ Великий шрифт</button>
-      <button class="a11y-btn" id="btnContrast" aria-pressed="false">◐ Контраст</button>
+    <div class="a11y-wrap">
+      <button class="a11y-btn" id="a11yBtn" aria-expanded="false" aria-controls="a11yPanel">👁 Людям з порушенням зору</button>
+      <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="Налаштування доступності" hidden>
+        <h2>Налаштування доступності</h2>
+        <div class="a11y-group"><span id="a11yFsL">Розмір шрифту</span>
+          <div class="a11y-opts" role="group" aria-labelledby="a11yFsL"><button data-k="fs" data-v="0">A</button><button data-k="fs" data-v="1">A+</button><button data-k="fs" data-v="2">A++</button></div></div>
+        <div class="a11y-group"><span id="a11yLhL">Інтервал між рядками</span>
+          <div class="a11y-opts" role="group" aria-labelledby="a11yLhL"><button data-k="lh" data-v="0">Звичайний</button><button data-k="lh" data-v="1">Збільшений</button></div></div>
+        <div class="a11y-group"><span id="a11yCtL">Кольори</span>
+          <div class="a11y-opts" role="group" aria-labelledby="a11yCtL"><button data-k="ct" data-v="0">Звичайні</button><button data-k="ct" data-v="1">Контрастні</button><button data-k="ct" data-v="2">Чорно-білі</button></div></div>
+        <div class="a11y-group"><span id="a11yImL">Зображення</span>
+          <div class="a11y-opts" role="group" aria-labelledby="a11yImL"><button data-k="img" data-v="0">Показувати</button><button data-k="img" data-v="1">Приховати</button></div></div>
+        <div class="a11y-foot"><button type="button" id="a11yReset">Скинути налаштування</button><a href="#page/dostupnist-saitu">Про доступність сайту</a></div>
+      </div>
     </div>
   </div>
 </div>
@@ -52,7 +64,7 @@
   </div>
 </header>
 
-<main id="app">
+<main id="app" tabindex="-1">
   <p style="text-align:center;padding:120px 20px;color:#5b6b70">Завантаження…</p>
 </main>
 

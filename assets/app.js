@@ -151,7 +151,7 @@
         <img ${i > 1 ? imgSrc(x.image, "(max-width: 1180px) 100vw, 640px").replace(/(^|\s)(src|srcset|sizes)=/g, "$1data-$2=") : imgSrc(x.image, "(max-width: 1180px) 100vw, 640px")} alt="${esc(x.caption || "")}"${i ? ' loading="lazy"' : ""}>
         ${x.caption ? (x.link ? `<a class="hs-cap" href="${esc(x.link)}"${i ? ' tabindex="-1"' : ""}>${esc(x.caption)} <span aria-hidden="true">→</span></a>` : `<span class="hs-cap">${esc(x.caption)}</span>`) : ""}
       </div>`).join("")}
-      <div class="hs-dots">${slides.map((_, i) => `<button type="button" class="hs-dot${i ? "" : " on"}" data-i="${i}" aria-label="Фото ${i + 1}"></button>`).join("")}</div>
+      <div class="hs-dots">${slides.map((_, i) => `<button type="button" class="hs-dot${i ? "" : " on"}" data-i="${i}" aria-label="Фото ${i + 1}"></button>`).join("")}<button type="button" class="hs-pause" aria-label="Зупинити показ фото"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="#fff"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="#fff"/></svg></button></div>
     </figure>`;
   }
   let heroTimer = null;
@@ -182,7 +182,19 @@
       if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
     }, { passive: true });
     const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!still) heroTimer = setInterval(() => { if (!paused && !document.hidden) go(cur + 1); }, 5500);
+    // кнопка «Пауза»: показ фото зупиняє сам відвідувач (і показ не стартує, якщо в системі вимкнено анімації)
+    let stopped = still;
+    const pb = box.querySelector(".hs-pause");
+    const drawPause = () => {
+      if (!pb) return;
+      pb.setAttribute("aria-label", stopped ? "Продовжити показ фото" : "Зупинити показ фото");
+      pb.innerHTML = stopped
+        ? '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="#fff"/></svg>'
+        : '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="#fff"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="#fff"/></svg>';
+    };
+    if (pb) pb.addEventListener("click", () => { stopped = !stopped; drawPause(); });
+    drawPause();
+    heroTimer = setInterval(() => { if (!stopped && !paused && !document.hidden) go(cur + 1); }, 5500);
   }
 
   function aboutShort() {
@@ -664,6 +676,7 @@
       arr((D.prices || {}).groups).length ? ["#prices", "💳", "Ціни на платні послуги"] : null,
       pg("pidhotovka") ? ["#page/pidhotovka", "📋", pg("pidhotovka").title] : null,
       pg("pytannia") ? ["#page/pytannia", "❓", pg("pytannia").title] : null,
+      pg("dostupnist") ? ["#page/dostupnist", "♿", "Доступність для людей з інвалідністю"] : null,
     ].filter(Boolean);
     return links.length ? `<nav class="pt-links" aria-label="Пацієнтам">${links.map(([h, ic, t]) =>
       `<a class="pt-link" href="${h}"><span class="ic" aria-hidden="true">${ic}</span><b>${esc(t)}</b><span aria-hidden="true">→</span></a>`).join("")}</nav>` : "";
@@ -910,6 +923,15 @@
     if (key !== currentKey) {
       app.innerHTML = html;
       currentKey = key;
+      // кожна сторінка має головний заголовок h1 (для програм читання з екрана)
+      if (!app.querySelector("h1")) {
+        const h2 = app.querySelector(".sec-head h2") || app.querySelector("h2");
+        if (h2) {
+          const h1 = document.createElement("h1");
+          [...h2.attributes].forEach((a) => h1.setAttribute(a.name, a.value));
+          h1.classList.add("as-h2"); h1.innerHTML = h2.innerHTML; h2.replaceWith(h1);
+        }
+      }
       wireNews(); wireForm(); wireArchive(); wireHero(); wirePrices();
     }
     document.querySelectorAll("#menuList a").forEach((a) => {
@@ -943,20 +965,44 @@
     document.head.appendChild(s);
   }
 
+  /* ---------- панель доступності: шрифт, інтервал, кольори, зображення ---------- */
+  function wireA11y() {
+    const btn = document.getElementById("a11yBtn"), panel = document.getElementById("a11yPanel");
+    if (!btn || !panel) return;
+    const def = { fs: 0, lh: 0, ct: 0, img: 0 };
+    let st = Object.assign({}, def);
+    try {
+      Object.assign(st, JSON.parse(localStorage.getItem("a11y") || "{}"));
+      if (localStorage.getItem("a11y-big") === "1" && !localStorage.getItem("a11y")) st.fs = 1;          // старі налаштування
+      if (localStorage.getItem("a11y-contrast") === "1" && !localStorage.getItem("a11y")) st.ct = 1;
+    } catch (e) {}
+    const apply = () => {
+      const h = document.documentElement, b = document.body;
+      h.classList.toggle("fs1", st.fs == 1); h.classList.toggle("fs2", st.fs == 2);
+      b.classList.toggle("lh", st.lh == 1); b.classList.toggle("contrast", st.ct == 1);
+      b.classList.toggle("gray", st.ct == 2); b.classList.toggle("noimg", st.img == 1);
+      panel.querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", String(st[x.dataset.k]) === x.dataset.v));
+      try { localStorage.setItem("a11y", JSON.stringify(st)); } catch (e) {}
+    };
+    apply();
+    const open = (o) => { panel.hidden = !o; btn.setAttribute("aria-expanded", o); if (o) (panel.querySelector('[aria-pressed="true"]') || panel.querySelector("button")).focus(); };
+    btn.addEventListener("click", () => open(panel.hidden));
+    panel.addEventListener("click", (e) => {
+      const x = e.target.closest("[data-k]");
+      if (x) { st[x.dataset.k] = +x.dataset.v; apply(); }
+      if (e.target.id === "a11yReset") { st = Object.assign({}, def); apply(); }
+      if (e.target.closest("a")) open(false);
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { open(false); btn.focus(); } });
+    document.addEventListener("click", (e) => { if (!panel.hidden && !panel.contains(e.target) && e.target !== btn) open(false); });
+  }
+
   /* ---------- інтерфейс ---------- */
   function ui() {
     const burger = document.getElementById("burger"), menu = document.getElementById("menu");
     burger.addEventListener("click", () => { const o = menu.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
     menu.addEventListener("click", (e) => { if (e.target.tagName === "A") menu.classList.remove("open"); });
-    const toggle = (id, cls, key) => {
-      const b = document.getElementById(id);
-      let on = false; try { on = localStorage.getItem(key) === "1"; } catch (e) {}
-      const apply = () => { document.body.classList.toggle(cls, on); b.setAttribute("aria-pressed", on); };
-      apply();
-      b.addEventListener("click", () => { on = !on; apply(); try { localStorage.setItem(key, on ? "1" : "0"); } catch (e) {} });
-    };
-    toggle("btnBig", "big", "a11y-big");
-    toggle("btnContrast", "contrast", "a11y-contrast");
+    wireA11y();
     // галерея обладнання: майже квадратне фото — на всю картку
     document.addEventListener("load", (e) => {
       const img = e.target, box = img.parentNode;
