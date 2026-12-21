@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  const FILES = ["settings", "about", "news", "departments", "doctors", "services", "vacancies", "documents", "pages", "holidays", "prices"];
+  const FILES = ["settings", "about", "news", "departments", "doctors", "services", "vacancies", "documents", "pages", "holidays", "prices", "media"];
   const D = {};
   const app = document.getElementById("app");
   const MONTHS = ["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
@@ -77,9 +77,10 @@
 
   /* ---------- завантаження даних ---------- */
   async function load() {
-    const res = await Promise.all(FILES.map((f) =>
-      fetch(`content/${f}.json?v=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
-    ));
+    /* no-cache: браузер щоразу перевіряє, чи змінився файл, але не завантажує його заново, якщо ні.
+       Новини — спершу легкий список (news-index.json); повні тексти — лише при відкритті новини. */
+    const get = (name) => fetch(`content/${name}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const res = await Promise.all(FILES.map((f) => (f === "news" ? get("news-index").then((x) => x || get("news")) : get(f))));
     FILES.forEach((f, i) => (D[f] = res[i] || {}));
     if (!res[0]) {
       app.innerHTML = '<div class="load-err">Не вдалося завантажити вміст сайту. Оновіть сторінку трохи пізніше.</div>';
@@ -127,7 +128,7 @@
     const slides = listOf(S.hero_slides).filter((x) => x.image);
     const img = slides.length > 1 ? heroSlider(slides) : slides.length || S.hero_image
       ? (() => { const x = slides[0] || { image: S.hero_image, caption: S.hero_image_caption };
-          return `<figure class="hero-photo"><img src="${esc(assetUrl(x.image))}" alt="${esc(x.caption || "")}">
+          return `<figure class="hero-photo"><img ${imgSrc(x.image, "(max-width: 1180px) 100vw, 640px")} alt="${esc(x.caption || "")}">
           ${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ""}</figure>`; })() : "";
     return `<section class="hero${img ? " hero-has-img" : ""}"><div class="wrap"><div>
       <span class="eyebrow">${esc(S.hero_eyebrow)}</span>
@@ -143,7 +144,7 @@
   function heroSlider(slides) {
     return `<figure class="hero-photo hero-slider" aria-roledescription="слайдшоу">
       ${slides.map((x, i) => `<div class="hs-slide${i ? "" : " on"}"${i ? ' aria-hidden="true"' : ""}>
-        <img src="${esc(assetUrl(x.image))}" alt="${esc(x.caption || "")}"${i ? ' loading="lazy"' : ""}>
+        <img ${i > 1 ? imgSrc(x.image, "(max-width: 1180px) 100vw, 640px").replace(/(^|\s)(src|srcset|sizes)=/g, "$1data-$2=") : imgSrc(x.image, "(max-width: 1180px) 100vw, 640px")} alt="${esc(x.caption || "")}"${i ? ' loading="lazy"' : ""}>
         ${x.caption ? (x.link ? `<a class="hs-cap" href="${esc(x.link)}"${i ? ' tabindex="-1"' : ""}>${esc(x.caption)} <span aria-hidden="true">→</span></a>` : `<span class="hs-cap">${esc(x.caption)}</span>`) : ""}
       </div>`).join("")}
       <div class="hs-dots">${slides.map((_, i) => `<button type="button" class="hs-dot${i ? "" : " on"}" data-i="${i}" aria-label="Фото ${i + 1}"></button>`).join("")}</div>
@@ -158,6 +159,7 @@
     let cur = 0, paused = false;
     const go = (i) => {
       cur = (i + slides.length) % slides.length;
+      eqWake(slides[cur]); eqWake(slides[(cur + 1) % slides.length]);   // наступне фото — заздалегідь
       slides.forEach((s, k) => {
         s.classList.toggle("on", k === cur); s.setAttribute("aria-hidden", k === cur ? "false" : "true");
         const a = s.querySelector("a"); if (a) a.tabIndex = k === cur ? 0 : -1;
@@ -192,7 +194,7 @@
         `<a class="hl" href="${esc(h.link || "#")}"><b>${esc(h.title)}</b><span>${esc(h.text)}</span></a>`).join("")}
       </div></div>
       ${A.video ? `<div class="wrap"><figure class="about-video">
-        <video controls preload="none" playsinline${A.video_poster ? ` poster="${esc(assetUrl(A.video_poster))}"` : ""}>
+        <video controls preload="none" playsinline${A.video_poster ? ` poster="${esc(smallUrl(A.video_poster, 800))}"` : ""}>
           <source src="${esc(assetUrl(A.video))}" type="video/mp4">
           <a href="${esc(assetUrl(A.video))}">Завантажити відео</a></video>
         ${A.video_title ? `<figcaption>${esc(A.video_title)}</figcaption>` : ""}</figure></div>` : ""}
@@ -214,7 +216,7 @@
         <div class="mgmt">${arr(A.leadership).map((p) => {
           const reg = regalia(p);
           return `<div class="${reg ? "mg-full" : ""}">
-          ${p.photo ? `<img class="ph" src="${esc(assetUrl(p.photo))}" alt="${esc(p.name)}" loading="lazy">` : `<span class="ph ph-initials" aria-hidden="true">${esc(initials(p.name))}</span>`}
+          ${p.photo ? `<img class="ph" ${imgSrc(p.photo, "80px")} alt="${esc(p.name)}" loading="lazy">` : `<span class="ph ph-initials" aria-hidden="true">${esc(initials(p.name))}</span>`}
           <span class="mg-txt"><b>${esc(p.name)}</b><small class="mg-pos">${esc(p.position)}</small>
           ${reg}</span></div>`;
         }).join("")}
@@ -243,7 +245,7 @@
         <p>${esc(P.intro || "")} <a href="#polyclinic-order">Як записатися на прийом →</a>
           ${arr(D.services && D.services.poly_doctors).length ? `<br><a href="#poly-doctors">Кабінети прийому в поліклініці →</a>` : ""}</p></div>
       ${L.length ? `<div class="dr-grid">${L.map((p) => `<article class="dr">
-        <div class="dr-ph">${p.photo ? `<img src="${esc(assetUrl(p.photo))}" alt="${esc(p.name)}" loading="lazy">` : `<span class="dr-ini" aria-hidden="true">${esc(initials(p.name))}</span>`}</div>
+        <div class="dr-ph">${p.photo ? `<img ${imgSrc(p.photo, "(max-width: 560px) 50vw, (max-width: 1000px) 33vw, 290px")} alt="${esc(p.name)}" loading="lazy">` : `<span class="dr-ini" aria-hidden="true">${esc(initials(p.name))}</span>`}</div>
         <div class="dr-body">${p.role ? `<span class="dr-role">${esc(p.role)}</span>` : ""}<h3>${esc(p.name)}</h3>${p.position ? `<p class="dr-pos">${esc(p.position)}</p>` : ""}
           ${p.department ? `<span class="tag dr-dep">${esc(p.department)}</span>` : ""}
           ${cabinetOf(p.name) ? `<a class="dr-cab" href="#poly-doctors">🚪 Поліклініка: ${esc(cabinetOf(p.name))}</a>` : ""}${regalia(p)}</div>
@@ -266,11 +268,11 @@
   }
 
   function newsCard(n) {
-    const internal = String(n.body || "").trim() || n.source === "facebook";
+    const internal = String(n.body || "").trim() || n.has_body || n.source === "facebook";
     const href = internal ? "#news/" + n._slug : n.link;
     const ext = !internal && n.link;
     return `<article class="ncard cat-${CAT_CLASS[n.category] || "news"}">
-      ${n.image ? `<img class="thumb" src="${esc(assetUrl(n.image))}" alt="" loading="lazy">` : '<div class="band"></div>'}
+      ${n.image ? `<img class="thumb" ${imgSrc(n.image, "(max-width: 700px) 100vw, 380px")} alt="" loading="lazy">` : '<div class="band"></div>'}
       <div class="body">
         <time>${fmtDate(n.date)}${n.category ? " · " + esc(n.category) : ""}</time>
         <h3>${esc(n.title)}</h3>
@@ -427,7 +429,7 @@
       box.innerHTML = Object.keys(groups).sort().reverse().map((y) => `
         <h3 class="arch-year">${esc(y)} <span>${groups[y].length}</span></h3>
         <ul class="arch-list">${groups[y].map((n) => {
-          const internal = String(n.body || "").trim() || n.source === "facebook";
+          const internal = String(n.body || "").trim() || n.has_body || n.source === "facebook";
           const href = internal ? "#news/" + n._slug : (n.link || "#archive");
           return `<li><a href="${esc(href)}"${!internal && n.link ? ' target="_blank" rel="noopener"' : ""}>
             <time>${fmtDate(n.date)}</time><span class="t">${esc(n.title)}</span>
@@ -530,9 +532,11 @@
   function carousel(list, title, cls) {
     const pics = arr(list).filter(Boolean), alt = esc(title || "");
     if (!pics.length) return "";
+    /* завантажуємо лише перше фото; наступні — коли до них гортають (eqWake) */
+    const later = (a) => a.replace(/(^|\s)(src|srcset|sizes)=/g, "$1data-$2=");
     return `<div class="eq-ph${cls ? " " + cls : ""}">${pics.map((src, i) => `<div class="eq-slide${i ? "" : " on"}">
-        <div class="eq-bg" style="background-image:url('${esc(assetUrl(src))}')"></div>
-        <img src="${esc(assetUrl(src))}" alt="${alt}${pics.length > 1 ? ` — фото ${i + 1}` : ""}" loading="lazy"></div>`).join("")}
+        <div class="eq-bg" ${i ? `data-bg="${esc(smallUrl(src, 480))}"` : `style="background-image:url('${esc(smallUrl(src, 480))}')"`}></div>
+        <img ${i ? later(imgSrc(src, "(max-width: 700px) 100vw, 400px")) : imgSrc(src, "(max-width: 700px) 100vw, 400px")} alt="${alt}${pics.length > 1 ? ` — фото ${i + 1}` : ""}" loading="lazy"></div>`).join("")}
       ${pics.length > 1 ? `<button type="button" class="eq-nav prev" aria-label="Попереднє фото">‹</button>
       <button type="button" class="eq-nav next" aria-label="Наступне фото">›</button>
       <div class="eq-dots">${pics.map((_, i) => `<button type="button" class="eq-dot${i ? "" : " on"}" data-i="${i}" aria-label="Фото ${i + 1}"></button>`).join("")}</div>` : ""}
@@ -575,8 +579,16 @@
     const slides = ph.querySelectorAll(".eq-slide"), dots = ph.querySelectorAll(".eq-dot");
     const cur = [].findIndex.call(slides, (s) => s.classList.contains("on"));
     const i = typeof to === "number" ? to : (cur + (to === "next" ? 1 : -1) + slides.length) % slides.length;
+    [i, (i + 1) % slides.length, (i - 1 + slides.length) % slides.length].forEach((k) => eqWake(slides[k]));
     slides.forEach((s, k) => s.classList.toggle("on", k === i));
     dots.forEach((d, k) => d.classList.toggle("on", k === i));
+  }
+  function eqWake(s) {
+    if (!s) return;
+    s.querySelectorAll("[data-bg]").forEach((b) => { b.style.backgroundImage = `url('${b.dataset.bg}')`; b.removeAttribute("data-bg"); });
+    s.querySelectorAll("img[data-src]").forEach((im) => {
+      ["sizes", "srcset", "src"].forEach((a) => { if (im.dataset[a]) { im.setAttribute(a, im.dataset[a]); im.removeAttribute("data-" + a); } });
+    });
   }
 
   /* Документи, позначені для показу в певному блоці («polyclinic», «ct») */
@@ -599,7 +611,7 @@
         <div class="po-grid">${splitSections(rich(V.poly_details))}</div></div>` : ""}
       <div class="svc-grid">
         <div class="panel feature" id="ct">
-          ${V.ct_image ? `<img class="ct-photo" src="${esc(assetUrl(V.ct_image))}" alt="Комп'ютерний томограф" loading="lazy">` : ""}
+          ${V.ct_image ? `<img class="ct-photo" ${imgSrc(V.ct_image, "(max-width: 700px) 100vw, 600px")} alt="Комп'ютерний томограф" loading="lazy">` : ""}
           <h3>${esc(V.ct_title)}</h3>
           <div class="prose" style="font-size:1rem">${rich(V.ct_text)}</div>
           ${arr(V.ct_steps).length ? `<div class="steps">${arr(V.ct_steps).map((s, i) => `<div class="step"><b>${i + 1}</b>${esc(s)}</div>`).join("")}</div>` : ""}
@@ -760,7 +772,7 @@
       <a class="back" href="#news">← Свіжі новини</a> <a class="back" href="#archive" style="margin-left:14px">Архів новин</a>
       <div class="meta">${fmtDate(n.date)}${n.category ? " · " + esc(n.category) : ""}</div>
       <h1>${esc(n.title)}</h1>
-      ${n.image ? `<img class="cover" src="${esc(assetUrl(n.image))}" alt="">` : ""}
+      ${n.image ? `<img class="cover" ${imgSrc(n.image, "(max-width: 800px) 100vw, 780px")} alt="">` : ""}
       <div class="prose">${rich(n.body) || `<p>${esc(n.summary)}</p>`}</div>
       ${n.source === "facebook" && n.link ? `<p style="margin-top:20px"><a class="btn btn-line" href="${esc(n.link)}" target="_blank" rel="noopener">${fbLabel(n)} →</a></p>`
         : n.link ? `<p style="margin-top:20px"><a href="${esc(n.link)}" target="_blank" rel="noopener">Джерело / детальніше →</a></p>` : ""}
@@ -787,7 +799,7 @@
   function customPage(p) {
     return `<section><div class="wrap"><div class="article">
       <h1>${esc(p.title)}</h1>
-      ${p.image ? `<img class="cover" src="${esc(assetUrl(p.image))}" alt="">` : ""}
+      ${p.image ? `<img class="cover" ${imgSrc(p.image, "(max-width: 800px) 100vw, 780px")} alt="">` : ""}
       <div class="prose">${rich(p.body)}</div>
     </div></div></section>`;
   }
@@ -795,6 +807,34 @@
   const crumbs = (title) => `<div class="crumbs"><div class="wrap"><a href="#">Головна</a> <span>/</span> <b>${esc(title)}</b></div></div>`;
   const notFound = () => crumbs("Сторінку не знайдено") +
     `<section><div class="wrap"><div class="empty">Такої сторінки немає. <a href="#">Повернутися на головну</a></div></div></section>`;
+
+  /* Повні тексти новин (news.json) — лише коли відкривають новину */
+  let fullNewsLoading = false;
+  function loadFullNews() {
+    if (fullNewsLoading) return;
+    fullNewsLoading = true;
+    fetch("content/news.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((x) => {
+      if (x) { D.news = x; _sorted = null; }
+      else D.news.index = false;            // не вдалося — показуємо те, що є
+      currentKey = null; route();
+    });
+  }
+
+  /* Фото: браузер сам бере найменшу копію, якої досить для екрана (копії й розміри — у content/media.json) */
+  function imgSrc(p, sizes) {
+    const path = assetUrl(p), u = esc(path), m = (D.media || {})[path];
+    if (!m || !arr(m[3]).length) return `src="${u}"`;
+    const stem = u.replace(/\.(jpe?g|png|webp)$/i, "");
+    const set = m[3].map((w) => `${stem}.w${w}.jpg ${w}w`).concat(`${u} ${m[0]}w`).join(", ");
+    return `src="${u}" srcset="${set}" sizes="${sizes || "(max-width: 700px) 100vw, 50vw"}"`;
+  }
+
+  /* Найменша копія фото, не вужча за w (для розмитого фону, обкладинки відео) */
+  function smallUrl(p, w) {
+    const path = assetUrl(p), m = (D.media || {})[path];
+    const v = m && arr(m[3]).find((x) => x >= w);
+    return v ? path.replace(/\.(jpe?g|png|webp)$/i, "") + `.w${v}.jpg` : path;
+  }
 
   /* ---------- маршрутизація ---------- */
   const PAGES = {
@@ -816,7 +856,10 @@
     const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
     let key, html, scrollTo = null;
 
-    if (h.startsWith("news/")) {
+    if (h.startsWith("news/") && D.news && D.news.index) {
+      loadFullNews();
+      key = "loading"; html = crumbs("Новини") + '<section><div class="wrap"><div class="empty">Завантаження…</div></div></section>';
+    } else if (h.startsWith("news/")) {
       const n = sortedNews().find((x) => x._slug === h.slice(5));
       key = h; html = n ? crumbs("Новини") + article(n) : notFound();
     } else if (h.startsWith("documents/")) {
@@ -891,6 +934,14 @@
       const r = img.naturalWidth / img.naturalHeight, br = box.clientHeight ? box.clientWidth / box.clientHeight : 1;
       box.classList.toggle("fill", r / br > 0.78 && r / br < 1.3);
     }, true);
+    // торкнулися чи навели на галерею — заздалегідь вантажимо сусідні фото
+    document.addEventListener("pointerover", (e) => {
+      const ph = e.target.closest && e.target.closest(".eq-ph");
+      if (!ph || ph.dataset.woke) return;
+      ph.dataset.woke = "1";
+      const sl = ph.querySelectorAll(".eq-slide"), cur = [].findIndex.call(sl, (x) => x.classList.contains("on"));
+      eqWake(sl[(cur + 1) % sl.length]); eqWake(sl[(cur - 1 + sl.length) % sl.length]);
+    }, { passive: true });
     // гортання фото в картці: стрілки, крапки, свайп
     document.addEventListener("click", (e) => {
       const j = e.target.closest && e.target.closest("[data-jump-to]");

@@ -49,6 +49,9 @@ jobs:
           FB_BACKFILL: ${{ github.event.inputs.backfill == 'так' && '1' || '' }}
         run: python .github/scripts/facebook_import.py
 
+      - name: Зменшені копії фото
+        run: python .github/scripts/optimize.py uploads/fb
+
       - name: Сторінки новин і RSS
         run: python .github/scripts/build_news.py .
 
@@ -56,7 +59,7 @@ jobs:
         run: |
           git config user.name "Автооновлення сайту"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A content/news.json n feed.xml sitemap.xml robots.txt .github/facebook-import.md
+          git add -A content/news.json content/news-index.json content/media.json n feed.xml sitemap.xml robots.txt .github/facebook-import.md
           [ -d uploads/fb ] && git add -A uploads/fb
           if git diff --cached --quiet -- content/news.json; then
             echo "Нових дописів немає."

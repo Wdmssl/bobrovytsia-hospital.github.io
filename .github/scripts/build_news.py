@@ -185,6 +185,14 @@ def main():
     news.sort(key=lambda n: iso(n.get("date")), reverse=True)
     assign_slugs(news)
 
+    # Легкий список новин для сайту (без повних текстів): сайт завантажує його одразу,
+    # а повний news.json — лише коли відкривають саму новину.
+    keep = ("title", "date", "category", "summary", "image", "link", "source", "video", "media")
+    index = [dict({k: n[k] for k in keep if n.get(k) not in (None, "", False)},
+                  **({"has_body": True} if str(n.get("body") or "").strip() else {})) for n in news]
+    with open(os.path.join(ROOT, "content", "news-index.json"), "w", encoding="utf-8") as f:
+        json.dump({"index": True, "items": index}, f, ensure_ascii=False, separators=(",", ":"))
+
     out_dir = os.path.join(ROOT, "n")
     os.makedirs(out_dir, exist_ok=True)
     wanted = set()
