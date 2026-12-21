@@ -486,3 +486,9 @@ a.hs-cap:hover{text-decoration:none;background:#0d2426}
 @media (max-width:640px){.pr-table td{padding:10px 12px}.pr-price{padding-left:10px!important}
   .pr-chips{flex-wrap:nowrap;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:0 20px 6px;scrollbar-width:none}
   .pr-chips .chip{flex:none}}
+
+/* швидкі посилання для пацієнтів (сторінка «Послуги») */
+.pt-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:-6px 0 28px}
+.pt-link{display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;color:var(--ink);text-decoration:none;font-size:1rem}
+.pt-link:hover{border-color:var(--brand);text-decoration:none;background:var(--brand-soft)}
+.pt-link .ic{font-size:1.3rem}.pt-link b{flex:1;font-weight:700}.pt-link>span:last-child{color:var(--brand);font-weight:800}

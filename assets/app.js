@@ -101,8 +101,10 @@
     document.getElementById("menuList").innerHTML =
       items.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("") +
       `<li><a href="#feedback" class="menu-cta">Зв'язатися</a></li>`;
+    const extra = (arr((D.prices || {}).groups).length ? [["#prices", "Ціни на платні послуги"]] : [])
+      .concat(listOf(D.pages).filter((p) => !p.in_menu && p.title).map((p) => ["#page/" + pageSlug(p), p.title]));
     document.getElementById("fMenu").innerHTML =
-      items.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("") +
+      items.concat(extra).map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("") +
       `<li><a href="#archive">Архів новин</a></li><li><a href="#feedback">Зворотний зв'язок</a></li>`;
 
     const main = arr(S.phones).find((p) => !p.emergency) || {};
@@ -605,6 +607,7 @@
     const V = D.services;
     return `<section id="services"><div class="wrap">
       <div class="sec-head"><div><span class="eyebrow">Пацієнтам</span><h2>Послуги та запис</h2></div></div>
+      ${patientLinks()}
       ${V.poly_details ? `<div class="panel poly-order" id="polyclinic-order">
         <span class="eyebrow">Поліклінічне відділення</span>
         <h3>Порядок надання амбулаторної спеціалізованої медичної допомоги</h3>
@@ -638,6 +641,18 @@
       </div>
       ${polyDoctors(V)}
       </div></section>`;
+  }
+
+  /* Швидкі посилання для пацієнтів: ціни, підготовка до обстежень, часті запитання */
+  function patientLinks() {
+    const pg = (slug) => listOf(D.pages).find((p) => p.title && pageSlug(p) === slug);
+    const links = [
+      arr((D.prices || {}).groups).length ? ["#prices", "💳", "Ціни на платні послуги"] : null,
+      pg("pidhotovka") ? ["#page/pidhotovka", "📋", pg("pidhotovka").title] : null,
+      pg("pytannia") ? ["#page/pytannia", "❓", pg("pytannia").title] : null,
+    ].filter(Boolean);
+    return links.length ? `<nav class="pt-links" aria-label="Пацієнтам">${links.map(([h, ic, t]) =>
+      `<a class="pt-link" href="${h}"><span class="ic" aria-hidden="true">${ic}</span><b>${esc(t)}</b><span aria-hidden="true">→</span></a>`).join("")}</nav>` : "";
   }
 
   /* ---------- ціни на платні послуги ---------- */
