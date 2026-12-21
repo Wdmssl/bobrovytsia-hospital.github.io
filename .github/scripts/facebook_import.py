@@ -64,8 +64,8 @@ def plain(t):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", str(t or "")))).strip()
 
 
-def norm(t):
-    return re.sub(r"[^0-9a-zа-яіїєґ]+", "", plain(t).lower())[:40]
+def norm(t, n=40):
+    return re.sub(r"[^0-9a-zа-яіїєґ]+", "", plain(t).lower())[:n]
 
 
 def shorten(t, n=230):
@@ -85,21 +85,42 @@ def tidy_caps(line):
     return line
 
 
-def make_title(msg):
-    return title_and_line(msg)[0]
+# загальні звертання («Шановні колеги!», «Увага!») назвою новини не робимо
+GREETING = re.compile(r"(?i)^((шановн|дорог|любі)\w*\s+(колег|жител|мешканц|пацієнт|друз|громадян|відвідувач|бобровичан)\w*"
+                      r"(\s+\w+\s+громади)?|увага|до уваги|важливо|оголошення)\W*$")
+
+
+def clean_line(line):
+    line = re.sub(r"#\S+", "", line)
+    line = re.sub(r"https?://\S+", "", line)
+    # прибираємо емодзі й прикраси на початку та в кінці рядка
+    line = re.sub(r"^[^\w«\"„(]+", "", line)
+    line = re.sub(r"[^\w»\".!?)…]+$", "", line)
+    return re.sub(r"\s+", " ", line).strip()
 
 
 def title_and_line(msg):
-    """Назва з першого змістовного рядка допису і номер цього рядка."""
-    for i, line in enumerate(msg.splitlines()):
-        line = re.sub(r"#\S+", "", line)
-        line = re.sub(r"https?://\S+", "", line)
-        # прибираємо емодзі й прикраси на початку та в кінці рядка
-        line = re.sub(r"^[^\w«\"„(]+", "", line)
-        line = re.sub(r"[^\w»\".!?)…]+$", "", line)
-        if len(re.sub(r"[^\wа-яіїєґ]", "", line.lower())) >= 6:
-            return shorten(tidy_caps(line), 120), i
-    return "", -1
+    """Назва новини з допису: перше змістовне речення.
+    Повертає (назва, номер рядка, чи це весь рядок без скорочень)."""
+    lines = msg.splitlines()
+    good = [(i, clean_line(l)) for i, l in enumerate(lines)]
+    good = [(i, l) for i, l in good if len(re.sub(r"[^\wа-яіїєґ]", "", l.lower())) >= 6]
+    if not good:
+        return "", -1, False
+    pick = next(((i, l) for i, l in good if not GREETING.match(l)), good[0])
+    i, line = pick
+    line = tidy_caps(line)
+    if len(line) <= 120:
+        # рядок прибираємо з тексту, лише якщо він перший (інакше текст лишаємо повністю)
+        return line, i, pick == good[0]
+    first = re.split(r"(?<=[.!?])\s+", line)[0]
+    if 15 <= len(first) <= 120:
+        return first, i, False
+    return shorten(line, 110), i, False
+
+
+def make_title(msg):
+    return title_and_line(msg)[0]
 
 
 URL_RX = re.compile(r"(https?://[^\s<]+[^\s<.,;:!?)»\"'])")
@@ -117,7 +138,7 @@ def to_html(msg):
 
 def category(text):
     low = text.lower()
-    if re.search(r"ваканс|запрошу\w* на роботу|потрібн\w* (лікар|медичн|медсестр)|шука\w* (лікар|медичн|медсестр|супергероя)", low):
+    if re.search(r"ваканс|запрошу\w* (на роботу|до команди|до нашої команди|до колективу)|потрібн\w* (лікар|медичн|медсестр)|шука\w* (лікар|медичн|медсестр|супергероя|фахівц)", low):
         return "Вакансія"
     if re.match(r"\W*(оголошення|увага)", low):
         return "Оголошення"
@@ -211,11 +232,28 @@ def main():
         data = json.load(f)
     items = data if isinstance(data, list) else data.get("items", [])
     known_fb = {n.get("fb_id") for n in items if n.get("fb_id")}
-    known_titles = {norm(n.get("title")) for n in items if norm(n.get("title"))}
-    known_texts = {norm(n.get("body") or n.get("summary")) for n in items if len(norm(n.get("body") or n.get("summary"))) >= 25}
+    def day(v):
+        try:
+            return datetime.strptime(str(v)[:10], "%Y-%m-%d").date()
+        except Exception:
+            return None
+    # (назва → дати) — та сама назва вважається дублем лише в межах кількох днів
+    known_titles = {}
+    for n in items:
+        if norm(n.get("title")):
+            known_titles.setdefault(norm(n.get("title")), []).append(day(n.get("date")))
+    known_texts = {norm(n.get("body") or n.get("summary"), 120) for n in items
+                   if len(norm(n.get("body") or n.get("summary"), 120)) >= 60}
+
+    def is_dup(title, msg, date):
+        d = day(date)
+        if any(k and d and abs((k - d).days) <= 3 for k in known_titles.get(norm(title), [])):
+            return True
+        fp = norm(msg, 120)
+        return len(fp) >= 60 and (fp in known_texts or any(fp in t or t in fp for t in known_texts if len(t) >= 60 and t[:60] == fp[:60]))
     hosts = site_hosts()
 
-    fields = ("id,message,created_time,full_picture,permalink_url,status_type,parent_id,"
+    fields = ("id,message,story,created_time,full_picture,permalink_url,status_type,parent_id,"
               "attachments{media_type,type,title,description,url,unshimmed_url,target,"
               "subattachments.limit(50){media_type,type}}")
     url = (f"{API}/{urllib.parse.quote(PAGE_ID)}/published_posts?fields={urllib.parse.quote(fields, safe='{}(),.')}"
@@ -237,6 +275,10 @@ def main():
                 msg = (p.get("message") or "").strip()
                 if p.get("parent_id") or (p.get("status_type") == "shared_story" and not msg):
                     continue                 # репости з інших сторінок без власного тексту
+                if not msg and re.search(r"(?i)profile picture|cover photo|профіл|обкладинк", p.get("story") or ""):
+                    continue                 # зміна фото профілю чи обкладинки сторінки
+                if not re.search(r"[A-Za-zА-Яа-яІіЇїЄєҐґ]{3}", msg):
+                    msg = ""                 # лише емодзі чи знаки — вважаємо дописом без тексту
                 if from_our_site(p, hosts):
                     continue                 # це новина з сайту, яку сайт сам опублікував у Facebook
                 date = local_date(p.get("created_time") or "")
@@ -249,6 +291,8 @@ def main():
                     att_title = (att.get("title") or "").strip()
                     if re.search(r"(?i)фото з хронолог|timeline photos|mobile uploads|завантаження з моб|cover photos|обкладинк|profile pictures|світлини профілю", att_title):
                         att_title = ""
+                    if att_title and re.sub(r"\W", "", att_title.lower()) in re.sub(r"\W", "", "КНП «Бобровицька опорна лікарня» Бобровицька опорна лікарня".lower()):
+                        att_title = ""       # підпис — просто назва сторінки
                     title = shorten(msg or att_title, 120) if (msg or att_title) else ("Відео з життя лікарні" if vid else "Фото з життя лікарні")
                     summary = shorten((att.get("description") or "").strip()) or ("Дивіться відео у Facebook." if vid else "Фото з життя лікарні.")
                     cover = save_cover(p["full_picture"], pid) if p.get("full_picture") else ""
@@ -262,13 +306,13 @@ def main():
                     log(f"- 🖼 {date} · {title} (без тексту)")
                     continue
 
-                title, li = title_and_line(msg)
+                title, li, whole = title_and_line(msg)
                 title = title or f"Новина від {date}"
-                if norm(title) in known_titles or norm(msg) in known_texts:
+                if is_dup(title, msg, date):
                     log(f"- ↔️ вже є на сайті: {date} · {title}")
                     continue
                 body_msg = msg
-                if li >= 0 and not title.endswith("…"):
+                if li >= 0 and whole:
                     # рядок, з якого взято назву, у тексті не повторюємо
                     lines = msg.splitlines()
                     body_msg = "\n".join(lines[:li] + lines[li + 1:]).strip() or msg
@@ -280,7 +324,8 @@ def main():
                     "hidden": False, "fb_skip": True,
                     "source": "facebook", "fb_id": pid, "video": vid, "media": media,
                 })
-                known_titles.add(norm(title))
+                known_titles.setdefault(norm(title), []).append(day(date))
+                known_texts.add(norm(msg, 120))
                 log(f"- ✅ {date} · {title}")
             if stop:
                 break
