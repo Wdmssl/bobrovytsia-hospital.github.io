@@ -10,7 +10,11 @@
   • без позначки «Не публікувати у Facebook»;
   • з датою не старішою за 14 днів (щоб випадково не опублікувати архів).
 Список уже опублікованих зберігається у .github/facebook-posted.json.
+
+Якщо вже опубліковану новину змінили (назву, опис чи фото), Facebook просять
+перечитати сторінку новини, щоб оновилося прев'ю допису (.github/facebook-preview.json).
 """
+import hashlib
 import json
 import os
 import sys
@@ -26,6 +30,7 @@ from build_news import BASE, assign_slugs, items, iso, load  # noqa: E402
 PAGE_ID = os.environ.get("FB_PAGE_ID", "").strip()
 TOKEN = os.environ.get("FB_PAGE_TOKEN", "").strip()
 STATE = os.path.join(os.path.dirname(__file__), "..", "facebook-posted.json")
+PREVIEW = os.path.join(os.path.dirname(__file__), "..", "facebook-preview.json")
 MAX_AGE_DAYS = 14
 
 if not PAGE_ID or not TOKEN:
@@ -134,6 +139,60 @@ for n in todo:
 
 with open(STATE, "w", encoding="utf-8") as f:
     json.dump(sorted(posted), f, ensure_ascii=False, indent=1)
+
+
+# ---- Оновлення прев'ю вже опублікованих новин, якщо їх змінили на сайті ----
+def fingerprint(n):
+    raw = json.dumps([n.get("title"), n.get("summary"), n.get("image")], ensure_ascii=False)
+    return hashlib.sha1(raw.encode()).hexdigest()[:12]
+
+
+def wait_for(url, needle, timeout=480):
+    """Чекаємо, поки на сайті з'явиться нова версія сторінки (з потрібним фото)."""
+    start = time.time()
+    while time.time() - start < timeout:
+        try:
+            with urllib.request.urlopen(url + "?t=" + str(int(time.time())), timeout=15) as r:
+                if needle in r.read().decode(errors="replace"):
+                    return True
+        except Exception:
+            pass
+        time.sleep(20)
+    return False
+
+
+try:
+    with open(PREVIEW, encoding="utf-8") as f:
+        seen = json.load(f)
+except Exception:
+    seen = {}
+just_posted = {n["_slug"] for n in todo if n["_slug"] in posted}
+for n in news:
+    slug = n["_slug"]
+    if slug not in posted or n.get("source") == "facebook" or iso(n.get("date"))[:10] < limit:
+        continue
+    fp = fingerprint(n)
+    if seen.get(slug) == fp:
+        continue
+    if slug in just_posted:
+        seen[slug] = fp
+        continue
+    link = BASE + "n/" + slug + ".html"
+    needle = str(n.get("image") or n.get("title") or "")
+    if not wait_for(link, needle):
+        print(f"Сторінка ще не оновилася, прев'ю оновлю наступного разу: {link}")
+        continue
+    data = urllib.parse.urlencode({"id": link, "scrape": "true", "access_token": TOKEN}).encode()
+    try:
+        with urllib.request.urlopen(urllib.request.Request("https://graph.facebook.com/v24.0/", data=data, method="POST"), timeout=60) as r:
+            r.read()
+        print(f"Оновлено прев'ю у Facebook: «{n['title']}»")
+        seen[slug] = fp
+    except urllib.error.HTTPError as e:
+        print(f"Не вдалося оновити прев'ю «{n['title']}»: {e.code} {e.read().decode(errors='replace')[:300]}")
+        errors += 1
+with open(PREVIEW, "w", encoding="utf-8") as f:
+    json.dump(seen, f, ensure_ascii=False, indent=1, sort_keys=True)
 
 if not todo:
     print("Нових новин для Facebook немає.")
