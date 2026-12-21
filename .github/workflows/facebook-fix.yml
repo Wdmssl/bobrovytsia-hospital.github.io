@@ -1,0 +1,37 @@
+# Перевірка й виправлення прев'ю допису у Facebook для новини сайту.
+# Запуск вручну: Actions → «Facebook: виправити прев'ю» → Run workflow.
+name: "Facebook: виправити прев'ю"
+
+on:
+  workflow_dispatch:
+    inputs:
+      news:
+        description: "Частина адреси новини (наприклад: chubovskomu)"
+        required: true
+      repost:
+        description: "Опублікувати допис заново, а старий видалити (так/ні)"
+        default: "ні"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Перевірити / виправити
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          NEWS: ${{ github.event.inputs.news }}
+          REPOST: ${{ github.event.inputs.repost }}
+        run: python .github/scripts/facebook_fix_preview.py
