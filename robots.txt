@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wdmssl.github.io/bobrovytsia-hospital.github.io/sitemap.xml
+Sitemap: https://hospital.bobrovycka-gromada.gov.ua/sitemap.xml
