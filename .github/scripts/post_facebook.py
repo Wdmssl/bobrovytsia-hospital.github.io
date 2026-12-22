@@ -121,6 +121,8 @@ for n in todo:
     if str(n.get("summary") or "").strip():
         parts.append(str(n["summary"]).strip())
     message = "\n\n".join(parts)
+    if str(n.get("fb_text") or "").strip():          # окремий текст для Facebook
+        message = str(n["fb_text"]).strip()
 
     if not wait_until_live(link):
         print(f"Сторінка новини ще не доступна, спробую наступного разу: {link}")

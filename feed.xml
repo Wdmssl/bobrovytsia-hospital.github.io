@@ -6,6 +6,15 @@
         <description>Новини та оголошення</description>
         <language>uk</language>
         <item>
+          <title>У нас новий сайт!</title>
+          <link>https://hospital.bobrovycka-gromada.gov.ua/n/2026-12-22-u-nas-novyi-sait.html</link>
+          <guid isPermaLink="false">2026-12-22-u-nas-novyi-sait</guid>
+          <pubDate>Tue, 22 Dec 2026 09:00:00 +0000</pubDate>
+          <category>Новина</category>
+          <description>Уся інформація про лікарню — лікарі, запис на КТ, ціни, підготовка до обстежень, контакти й новини — тепер на сайті hospital.bobrovycka-gromada.gov.ua.</description>
+      <enclosure url="https://hospital.bobrovycka-gromada.gov.ua/uploads/photos/news/2026-12-22-novyi-sait.jpg" type="image/jpeg" length="0"/>
+        </item>
+    <item>
           <title>Дякуємо Бобровицькій міській раді за новий холодильник для вакцин</title>
           <link>https://hospital.bobrovycka-gromada.gov.ua/n/2026-12-21-diakuiemo-bobrovytskii-miskii-radi-za-novyi-kholodylnyk-dlia.html</link>
           <guid isPermaLink="false">2026-12-21-diakuiemo-bobrovytskii-miskii-radi-za-novyi-kholodylnyk-dlia</guid>
@@ -251,15 +260,6 @@
           <category>Новина</category>
           <description>Адміністрація КНП «Бобровицька опорна лікарня» Бобровицької медичної ради висловлює щирі слова вдячності Благодійній організації «БЛАГОДІЙНИЙ ФОНД» НАШІ ЛЮДИ ВСЮДИ» за надану благодійну допомогу у вигляді засобів індивідуального…</description>
       <enclosure url="https://hospital.bobrovycka-gromada.gov.ua/uploads/old-site/2025/03/d0b8d0b7d0bed0b1d180d0b0d0b6d0b5d0bdd0b8d0b5-viber-2025-03-3.jpg" type="image/jpeg" length="0"/>
-        </item>
-    <item>
-          <title>КНП «Бобровицька опорна лікарня» Бобровицької міської ради висловлює слова подяки</title>
-          <link>https://hospital.bobrovycka-gromada.gov.ua/n/2025-02-17-knp-bobrovytska-oporna-likarnia-bobrovytskoi-miskoi-rady-vys.html</link>
-          <guid isPermaLink="false">2025-02-17-knp-bobrovytska-oporna-likarnia-bobrovytskoi-miskoi-rady-vys</guid>
-          <pubDate>Mon, 17 Feb 2025 09:00:00 +0000</pubDate>
-          <category>Новина</category>
-          <description>КНП «Бобровицька опорна лікарня» Бобровицької міської ради висловлює слова подяки за надання гуманітарної допомоги медичного обладнання та матеріальних цінностей нашими партнерами з Німеччини організації Deutsch Ukrainische…</description>
-      <enclosure url="https://hospital.bobrovycka-gromada.gov.ua/uploads/old-site/2025/02/img-62b2fb358097f84ae29be2e8c36a3e13-v.jpg" type="image/jpeg" length="0"/>
         </item>
       </channel>
     </rss>

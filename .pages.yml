@@ -59,6 +59,10 @@ content:
             description: "Нові новини автоматично з'являються на сторінці лікарні у Facebook. Увімкніть, якщо цю новину публікувати там не треба."
             type: boolean
             default: false
+          - name: fb_text
+            label: Текст для Facebook (необов'язково)
+            description: "Якщо заповнити, у Facebook піде цей текст замість заголовка й короткого опису."
+            type: text
           - { name: source, type: string, hidden: true }
           - { name: fb_id, type: string, hidden: true }
           - { name: video, type: boolean, hidden: true }
