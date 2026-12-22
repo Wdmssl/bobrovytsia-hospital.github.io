@@ -101,6 +101,7 @@
     document.getElementById("menuList").innerHTML =
       items.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("") +
       `<li><a href="#feedback" class="menu-cta">Зв'язатися</a></li>`;
+    queueFit();
     const extra = (arr((D.prices || {}).groups).length ? [["#prices", "Ціни на платні послуги"]] : [])
       .concat(listOf(D.pages).filter((p) => !p.in_menu && p.title).map((p) => ["#page/" + pageSlug(p), p.title]));
     document.getElementById("fMenu").innerHTML =
@@ -983,6 +984,7 @@
       b.classList.toggle("gray", st.ct == 2); b.classList.toggle("noimg", st.img == 1);
       panel.querySelectorAll("[data-k]").forEach((x) => x.setAttribute("aria-pressed", String(st[x.dataset.k]) === x.dataset.v));
       try { localStorage.setItem("a11y", JSON.stringify(st)); } catch (e) {}
+      queueFit();
     };
     apply();
     const open = (o) => { panel.hidden = !o; btn.setAttribute("aria-expanded", o); if (o) (panel.querySelector('[aria-pressed="true"]') || panel.querySelector("button")).focus(); };
@@ -997,12 +999,34 @@
     document.addEventListener("click", (e) => { if (!panel.hidden && !panel.contains(e.target) && e.target !== btn) open(false); });
   }
 
+  /* шапка: перевіряємо, чи вміщується меню в один рядок поруч із назвою */
+  function fitHeader() {
+    const h = document.documentElement, wrap = document.querySelector("header.main .wrap");
+    const logo = wrap && wrap.querySelector(".logo"), ul = document.getElementById("menuList");
+    if (!logo || !ul || !ul.children.length) return;
+    h.classList.remove("hdr-tight", "nav-compact");
+    if (window.innerWidth <= 1180) return;
+    const fits = () => {
+      const b = logo.querySelector("b"), lh = parseFloat(getComputedStyle(b).lineHeight) || 20;
+      return logo.scrollWidth <= logo.clientWidth + 1 && b.offsetHeight <= lh * 2 + 2 &&
+        ul.scrollWidth <= ul.clientWidth + 1 && logo.getBoundingClientRect().right <= ul.getBoundingClientRect().left + 1;
+    };
+    if (fits()) return;
+    h.classList.add("hdr-tight");
+    if (!fits()) h.classList.add("nav-compact");
+  }
+  let fitQueued = 0;
+  const queueFit = () => { if (!fitQueued) fitQueued = requestAnimationFrame(() => { fitQueued = 0; fitHeader(); }); };
+
   /* ---------- інтерфейс ---------- */
   function ui() {
     const burger = document.getElementById("burger"), menu = document.getElementById("menu");
     burger.addEventListener("click", () => { const o = menu.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
     menu.addEventListener("click", (e) => { if (e.target.tagName === "A") menu.classList.remove("open"); });
     wireA11y();
+    window.addEventListener("resize", queueFit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueFit);
+    window.addEventListener("load", queueFit);
     // галерея обладнання: майже квадратне фото — на всю картку
     document.addEventListener("load", (e) => {
       const img = e.target, box = img.parentNode;

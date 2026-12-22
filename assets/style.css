@@ -235,7 +235,7 @@ nav.menu a:hover{background:var(--brand-soft);text-decoration:none;color:var(--b
 .fb-form .btn{justify-self:start}
 .fb-status{font-size:.92rem;color:var(--brand);font-weight:600}
 .menu-cta{background:var(--accent);color:#fff!important}
-.menu-cta:hover{background:#d24631!important}
+.menu-cta:hover{background:#a8341f!important}
 .crumbs{background:var(--brand-soft);font-size:.9rem;padding:14px 0;color:var(--muted)}
 .crumbs span{margin:0 6px}
 [data-page][hidden]{display:none}
@@ -546,3 +546,12 @@ h1,h2,h3{overflow-wrap:break-word}
 .topbar .a11y-panel a{color:var(--brand);font-weight:700;text-decoration:underline;white-space:normal}
 .a11y-foot button{white-space:nowrap;text-align:left}
 .a11y-panel :focus-visible{outline-color:#1b2a2f;box-shadow:0 0 0 2px #ffd84d}
+/* шапка: якщо меню не вміщується (інший шрифт, масштаб, великий текст) — спершу ховаємо підпис і переносимо назву, далі — кнопка «Меню» */
+html.hdr-tight .logo small{display:none}
+html.hdr-tight .logo b{white-space:normal;max-width:11em}
+html.hdr-tight nav.menu a{padding:9px 7px}
+html.nav-compact nav.menu{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);display:none;padding:10px 20px 20px;box-shadow:0 12px 30px #0002}
+html.nav-compact nav.menu.open{display:block}
+html.nav-compact nav.menu ul{flex-direction:column}
+html.nav-compact .burger{display:block}
+html.nav-compact nav.menu{padding:10px max(20px,calc((100% - 1140px) / 2)) 20px}
