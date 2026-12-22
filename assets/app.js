@@ -652,7 +652,7 @@
           ${V.ct_phone ? `<span class="hours">Плановий запис:</span><a class="phone-big" href="${tel(V.ct_phone)}">${esc(V.ct_phone)}</a>` : ""}
           <span class="hours">${esc(V.ct_hours)}</span>
           ${V.ct_note ? `<p style="margin-top:16px;font-size:.92rem">${esc(V.ct_note)}</p>` : ""}
-          ${arr((D.prices || {}).groups).some((g) => /КТ/.test(g.title)) ? `<a href="#prices" data-jump-to="КТ" style="font-weight:700;font-size:.92rem">Ціни на КТ →</a>` : ""}
+          ${arr((D.prices || {}).groups).some((g) => /КТ/.test(g.title)) ? `<a class="ct-prices" href="#prices" data-jump-to="КТ">Ціни на КТ <span aria-hidden="true">→</span></a>` : ""}
           ${docLinks("ct") ? `<div class="ct-docs">${docLinks("ct")}</div>` : ""}
         </div>
         <div class="panel" id="polyclinic">

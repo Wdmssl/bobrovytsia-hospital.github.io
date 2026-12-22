@@ -562,3 +562,8 @@ html.nav-compact nav.menu{padding:10px max(20px,calc((100% - 1140px) / 2)) 20px}
 .hero-slider.hs-stopped .hs-slide img{animation-play-state:paused}
 @keyframes hsKb{from{transform:scale(1.03)}to{transform:scale(1.11)}}
 @media (prefers-reduced-motion:reduce){.hs-slide.on img,.hs-slide.out img{animation:none}}
+.ct-prices{display:inline-flex;align-items:center;gap:6px;margin:4px 0 14px;padding:10px 20px;border-radius:999px;background:#fff;color:#0b5e5e;font-weight:800;font-size:.95rem;text-decoration:none;box-shadow:0 4px 14px #0002}
+.ct-prices:hover{background:#e6f4f3;color:#084848;text-decoration:none}
+.phone-big{white-space:nowrap}
+@media (max-width:640px){.feature .phone-big{font-size:min(1.9rem,6.8vw)}}
+@media (max-width:1180px){.svc-grid{grid-template-columns:minmax(0,1fr)}}
