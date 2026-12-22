@@ -555,3 +555,10 @@ html.nav-compact nav.menu.open{display:block}
 html.nav-compact nav.menu ul{flex-direction:column}
 html.nav-compact .burger{display:block}
 html.nav-compact nav.menu{padding:10px max(20px,calc((100% - 1140px) / 2)) 20px}
+/* банер: фото повільно «наближається», як у шапці сайту відділу культури */
+.hero-slider{overflow:hidden}
+.hs-slide img{transform:scale(1.03);transform-origin:50% 50%;will-change:transform}
+.hs-slide.on img,.hs-slide.out img{animation:hsKb 7.5s ease-out forwards}
+.hero-slider.hs-stopped .hs-slide img{animation-play-state:paused}
+@keyframes hsKb{from{transform:scale(1.03)}to{transform:scale(1.11)}}
+@media (prefers-reduced-motion:reduce){.hs-slide.on img,.hs-slide.out img{animation:none}}

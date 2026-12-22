@@ -163,7 +163,10 @@
     const slides = box.querySelectorAll(".hs-slide"), dots = box.querySelectorAll(".hs-dot");
     let cur = 0, paused = false;
     const go = (i) => {
+      const prev = cur;
       cur = (i + slides.length) % slides.length;
+      // попереднє фото дозумлюється, поки згасає, — без ривка назад
+      slides.forEach((s, k) => s.classList.toggle("out", k === prev && k !== cur));
       eqWake(slides[cur]); eqWake(slides[(cur + 1) % slides.length]);   // наступне фото — заздалегідь
       slides.forEach((s, k) => {
         s.classList.toggle("on", k === cur); s.setAttribute("aria-hidden", k === cur ? "false" : "true");
@@ -193,7 +196,8 @@
         ? '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="#fff"/></svg>'
         : '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="#fff"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="#fff"/></svg>';
     };
-    if (pb) pb.addEventListener("click", () => { stopped = !stopped; drawPause(); });
+    if (pb) pb.addEventListener("click", () => { stopped = !stopped; box.classList.toggle("hs-stopped", stopped); drawPause(); });
+    box.classList.toggle("hs-stopped", stopped);
     drawPause();
     heroTimer = setInterval(() => { if (!stopped && !paused && !document.hidden) go(cur + 1); }, 5500);
   }
