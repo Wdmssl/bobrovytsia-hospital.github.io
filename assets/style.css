@@ -567,3 +567,31 @@ html.nav-compact nav.menu{padding:10px max(20px,calc((100% - 1140px) / 2)) 20px}
 .phone-big{white-space:nowrap}
 @media (max-width:640px){.feature .phone-big{font-size:min(1.9rem,6.8vw)}}
 @media (max-width:1180px){.svc-grid{grid-template-columns:minmax(0,1fr)}}
+/* статичні сторінки розділів (для пошукових систем) */
+.static-head .wrap{flex-wrap:wrap;row-gap:10px}
+.static-nav{flex-wrap:wrap;gap:6px 18px}
+.static-nav a[aria-current]{color:var(--brand);text-decoration:underline;text-underline-offset:4px}
+.sp{max-width:980px}
+.sp h2{margin:34px 0 12px;font-size:1.45rem}
+.sp h3{margin:0 0 4px;font-size:1.05rem}
+.sp-crumbs{font-size:.9rem;color:var(--muted);font-weight:600;margin-bottom:6px}
+.sp-lead{font-size:1.1rem}
+.sp-note{background:var(--brand-soft);border-radius:12px;padding:12px 16px;font-weight:600}
+.sp-scroll{overflow-x:auto;margin:10px 0}
+.sp-table{width:100%;border-collapse:collapse;font-size:.97rem}
+.sp-table th,.sp-table td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+.sp-table th{background:var(--brand-soft);font-weight:800}
+.sp-table .sp-num{text-align:right;white-space:nowrap;font-weight:700}
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin:12px 0}
+.sp-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.sp-card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--bg-alt)}
+.sp-card-b{padding:12px 14px 14px}
+.sp-card-b p,.sp-card-b ul{margin:4px 0;font-size:.93rem}
+.sp-role{color:var(--brand);font-weight:700}
+.sp-cab{font-weight:700}
+.sp-toc{columns:2;column-gap:28px}
+.sp-full{margin-top:34px}
+.sp-foot-links{display:inline-block;margin-top:8px}
+@media (max-width:640px){.sp-toc{columns:1}.sp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.sp ol,.sp ul{margin:8px 0 16px}
+@media (max-width:640px){.static-nav.sp-nav a:first-child{display:inline}}

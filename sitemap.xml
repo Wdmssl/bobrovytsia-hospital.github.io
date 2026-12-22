@@ -1,6 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hospital.bobrovycka-gromada.gov.ua/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hospital.bobrovycka-gromada.gov.ua/dokumenty.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hospital.bobrovycka-gromada.gov.ua/dostupnist-saitu.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hospital.bobrovycka-gromada.gov.ua/dostupnist.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hospital.bobrovycka-gromada.gov.ua/kontakty.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hospital.bobrovycka-gromada.gov.ua/kt.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hospital.bobrovycka-gromada.gov.ua/likari.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hospital.bobrovycka-gromada.gov.ua/pidhotovka.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hospital.bobrovycka-gromada.gov.ua/posluhy.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hospital.bobrovycka-gromada.gov.ua/pro-likarniu.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hospital.bobrovycka-gromada.gov.ua/pytannia.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hospital.bobrovycka-gromada.gov.ua/tsiny.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hospital.bobrovycka-gromada.gov.ua/vakansii.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hospital.bobrovycka-gromada.gov.ua/viddilennia.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://hospital.bobrovycka-gromada.gov.ua/privacy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://hospital.bobrovycka-gromada.gov.ua/n/2026-12-21-diakuiemo-bobrovytskii-miskii-radi-za-novyi-kholodylnyk-dlia.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://hospital.bobrovycka-gromada.gov.ua/n/2026-12-21-diakuiemo-deputatu-oblasnoi-rady-serhiiu-chubovskomu-za-novi.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>

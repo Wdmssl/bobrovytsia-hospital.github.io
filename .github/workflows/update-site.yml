@@ -1,6 +1,6 @@
 # Запускається автоматично після кожної зміни в адмін-панелі.
 #  1) стискає нові фото та великі PDF (uploads/)
-#  2) створює сторінки новин для поширення (n/) і RSS-стрічку (feed.xml)
+#  2) створює сторінки розділів для Google (likari.html…), сторінки новин (n/) і RSS-стрічку (feed.xml)
 #  3) публікує нові новини на сторінці лікарні у Facebook (якщо налаштовано)
 name: Оновлення сайту
 
@@ -43,6 +43,9 @@ jobs:
       - name: Стиснути фото і документи
         run: python .github/scripts/optimize.py uploads
 
+      - name: Сторінки розділів для пошуку Google
+        run: python .github/scripts/build_pages.py .
+
       - name: Сторінки новин і RSS
         run: python .github/scripts/build_news.py .
 
@@ -50,7 +53,7 @@ jobs:
         run: |
           git config user.name "Автооновлення сайту"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A uploads n feed.xml sitemap.xml robots.txt content/media.json content/news-index.json
+          git add -A uploads n feed.xml sitemap.xml robots.txt content/media.json content/news-index.json index.html *.html
           if git diff --cached --quiet; then
             echo "Змін немає."
           else

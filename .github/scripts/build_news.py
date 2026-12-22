@@ -382,6 +382,16 @@ def main():
     if BASE:
         newest = iso(news[0].get("date"))[:10] if news else ""
         urls = [(BASE, newest, "weekly", "1.0"), (BASE + "privacy.html", "", "yearly", "0.2")]
+        # статичні сторінки розділів, які створює build_pages.py
+        for name in sorted(os.listdir(ROOT)):
+            if name.endswith(".html") and name not in ("index.html", "404.html", "privacy.html"):
+                try:
+                    with open(os.path.join(ROOT, name), encoding="utf-8") as f:
+                        head = f.read(800)
+                except OSError:
+                    continue
+                if 'content="build_pages"' in head:
+                    urls.insert(len(urls) - 1, (BASE + name, "", "weekly", "0.8"))
         urls += [(BASE + "n/" + n["_slug"] + ".html", iso(n.get("date"))[:10], "yearly", "0.6") for n in news]
         body = "\n".join(
             "  <url><loc>{}</loc>{}<changefreq>{}</changefreq><priority>{}</priority></url>".format(

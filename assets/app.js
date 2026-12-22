@@ -121,7 +121,7 @@
     document.getElementById("fAddr").innerHTML = esc(S.address) + (S.edrpou ? `<br>Код ЄДРПОУ ${esc(S.edrpou)}` : "");
     document.getElementById("year").textContent = new Date().getFullYear();
     document.querySelectorAll(".h24-link").forEach((a) => (a.href = S.health24_url || "https://health24.ua/"));
-    if (S.site_name) document.title = S.site_name;
+    // заголовок вкладки задає index.html (його оновлює build_pages.py для пошуку Google)
   }
   // Короткий підпис для верхнього рядка: «Приймальня генерального директора» → «Приймальня», решта як є
   const shortLabel = (l) => (/^приймальня\b/i.test(l || "") ? "Приймальня" : l || "Телефон");
