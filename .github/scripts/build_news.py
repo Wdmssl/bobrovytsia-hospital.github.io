@@ -299,6 +299,40 @@ def main():
             with open(path, "w", encoding="utf-8") as f:
                 f.write(page)
 
+    # Приховані новини, які вже опубліковано у Facebook: лишаємо на їхній адресі сторінку-переадресацію
+    # на головну, щоб посилання з допису не вело в нікуди (прев'ю у Facebook теж зберігається).
+    try:
+        with open(os.path.join(ROOT, ".github", "facebook-posted.json"), encoding="utf-8") as f:
+            posted = set(json.load(f))
+    except (OSError, ValueError):
+        posted = set()
+    gone = [n for n in items(load("news.json", {})) if n.get("title") and n.get("hidden")]
+    assign_slugs(gone)
+    for n in gone:
+        slug = n["_slug"]
+        path = os.path.join(out_dir, slug + ".html")
+        # лише для тих, чия сторінка вже була на сайті (давно приховані не відновлюємо)
+        if slug not in posted or slug + ".html" in wanted or not os.path.exists(path):
+            continue
+        wanted.add(slug + ".html")
+        image = abs_url(BASE, n.get("image")) or DEFAULT_IMG
+        page = (f'<!DOCTYPE html>\n<html lang="uk">\n<head>\n<meta charset="UTF-8">\n'
+                f'<title>{html.escape(n["title"])} — {html.escape(SITE)}</title>\n'
+                f'<meta name="robots" content="noindex">\n'
+                f'<meta property="og:type" content="article">\n<meta property="og:site_name" content="{html.escape(SITE)}">\n'
+                f'<meta property="og:title" content="{html.escape(n["title"])}">\n'
+                f'<meta property="og:description" content="{html.escape(describe(n))}">\n'
+                f'<meta property="og:url" content="{html.escape(BASE + "n/" + slug + ".html")}">\n'
+                f'<meta property="og:image" content="{html.escape(image)}">\n'
+                f'<meta http-equiv="refresh" content="0; url={html.escape(BASE)}">\n'
+                f'<link rel="canonical" href="{html.escape(BASE)}">\n</head>\n<body>\n'
+                f'<script>location.replace({json.dumps(BASE)})</script>\n'
+                f'<p><a href="{html.escape(BASE)}">{html.escape(SITE)}</a></p>\n</body>\n</html>\n')
+        old = open(path, encoding="utf-8").read()
+        if old != page:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(page)
+
     # прибрати сторінки видалених новин
     for name in os.listdir(out_dir):
         if name.endswith(".html") and name not in wanted:
