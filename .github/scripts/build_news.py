@@ -159,9 +159,19 @@ def plain(t, limit=300):
 
 def describe(n):
     d = plain(n.get("summary"))
+    body = plain(n.get("body"))
     if not d or re.match(r"^https?://\S+$", d):
-        d = plain(n.get("body")) or n.get("title") or ""
+        d = body or n.get("title") or ""
+    elif len(d) < 70 and body and not body.startswith(d[:40]):
+        d = plain(d.rstrip(".…") + ". " + body, 220)   # закороткий опис доповнюємо текстом новини
     return d
+
+
+def doc_title(n):
+    t = str(n.get("title") or "").strip()
+    if len(t) < 25 and fmt_date(n.get("date")):         # «ОГОЛОШЕННЯ» тощо: додаємо дату, щоб заголовки не повторювались
+        t += " — " + fmt_date(n.get("date"))
+    return t
 
 
 settings = load("settings.json", {})
@@ -211,7 +221,7 @@ def main():
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} — {site}</title>
+<title>{doctitle} — {site}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{share}">
 <base href="../">
@@ -285,7 +295,7 @@ def main():
             "author": {"@type": "Organization", "name": SITE},
         }, ensure_ascii=False).replace("</", "<\\/")
         page = PAGE.format(
-            title=html.escape(n["title"]), site=html.escape(SITE), desc=html.escape(desc),
+            title=html.escape(n["title"]), doctitle=html.escape(doc_title(n)), site=html.escape(SITE), desc=html.escape(desc),
             share=html.escape(share), image=html.escape(image), ver=html.escape(ver), ld=ld, gc=gc,
             date_iso=html.escape(iso(n.get("date"))[:10]), date_h=html.escape(fmt_date(n.get("date"))),
             cat=(" · " + html.escape(n["category"])) if n.get("category") else "",

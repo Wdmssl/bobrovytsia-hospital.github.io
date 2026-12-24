@@ -133,7 +133,7 @@
     const slides = listOf(S.hero_slides).filter((x) => x.image);
     const img = slides.length > 1 ? heroSlider(slides) : slides.length || S.hero_image
       ? (() => { const x = slides[0] || { image: S.hero_image, caption: S.hero_image_caption };
-          return `<figure class="hero-photo"><img ${imgSrc(x.image, "(max-width: 1180px) 100vw, 640px")} alt="${esc(x.caption || "")}">
+          return `<figure class="hero-photo"><img ${imgSrc(x.image, "(max-width: 700px) 66vw, (max-width: 1180px) 100vw, 640px")} alt="${esc(x.caption || "")}">
           ${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ""}</figure>`; })() : "";
     return `<section class="hero${img ? " hero-has-img" : ""}"><div class="wrap"><div>
       <span class="eyebrow">${esc(S.hero_eyebrow)}</span>
@@ -149,7 +149,7 @@
   function heroSlider(slides) {
     return `<figure class="hero-photo hero-slider" aria-roledescription="слайдшоу">
       ${slides.map((x, i) => `<div class="hs-slide${i ? "" : " on"}"${i ? ' aria-hidden="true"' : ""}>
-        <img ${i > 1 ? imgSrc(x.image, "(max-width: 1180px) 100vw, 640px").replace(/(^|\s)(src|srcset|sizes)=/g, "$1data-$2=") : imgSrc(x.image, "(max-width: 1180px) 100vw, 640px")} alt="${esc(x.caption || "")}"${i ? ' loading="lazy"' : ""}>
+        <img ${i > 1 ? imgSrc(x.image, "(max-width: 700px) 66vw, (max-width: 1180px) 100vw, 640px").replace(/(^|\s)(src|srcset|sizes)=/g, "$1data-$2=") : imgSrc(x.image, "(max-width: 700px) 66vw, (max-width: 1180px) 100vw, 640px")} alt="${esc(x.caption || "")}"${i ? ' loading="lazy"' : ""}>
         ${x.caption ? (x.link ? `<a class="hs-cap" href="${esc(x.link)}"${i ? ' tabindex="-1"' : ""}>${esc(x.caption)} <span aria-hidden="true">→</span></a>` : `<span class="hs-cap">${esc(x.caption)}</span>`) : ""}
       </div>`).join("")}
       <div class="hs-dots">${slides.map((_, i) => `<button type="button" class="hs-dot${i ? "" : " on"}" data-i="${i}" aria-label="Фото ${i + 1}"></button>`).join("")}<button type="button" class="hs-pause" aria-label="Зупинити показ фото"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="#fff"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="#fff"/></svg></button></div>
@@ -293,7 +293,7 @@
     const href = internal ? "#news/" + n._slug : n.link;
     const ext = !internal && n.link;
     return `<article class="ncard cat-${CAT_CLASS[n.category] || "news"}">
-      ${n.image ? `<img class="thumb" ${imgSrc(n.image, "(max-width: 700px) 100vw, 380px")} alt="" loading="lazy">` : '<div class="band"></div>'}
+      ${n.image ? `<img class="thumb" ${imgSrc(n.image, "(max-width: 700px) 66vw, 380px")} alt="" loading="lazy">` : '<div class="band"></div>'}
       <div class="body">
         <time>${fmtDate(n.date)}${n.category ? " · " + esc(n.category) : ""}</time>
         <h3>${esc(n.title)}</h3>
@@ -569,7 +569,7 @@
     const later = (a) => a.replace(/(^|\s)(src|srcset|sizes)=/g, "$1data-$2=");
     return `<div class="eq-ph${cls ? " " + cls : ""}">${pics.map((src, i) => `<div class="eq-slide${i ? "" : " on"}">
         <div class="eq-bg" ${i ? `data-bg="${esc(smallUrl(src, 480))}"` : `style="background-image:url('${esc(smallUrl(src, 480))}')"`}></div>
-        <img ${i ? later(imgSrc(src, "(max-width: 700px) 100vw, 400px")) : imgSrc(src, "(max-width: 700px) 100vw, 400px")} alt="${alt}${pics.length > 1 ? ` — фото ${i + 1}` : ""}" loading="lazy"></div>`).join("")}
+        <img ${i ? later(imgSrc(src, "(max-width: 700px) 66vw, 400px")) : imgSrc(src, "(max-width: 700px) 66vw, 400px")} alt="${alt}${pics.length > 1 ? ` — фото ${i + 1}` : ""}" loading="lazy"></div>`).join("")}
       ${pics.length > 1 ? `<button type="button" class="eq-nav prev" aria-label="Попереднє фото">‹</button>
       <button type="button" class="eq-nav next" aria-label="Наступне фото">›</button>
       <div class="eq-dots">${pics.map((_, i) => `<button type="button" class="eq-dot${i ? "" : " on"}" data-i="${i}" aria-label="Фото ${i + 1}"></button>`).join("")}</div>` : ""}
@@ -645,7 +645,7 @@
         <div class="po-grid">${splitSections(rich(V.poly_details))}</div></div>` : ""}
       <div class="svc-grid">
         <div class="panel feature" id="ct">
-          ${V.ct_image ? `<img class="ct-photo" ${imgSrc(V.ct_image, "(max-width: 700px) 100vw, 600px")} alt="Комп'ютерний томограф" loading="lazy">` : ""}
+          ${V.ct_image ? `<img class="ct-photo" ${imgSrc(V.ct_image, "(max-width: 700px) 66vw, 600px")} alt="Комп'ютерний томограф" loading="lazy">` : ""}
           <h3>${esc(V.ct_title)}</h3>
           <div class="prose" style="font-size:1rem">${rich(V.ct_text)}</div>
           ${arr(V.ct_steps).length ? `<div class="steps">${arr(V.ct_steps).map((s, i) => `<div class="step"><b>${i + 1}</b>${esc(s)}</div>`).join("")}</div>` : ""}
@@ -820,7 +820,7 @@
       <a class="back" href="#news">← Свіжі новини</a> <a class="back" href="#archive" style="margin-left:14px">Архів новин</a>
       <div class="meta">${fmtDate(n.date)}${n.category ? " · " + esc(n.category) : ""}</div>
       <h1>${esc(n.title)}</h1>
-      ${n.image ? `<img class="cover" ${imgSrc(n.image, "(max-width: 800px) 100vw, 780px")} alt="">` : ""}
+      ${n.image ? `<img class="cover" ${imgSrc(n.image, "(max-width: 800px) 66vw, 780px")} alt="">` : ""}
       <div class="prose">${rich(n.body) || `<p>${esc(n.summary)}</p>`}</div>
       ${n.source === "facebook" && n.link ? `<p style="margin-top:20px"><a class="btn btn-line" href="${esc(n.link)}" target="_blank" rel="noopener">${fbLabel(n)} →</a></p>`
         : n.link ? `<p style="margin-top:20px"><a href="${esc(n.link)}" target="_blank" rel="noopener">Джерело / детальніше →</a></p>` : ""}
@@ -847,7 +847,7 @@
   function customPage(p) {
     return `<section><div class="wrap"><div class="article">
       <h1>${esc(p.title)}</h1>
-      ${p.image ? `<img class="cover" ${imgSrc(p.image, "(max-width: 800px) 100vw, 780px")} alt="">` : ""}
+      ${p.image ? `<img class="cover" ${imgSrc(p.image, "(max-width: 800px) 66vw, 780px")} alt="">` : ""}
       <div class="prose">${rich(p.body)}</div>
     </div></div></section>`;
   }
@@ -874,7 +874,7 @@
     if (!m || !arr(m[3]).length) return `src="${u}"`;
     const stem = u.replace(/\.(jpe?g|png|webp)$/i, "");
     const set = m[3].map((w) => `${stem}.w${w}.jpg ${w}w`).concat(`${u} ${m[0]}w`).join(", ");
-    return `src="${u}" srcset="${set}" sizes="${sizes || "(max-width: 700px) 100vw, 50vw"}"`;
+    return `src="${u}" srcset="${set}" sizes="${sizes || "(max-width: 700px) 66vw, 50vw"}"`;
   }
 
   /* Найменша копія фото, не вужча за w (для розмитого фону, обкладинки відео) */
