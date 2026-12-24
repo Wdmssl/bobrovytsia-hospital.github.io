@@ -52,6 +52,16 @@
       "career_start": ""
     },
     {
+      "name": "Середа Олександр Борисович",
+      "role": "Завідувач відділення анестезіології та інтенсивної терапії",
+      "position": "Лікар-анестезіолог дитячий",
+      "department": "",
+      "photo": "uploads/photos/sereda-oleksandr.jpg",
+      "honor": "",
+      "details": "",
+      "career_start": ""
+    },
+    {
       "name": "Квіта Олександр Іванович",
       "role": "",
       "position": "Лікар-хірург, проктолог",
@@ -117,6 +127,16 @@
       "position": "Лікар-терапевт",
       "department": "",
       "photo": "uploads/photos/vorona-mykola.jpg",
+      "honor": "",
+      "details": "",
+      "career_start": ""
+    },
+    {
+      "name": "Середа Ольга Володимирівна",
+      "role": "",
+      "position": "Лікар-інфекціоніст",
+      "department": "",
+      "photo": "uploads/photos/sereda-olha.jpg",
       "honor": "",
       "details": "",
       "career_start": ""
