@@ -12,11 +12,21 @@
       "career_start": ""
     },
     {
-      "name": "Хуторний Сергій Володимирович",
-      "role": "Завідувач хірургічного відділення",
-      "position": "Лікар-ортопед-травматолог",
+      "name": "Гаврилей Марина Олегівна",
+      "role": "Завідувач пологового відділення",
+      "position": "Лікар-акушер-гінеколог",
       "department": "",
-      "photo": "uploads/photos/khutornyi-serhii.jpg",
+      "photo": "uploads/photos/havrylei-maryna-2.jpg",
+      "honor": "",
+      "details": "",
+      "career_start": ""
+    },
+    {
+      "name": "Середа Олександр Борисович",
+      "role": "Завідувач відділення анестезіології та інтенсивної терапії",
+      "position": "Лікар-анестезіолог",
+      "department": "",
+      "photo": "uploads/photos/sereda-oleksandr.jpg",
       "honor": "",
       "details": "",
       "career_start": ""
@@ -42,31 +52,61 @@
       "career_start": ""
     },
     {
-      "name": "Гаврилей Марина Олегівна",
-      "role": "Завідувач пологового відділення",
+      "name": "Хуторний Сергій Володимирович",
+      "role": "Завідувач хірургічного відділення",
+      "position": "Лікар-ортопед-травматолог",
+      "department": "",
+      "photo": "uploads/photos/khutornyi-serhii.jpg",
+      "honor": "",
+      "details": "",
+      "career_start": ""
+    },
+    {
+      "name": "Андрієць Алла Валентинівна",
+      "role": "",
+      "position": "Лікар ультразвукової діагностики, акушер-гінеколог",
+      "department": "",
+      "photo": "uploads/photos/andriiets-alla.jpg",
+      "honor": "",
+      "details": "",
+      "career_start": ""
+    },
+    {
+      "name": "Бурлачко Алла Анатоліївна",
+      "role": "",
+      "position": "Лікар-педіатр, неонатолог",
+      "department": "",
+      "photo": "uploads/photos/burlachko-alla.jpg",
+      "honor": "",
+      "details": "",
+      "career_start": ""
+    },
+    {
+      "name": "Власенко Вікторія Анатоліївна",
+      "role": "",
       "position": "Лікар-акушер-гінеколог",
       "department": "",
-      "photo": "uploads/photos/havrylei-maryna-2.jpg",
+      "photo": "uploads/photos/vlasenko-viktoriia.jpg",
       "honor": "",
       "details": "",
       "career_start": ""
     },
     {
-      "name": "Середа Олександр Борисович",
-      "role": "Завідувач відділення анестезіології та інтенсивної терапії",
-      "position": "Лікар-анестезіолог",
-      "department": "",
-      "photo": "uploads/photos/sereda-oleksandr.jpg",
-      "honor": "",
-      "details": "",
-      "career_start": ""
-    },
-    {
-      "name": "Квіта Олександр Іванович",
+      "name": "Воловодовська Світлана Семенівна",
       "role": "",
-      "position": "Лікар-хірург, проктолог",
+      "position": "Лікар-нарколог",
       "department": "",
-      "photo": "uploads/photos/kvita-oleksandr.jpg",
+      "photo": "uploads/photos/volovodovska-svitlana.jpg",
+      "honor": "",
+      "details": "",
+      "career_start": ""
+    },
+    {
+      "name": "Ворона Микола Сергійович",
+      "role": "",
+      "position": "Лікар-терапевт",
+      "department": "",
+      "photo": "uploads/photos/vorona-mykola.jpg",
       "honor": "",
       "details": "",
       "career_start": ""
@@ -92,11 +132,11 @@
       "career_start": ""
     },
     {
-      "name": "Бурлачко Алла Анатоліївна",
+      "name": "Квіта Олександр Іванович",
       "role": "",
-      "position": "Лікар-педіатр, неонатолог",
+      "position": "Лікар-хірург, проктолог",
       "department": "",
-      "photo": "uploads/photos/burlachko-alla.jpg",
+      "photo": "uploads/photos/kvita-oleksandr.jpg",
       "honor": "",
       "details": "",
       "career_start": ""
@@ -112,26 +152,6 @@
       "career_start": ""
     },
     {
-      "name": "Соломатіна Ольга Володимирівна",
-      "role": "",
-      "position": "Лікар-офтальмолог",
-      "department": "",
-      "photo": "uploads/photos/solomatina-olha.jpg",
-      "honor": "",
-      "details": "",
-      "career_start": ""
-    },
-    {
-      "name": "Ворона Микола Сергійович",
-      "role": "",
-      "position": "Лікар-терапевт",
-      "department": "",
-      "photo": "uploads/photos/vorona-mykola.jpg",
-      "honor": "",
-      "details": "",
-      "career_start": ""
-    },
-    {
       "name": "Середа Ольга Володимирівна",
       "role": "",
       "position": "Лікар внутрішньої медицини",
@@ -142,21 +162,21 @@
       "career_start": ""
     },
     {
-      "name": "Воловодовська Світлана Семенівна",
-      "role": "",
-      "position": "Лікар-нарколог",
-      "department": "",
-      "photo": "uploads/photos/volovodovska-svitlana.jpg",
-      "honor": "",
-      "details": "",
-      "career_start": ""
-    },
-    {
       "name": "Скиба Олег Леонідович",
       "role": "",
       "position": "Лікар-стоматолог",
       "department": "",
       "photo": "uploads/photos/skyba-oleh.jpg",
+      "honor": "",
+      "details": "",
+      "career_start": ""
+    },
+    {
+      "name": "Соломатіна Ольга Володимирівна",
+      "role": "",
+      "position": "Лікар-офтальмолог",
+      "department": "",
+      "photo": "uploads/photos/solomatina-olha.jpg",
       "honor": "",
       "details": "",
       "career_start": ""
@@ -177,26 +197,6 @@
       "position": "Лікар-хірург",
       "department": "",
       "photo": "uploads/photos/shyk-oleksandr.jpg",
-      "honor": "",
-      "details": "",
-      "career_start": ""
-    },
-    {
-      "name": "Андрієць Алла Валентинівна",
-      "role": "",
-      "position": "Лікар ультразвукової діагностики, акушер-гінеколог",
-      "department": "",
-      "photo": "uploads/photos/andriiets-alla.jpg",
-      "honor": "",
-      "details": "",
-      "career_start": ""
-    },
-    {
-      "name": "Власенко Вікторія Анатоліївна",
-      "role": "",
-      "position": "Лікар-акушер-гінеколог",
-      "department": "",
-      "photo": "uploads/photos/vlasenko-viktoriia.jpg",
       "honor": "",
       "details": "",
       "career_start": ""
