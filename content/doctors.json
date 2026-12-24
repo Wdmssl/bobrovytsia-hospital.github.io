@@ -12,16 +12,6 @@
       "career_start": ""
     },
     {
-      "name": "Гаврилей Марина Олегівна",
-      "role": "Завідувач пологового відділення",
-      "position": "Лікар-акушер-гінеколог",
-      "department": "",
-      "photo": "uploads/photos/havrylei-maryna-2.jpg",
-      "honor": "",
-      "details": "",
-      "career_start": ""
-    },
-    {
       "name": "Середа Олександр Борисович",
       "role": "Завідувач відділення анестезіології та інтенсивної терапії",
       "position": "Лікар-анестезіолог",
@@ -32,21 +22,31 @@
       "career_start": ""
     },
     {
-      "name": "Солодкий Сергій Михайлович",
-      "role": "Завідувач терапевтичного відділення",
-      "position": "Лікар внутрішньої медицини",
-      "department": "",
-      "photo": "uploads/photos/solodkyi-serhii.jpg",
-      "honor": "",
-      "details": "",
-      "career_start": ""
-    },
-    {
       "name": "Сорока Роман Федорович",
       "role": "Завідувач поліклінічного відділення",
       "position": "Лікар-оториноларинголог (ЛОР) дорослий і дитячий",
       "department": "",
       "photo": "uploads/photos/soroka-roman.jpg",
+      "honor": "",
+      "details": "",
+      "career_start": ""
+    },
+    {
+      "name": "Гаврилей Марина Олегівна",
+      "role": "Завідувач пологового відділення",
+      "position": "Лікар-акушер-гінеколог",
+      "department": "",
+      "photo": "uploads/photos/havrylei-maryna-2.jpg",
+      "honor": "",
+      "details": "",
+      "career_start": ""
+    },
+    {
+      "name": "Солодкий Сергій Михайлович",
+      "role": "Завідувач терапевтичного відділення",
+      "position": "Лікар внутрішньої медицини",
+      "department": "",
+      "photo": "uploads/photos/solodkyi-serhii.jpg",
       "honor": "",
       "details": "",
       "career_start": ""
