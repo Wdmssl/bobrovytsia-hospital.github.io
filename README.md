@@ -21,4 +21,5 @@
 - `index.html` — каркас сторінки
 - `assets/style.css` — дизайн
 - `assets/app.js` — логіка: читає `content/*.json` і будує сторінки
+- `assets/marked.min.js` (marked 12.0.2), `assets/purify.min.js` (DOMPurify 3.5.2) — бібліотеки для показу текстів; оновлюються вручну
 - `.pages.yml` — налаштування форм адмін-панелі
