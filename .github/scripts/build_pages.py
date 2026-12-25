@@ -406,12 +406,19 @@ def build():
     return out
 
 
+def website_ld():
+    """Назва сайту для результатів пошуку Google (інакше Google показує назву основного домену)."""
+    return {"@context": "https://schema.org", "@type": "WebSite", "name": "Бобровицька опорна лікарня",
+            "alternateName": ["КНП «Бобровицька опорна лікарня»", "Бобровицька лікарня"], "url": BASE}
+
+
 def update_index():
     """Канонічна адреса й розмітка «це лікарня» в index.html (між позначками seo)."""
     path = os.path.join(ROOT, "index.html")
     src = orig = open(path, encoding="utf-8").read()
     block = ("<!--seo:start-->\n" + (f'<link rel="canonical" href="{e(BASE)}">\n' if BASE else "")
-             + f'<script type="application/ld+json">{ld_json(hospital_ld())}</script>\n<!--seo:end-->')
+             + f'<script type="application/ld+json">{ld_json(hospital_ld())}</script>\n'
+             + f'<script type="application/ld+json">{ld_json(website_ld())}</script>\n<!--seo:end-->')
     # заголовок і опис головної сторінки — під те, що люди шукають
     city = next((re.sub(r"^м\.\s*", "", x.strip()) for x in ADDRESS.split(",") if x.strip().startswith("м.")), "")
     title = f"{SITE} — {city}: лікарі, запис, КТ, ціни" if city else SITE
