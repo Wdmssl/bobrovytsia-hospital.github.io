@@ -222,6 +222,17 @@
     </section>`;
   }
 
+  /* Перелік усіх відділень на головній; назви беруться з розділу «Відділення» адмін-панелі */
+  function deptShort() {
+    const L = arr(D.departments.items);
+    if (!L.length) return "";
+    return `<section id="home-departments" class="alt"><div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Структура лікарні</span><h2>Відділення лікарні</h2></div>
+        <a class="btn btn-line" href="#departments">Докладніше про відділення →</a></div>
+      <ul class="hd-grid">${L.map((d, i) => d.title ? `<li><a href="#dept-${i + 1}"><span class="hd-ic" aria-hidden="true">${esc(d.icon || "🏥")}</span><b>${esc(d.title)}</b></a></li>` : "").join("")}</ul>
+    </div></section>`;
+  }
+
   function management() {
     const A = D.about;
     const H = arr(A.history).filter((h) => h.year || h.text);
@@ -528,8 +539,8 @@
     const P = D.departments;
     return `<section id="departments" class="alt"><div class="wrap">
       <div class="sec-head"><div><span class="eyebrow">Стаціонар</span><h2>Відділення лікарні</h2></div><p>${esc(P.intro)}</p></div>
-      <div class="dept-grid">${arr(P.items).map((d) => `
-        <div class="dept"${d.badge ? ' style="border-color:var(--accent);border-width:2px"' : ""}>
+      <div class="dept-grid">${arr(P.items).map((d, i) => `
+        <div id="dept-${i + 1}" class="dept"${d.badge ? ' style="border-color:var(--accent);border-width:2px"' : ""}>
           <span class="ic"${d.badge ? ' style="background:#fdece9"' : ""}>${esc(d.icon || "🏥")}</span>
           ${d.badge ? `<span class="tag" style="align-self:flex-start;background:var(--accent);color:#fff">${esc(d.badge)}</span>` : ""}
           <h3>${esc(d.title)}</h3><p>${esc(d.text)}</p>
@@ -916,12 +927,14 @@
     } else if (h.startsWith("page/")) {
       const p = listOf(D.pages).find((x) => pageSlug(x) === h.slice(5));
       key = h; html = p ? crumbs(p.title) + customPage(p) : notFound();
+    } else if (/^dept-\d+$/.test(h)) {
+      key = "departments"; html = crumbs(PAGES.departments[0]) + departments(); scrollTo = h;
     } else if (PAGES[h] || SUB_ANCHORS[h]) {
       const pk = PAGES[h] ? h : SUB_ANCHORS[h];
       key = pk; html = crumbs(PAGES[pk][0]) + PAGES[pk][1]();
       if (SUB_ANCHORS[h]) scrollTo = h;
     } else {
-      key = "home"; html = holidayBanner() + hero() + aboutShort() + newsBlock() + fbBlock() + feedback();
+      key = "home"; html = holidayBanner() + hero() + aboutShort() + deptShort() + newsBlock() + fbBlock() + feedback();
       if (HOME_ANCHORS.includes(h)) scrollTo = h;
     }
 
