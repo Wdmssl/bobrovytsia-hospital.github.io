@@ -214,21 +214,12 @@
       <div class="hl-grid">${arr(A.highlights).map((h) =>
         `<a class="hl" href="${esc(h.link || "#")}"><b>${esc(h.title)}</b><span>${esc(h.text)}</span></a>`).join("")}
       </div></div>
-      ${deptShort()}
       ${A.video ? `<div class="wrap"><figure class="about-video">
         <video controls preload="none" playsinline${A.video_poster ? ` poster="${esc(smallUrl(A.video_poster, 800))}"` : ""}>
           <source src="${esc(assetUrl(A.video))}" type="video/mp4">
           <a href="${esc(assetUrl(A.video))}">Завантажити відео</a></video>
         ${A.video_title ? `<figcaption>${esc(A.video_title)}</figcaption>` : ""}</figure></div>` : ""}
     </section>`;
-  }
-
-  /* Перелік усіх відділень у блоці «Про лікарню» на головній; назви беруться з розділу «Відділення» адмін-панелі */
-  function deptShort() {
-    const L = arr(D.departments.items);
-    if (!L.length) return "";
-    return `<div class="wrap" id="home-departments"><h3 class="sub-h">Відділення лікарні</h3>
-      <ul class="hd-grid">${L.map((d, i) => d.title ? `<li><a href="#dept-${i + 1}"><span class="hd-ic" aria-hidden="true">${esc(d.icon || "🏥")}</span><b>${esc(d.title)}</b></a></li>` : "").join("")}</ul></div>`;
   }
 
   function management() {
@@ -537,8 +528,8 @@
     const P = D.departments;
     return `<section id="departments" class="alt"><div class="wrap">
       <div class="sec-head"><div><span class="eyebrow">Стаціонар</span><h2>Відділення лікарні</h2></div><p>${esc(P.intro)}</p></div>
-      <div class="dept-grid">${arr(P.items).map((d, i) => `
-        <div id="dept-${i + 1}" class="dept"${d.badge ? ' style="border-color:var(--accent);border-width:2px"' : ""}>
+      <div class="dept-grid">${arr(P.items).map((d) => `
+        <div class="dept"${d.badge ? ' style="border-color:var(--accent);border-width:2px"' : ""}>
           <span class="ic"${d.badge ? ' style="background:#fdece9"' : ""}>${esc(d.icon || "🏥")}</span>
           ${d.badge ? `<span class="tag" style="align-self:flex-start;background:var(--accent);color:#fff">${esc(d.badge)}</span>` : ""}
           <h3>${esc(d.title)}</h3><p>${esc(d.text)}</p>
@@ -925,8 +916,6 @@
     } else if (h.startsWith("page/")) {
       const p = listOf(D.pages).find((x) => pageSlug(x) === h.slice(5));
       key = h; html = p ? crumbs(p.title) + customPage(p) : notFound();
-    } else if (/^dept-\d+$/.test(h)) {
-      key = "departments"; html = crumbs(PAGES.departments[0]) + departments(); scrollTo = h;
     } else if (PAGES[h] || SUB_ANCHORS[h]) {
       const pk = PAGES[h] ? h : SUB_ANCHORS[h];
       key = pk; html = crumbs(PAGES[pk][0]) + PAGES[pk][1]();

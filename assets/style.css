@@ -595,15 +595,3 @@ html.nav-compact nav.menu{padding:10px max(20px,calc((100% - 1140px) / 2)) 20px}
 @media (max-width:640px){.sp-toc{columns:1}.sp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .sp ol,.sp ul{margin:8px 0 16px}
 @media (max-width:640px){.static-nav.sp-nav a:first-child{display:inline}}
-
-/* Перелік відділень у блоці «Про лікарню» на головній */
-.hd-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.hd-grid a{display:flex;align-items:center;gap:14px;height:100%;padding:16px 18px;background:var(--bg-alt);border:1px solid var(--line);border-radius:var(--radius);color:var(--ink);transition:.15s}
-.hd-grid a:hover{text-decoration:none;border-color:var(--brand);background:var(--brand-soft)}
-.hd-grid b{font-size:.98rem;line-height:1.35;min-width:0;overflow-wrap:break-word}
-.hd-ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--brand-soft);display:grid;place-items:center;font-size:1.25rem}
-.dept[id]{scroll-margin-top:110px}
-@media (min-width:1181px){.hd-grid>li:last-child:nth-child(4n+3){grid-column:span 2}.hd-grid>li:last-child:nth-child(4n+2){grid-column:span 3}.hd-grid>li:last-child:nth-child(4n+1){grid-column:1/-1}}
-@media (max-width:1180px){.hd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:641px) and (max-width:1180px){.hd-grid>li:last-child:nth-child(2n+1){grid-column:1/-1}}
-@media (max-width:640px){.hd-grid{grid-template-columns:1fr;gap:10px}.hd-grid a{padding:12px 14px}}
