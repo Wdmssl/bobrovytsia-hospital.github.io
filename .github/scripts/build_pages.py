@@ -406,10 +406,13 @@ def build():
     return out
 
 
+FULL_NAME = "КНП «Бобровицька опорна лікарня» Бобровицької міської ради"
+
+
 def website_ld():
     """Назва сайту для результатів пошуку Google (інакше Google показує назву основного домену)."""
-    return {"@context": "https://schema.org", "@type": "WebSite", "name": "Бобровицька опорна лікарня",
-            "alternateName": ["КНП «Бобровицька опорна лікарня»", "Бобровицька лікарня"], "url": BASE}
+    return {"@context": "https://schema.org", "@type": "WebSite", "name": FULL_NAME,
+            "alternateName": ["КНП «Бобровицька опорна лікарня»", "Бобровицька опорна лікарня"], "url": BASE}
 
 
 def update_index():
