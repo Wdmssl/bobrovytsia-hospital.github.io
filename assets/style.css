@@ -596,10 +596,9 @@ html.nav-compact nav.menu{padding:10px max(20px,calc((100% - 1140px) / 2)) 20px}
 .sp ol,.sp ul{margin:8px 0 16px}
 @media (max-width:640px){.static-nav.sp-nav a:first-child{display:inline}}
 
-/* Перелік відділень на головній */
-#home-departments{padding-bottom:0}
+/* Перелік відділень у блоці «Про лікарню» на головній */
 .hd-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.hd-grid a{display:flex;align-items:center;gap:14px;height:100%;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);color:var(--ink);transition:.15s}
+.hd-grid a{display:flex;align-items:center;gap:14px;height:100%;padding:16px 18px;background:var(--bg-alt);border:1px solid var(--line);border-radius:var(--radius);color:var(--ink);transition:.15s}
 .hd-grid a:hover{text-decoration:none;border-color:var(--brand);background:var(--brand-soft)}
 .hd-grid b{font-size:.98rem;line-height:1.35;min-width:0;overflow-wrap:break-word}
 .hd-ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--brand-soft);display:grid;place-items:center;font-size:1.25rem}

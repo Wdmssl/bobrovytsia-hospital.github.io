@@ -214,6 +214,7 @@
       <div class="hl-grid">${arr(A.highlights).map((h) =>
         `<a class="hl" href="${esc(h.link || "#")}"><b>${esc(h.title)}</b><span>${esc(h.text)}</span></a>`).join("")}
       </div></div>
+      ${deptShort()}
       ${A.video ? `<div class="wrap"><figure class="about-video">
         <video controls preload="none" playsinline${A.video_poster ? ` poster="${esc(smallUrl(A.video_poster, 800))}"` : ""}>
           <source src="${esc(assetUrl(A.video))}" type="video/mp4">
@@ -222,15 +223,12 @@
     </section>`;
   }
 
-  /* Перелік усіх відділень на головній; назви беруться з розділу «Відділення» адмін-панелі */
+  /* Перелік усіх відділень у блоці «Про лікарню» на головній; назви беруться з розділу «Відділення» адмін-панелі */
   function deptShort() {
     const L = arr(D.departments.items);
     if (!L.length) return "";
-    return `<section id="home-departments" class="alt"><div class="wrap">
-      <div class="sec-head"><div><span class="eyebrow">Структура лікарні</span><h2>Відділення лікарні</h2></div>
-        <a class="btn btn-line" href="#departments">Докладніше про відділення →</a></div>
-      <ul class="hd-grid">${L.map((d, i) => d.title ? `<li><a href="#dept-${i + 1}"><span class="hd-ic" aria-hidden="true">${esc(d.icon || "🏥")}</span><b>${esc(d.title)}</b></a></li>` : "").join("")}</ul>
-    </div></section>`;
+    return `<div class="wrap" id="home-departments"><h3 class="sub-h">Відділення лікарні</h3>
+      <ul class="hd-grid">${L.map((d, i) => d.title ? `<li><a href="#dept-${i + 1}"><span class="hd-ic" aria-hidden="true">${esc(d.icon || "🏥")}</span><b>${esc(d.title)}</b></a></li>` : "").join("")}</ul></div>`;
   }
 
   function management() {
@@ -934,7 +932,7 @@
       key = pk; html = crumbs(PAGES[pk][0]) + PAGES[pk][1]();
       if (SUB_ANCHORS[h]) scrollTo = h;
     } else {
-      key = "home"; html = holidayBanner() + hero() + aboutShort() + deptShort() + newsBlock() + fbBlock() + feedback();
+      key = "home"; html = holidayBanner() + hero() + aboutShort() + newsBlock() + fbBlock() + feedback();
       if (HOME_ANCHORS.includes(h)) scrollTo = h;
     }
 
