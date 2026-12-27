@@ -248,10 +248,10 @@ def main():
     <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0b6e6e"/><path d="M20 10h8v10h10v8H28v10h-8V28H10v-8h10z" fill="#fff"/><circle cx="38" cy="10" r="5" fill="#e8573f"/></svg>
     <span><b>Бобровицька опорна лікарня</b><small>Комунальне некомерційне підприємство</small></span>
   </a>
-  <nav class="static-nav" aria-label="Навігація"><a href="./">Головна</a><a href="./#news">Новини</a><a href="./#contacts">Контакти</a></nav>
+  <nav class="static-nav" aria-label="Навігація"><a href="./">Головна</a><a href="novyny.html">Новини</a><a href="./#contacts">Контакти</a></nav>
 </div></header>
 <main><section><div class="wrap"><article class="article">
-  <a class="back" href="./#news">← Свіжі новини</a> <a class="back" href="./#archive" style="margin-left:14px">Архів новин</a>
+  <a class="back" href="./#news">← Свіжі новини</a> <a class="back" href="novyny.html" style="margin-left:14px">Усі новини</a>
   <div class="meta"><time datetime="{date_iso}">{date_h}</time>{cat}</div>
   <h1>{title}</h1>
   {cover}<div class="prose">{body}</div>
@@ -260,6 +260,7 @@ def main():
     <a href="https://www.facebook.com/sharer/sharer.php?u={share_q}" target="_blank" rel="noopener">Facebook</a>
     <a href="https://t.me/share/url?url={share_q}&amp;text={title_q}" target="_blank" rel="noopener">Telegram</a>
     <a href="viber://forward?text={title_q}%20{share_q}">Viber</a></div>
+  {pager}
 </article></div></section></main>
 <footer class="static-foot"><div class="wrap">
   <b>{site}</b><br>{addr}<br>{phones}<br>
@@ -270,9 +271,14 @@ def main():
 """
     from urllib.parse import quote
 
-    for n in news:
+    for i, n in enumerate(news):
         slug = n["_slug"]
         wanted.add(slug + ".html")
+        newer, older = (news[i - 1] if i else None), (news[i + 1] if i + 1 < len(news) else None)
+        cell = 'style="flex:1 1 240px;padding:14px 16px;border:1px solid var(--line,#d5e6e4);border-radius:12px;text-decoration:none"'
+        pager = '<nav aria-label="Інші новини" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">' + "".join(
+            f'<a {cell} href="n/{html.escape(x["_slug"])}.html"><small style="display:block;color:var(--muted,#4b6563)">{lab}</small>{html.escape(x["title"])}</a>'
+            for x, lab in ((older, "← Попередня новина"), (newer, "Наступна новина →")) if x) + "</nav>"
         share = BASE + "n/" + slug + ".html"
         desc = describe(n)
         image = abs_url(BASE, n.get("image")) or DEFAULT_IMG
@@ -295,7 +301,7 @@ def main():
             "author": {"@type": "Organization", "name": SITE},
         }, ensure_ascii=False).replace("</", "<\\/")
         page = PAGE.format(
-            title=html.escape(n["title"]), doctitle=html.escape(doc_title(n)), site=html.escape(SITE), desc=html.escape(desc),
+            pager=pager, title=html.escape(n["title"]), doctitle=html.escape(doc_title(n)), site=html.escape(SITE), desc=html.escape(desc),
             share=html.escape(share), image=html.escape(image), ver=html.escape(ver), ld=ld, gc=gc,
             date_iso=html.escape(iso(n.get("date"))[:10]), date_h=html.escape(fmt_date(n.get("date"))),
             cat=(" · " + html.escape(n["category"])) if n.get("category") else "",

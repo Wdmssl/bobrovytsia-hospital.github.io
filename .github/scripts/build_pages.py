@@ -19,7 +19,7 @@ import sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_news import ROOT, BASE, SITE, GC, settings, load, items, body_html, plain, abs_url, asset_version  # noqa: E402
+from build_news import ROOT, BASE, SITE, GC, settings, load, items, body_html, plain, abs_url, asset_version, iso, fmt_date, assign_slugs  # noqa: E402
 
 MARK = '<meta name="generator" content="build_pages">'
 RESERVED = {"index.html", "404.html", "privacy.html"}
@@ -63,7 +63,8 @@ ADDRESS = settings.get("address") or ""
 # Куди ведуть внутрішні посилання основного сайту (#…) на статичних сторінках
 ROUTES = {"#doctors": "likari.html", "#services": "posluhy.html", "#ct": "kt.html", "#prices": "tsiny.html",
           "#departments": "viddilennia.html", "#equipment": "viddilennia.html#obladnannia", "#contacts": "kontakty.html",
-          "#management": "pro-likarniu.html", "#vacancies": "vakansii.html", "#documents": "dokumenty.html"}
+          "#management": "pro-likarniu.html", "#vacancies": "vakansii.html", "#documents": "dokumenty.html",
+          "#news": "novyny.html", "#archive": "novyny.html"}
 for p in pages:
     if p["slug"] + ".html" not in RESERVED:
         ROUTES["#page/" + p["slug"]] = p["slug"] + ".html"
@@ -125,7 +126,7 @@ def ld_json(obj):
 
 # ---------- шаблон ----------
 NAV = [("likari.html", "Лікарі"), ("posluhy.html", "Послуги"), ("kt.html", "КТ"), ("tsiny.html", "Ціни"),
-       ("viddilennia.html", "Відділення"), ("kontakty.html", "Контакти")]
+       ("viddilennia.html", "Відділення"), ("novyny.html", "Новини"), ("kontakty.html", "Контакти")]
 ver = asset_version()
 gc = (f'<script data-goatcounter="https://{GC}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n'
       if GC else "")
@@ -394,6 +395,26 @@ def build():
         "dokumenty.html", "Документи — КНП «Бобровицька опорна лікарня»",
         "Документи КНП «Бобровицька опорна лікарня»: накази про платні послуги, тарифи, звіти та інші офіційні документи.",
         "Документи", "Документи", f"<ul>{''.join(li)}</ul>", "#documents")
+
+    # Новини: список посилань на всі сторінки новин (n/…), щоб Google знаходив їх не лише через карту сайту
+    news = [n for n in items(load("news.json", {})) if n.get("title") and not n.get("hidden")]
+    news.sort(key=lambda n: iso(n.get("date")), reverse=True)
+    assign_slugs(news)
+    years, parts = [], []
+    for n in news:
+        y = iso(n.get("date"))[:4] or "Без дати"
+        if not years or years[-1][0] != y:
+            years.append((y, []))
+        years[-1][1].append(f'<li style="padding:12px 0;border-bottom:1px solid var(--line)">'
+                            f'<small style="display:block;color:var(--muted)">{e(fmt_date(n.get("date")))}</small>'
+                            f'<a href="n/{e(n["_slug"])}.html">{e(n["title"])}</a></li>')
+    for y, rows in years:
+        parts.append(f'<h2>{e(y)}</h2><ul style="list-style:none;padding:0;margin:0 0 8px">{"".join(rows)}</ul>')
+    out["novyny.html"] = page(
+        "novyny.html", "Новини — КНП «Бобровицька опорна лікарня»",
+        f"Новини та оголошення КНП «Бобровицька опорна лікарня»: події, нове обладнання, графіки роботи, вакансії. Усього публікацій: {len(news)}.",
+        "Новини лікарні", "Новини", "".join(parts), "#news",
+        lead=f"Усі публікації лікарні від найновіших до найстаріших — {len(news)}.")
 
     # Сторінки з content/pages.json
     for p in pages:
