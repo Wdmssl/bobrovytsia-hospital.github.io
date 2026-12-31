@@ -97,7 +97,7 @@
   function chrome() {
     const S = D.settings;
     const menuPages = listOf(D.pages).filter((p) => p.in_menu && p.title);
-    const items = BASE_MENU.concat(menuPages.map((p) => ["#page/" + pageSlug(p), p.title]));
+    const items = BASE_MENU.concat(menuPages.map((p) => ["#page/" + pageSlug(p), p.menu_title || p.title]));
     document.getElementById("menuList").innerHTML =
       items.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("") +
       `<li><a href="#feedback" class="menu-cta">Зв'язатися</a></li>`;

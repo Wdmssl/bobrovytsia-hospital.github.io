@@ -125,6 +125,10 @@ content:
             label: Показувати в головному меню
             type: boolean
             default: true
+          - name: menu_title
+            label: Коротка назва для меню (необов'язково)
+            description: "Наприклад: ЕКОПФО. Якщо порожньо — у меню буде повна назва сторінки."
+            type: string
           - name: image
             label: Головне фото (необов'язково)
             type: image
