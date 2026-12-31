@@ -6,6 +6,15 @@
         <description>Новини та оголошення</description>
         <language>uk</language>
         <item>
+          <title>З Новим 2027 роком!</title>
+          <link>https://hospital.bobrovycka-gromada.gov.ua/n/2026-12-31-z-novym-2027-rokom.html</link>
+          <guid isPermaLink="false">2026-12-31-z-novym-2027-rokom</guid>
+          <pubDate>Thu, 31 Dec 2026 09:00:00 +0000</pubDate>
+          <category>Новина</category>
+          <description>Адміністрація КНП «Бобровицька опорна лікарня» щиро вітає мешканців громади, пацієнтів і колег із Новим роком. Миру, здоров&#x27;я, тепла в оселях — і Перемоги!</description>
+      <enclosure url="https://hospital.bobrovycka-gromada.gov.ua/uploads/photos/news/2026-12-31-novyi-rik-2027.jpg" type="image/jpeg" length="0"/>
+        </item>
+    <item>
           <title>Адміністрація та колектив лікарні висловлюють щиру вдячність благодійній організації Nova Ukraine за надану…</title>
           <link>https://hospital.bobrovycka-gromada.gov.ua/n/2026-12-24-administratsiia-ta-kolektyv-likarni-vyslovliuiut-shchyru-vdi.html</link>
           <guid isPermaLink="false">2026-12-24-administratsiia-ta-kolektyv-likarni-vyslovliuiut-shchyru-vdi</guid>
@@ -253,15 +262,6 @@
           <category>Новина</category>
           <description>КНП «Бобровицька опорна лікарня» Бобровицької міської ради висловлює слова подяки за надання гуманітарної допомоги медичного обладнання та матеріальних цінностей нашими партнерами з Німеччини організації Deutsch Ukrainische…</description>
       <enclosure url="https://hospital.bobrovycka-gromada.gov.ua/uploads/old-site/2025/02/img-62b2fb358097f84ae29be2e8c36a3e13-v.jpg" type="image/jpeg" length="0"/>
-        </item>
-    <item>
-          <title>Як Національна служба здоров’я України оплачує амбулаторні послуги в 2025 році?</title>
-          <link>https://hospital.bobrovycka-gromada.gov.ua/n/2025-01-29-iak-natsionalna-sluzhba-zdorovia-ukrainy-oplachuie-ambulator.html</link>
-          <guid isPermaLink="false">2025-01-29-iak-natsionalna-sluzhba-zdorovia-ukrainy-oplachuie-ambulator</guid>
-          <pubDate>Wed, 29 Jan 2025 09:00:00 +0000</pubDate>
-          <category>Новина</category>
-          <description>У 2025 році НСЗУ деталізувала перелік безоплатних послуг для пацієнта в амбулаторних умовах. Тож цьогоріч за пакетом “Профілактика, діагностика, спостереження та лікування в амбулаторних умовах” в 2025 році передбачено п’ять…</description>
-      <enclosure url="https://hospital.bobrovycka-gromada.gov.ua/uploads/old-site/2025/01/d092d196d0b6d183d0b0d0bb-d0a0d0bed0b7d18fd181d0bdd0b5d0bdd0b.jpg" type="image/jpeg" length="0"/>
         </item>
       </channel>
     </rss>
